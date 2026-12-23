@@ -1,0 +1,914 @@
+{
+ "on|2006-01-01|SPY": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 1658,
+   "per_week": 1.57,
+   "right": 60.7,
+   "avg_pct": 0.094
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 1263,
+   "per_week": 1.2,
+   "right": 60.9,
+   "avg_pct": 0.109
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 922,
+   "per_week": 0.88,
+   "right": 62.9,
+   "avg_pct": 0.137
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 645,
+   "per_week": 0.61,
+   "right": 63.6,
+   "avg_pct": 0.131
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 466,
+   "per_week": 0.44,
+   "right": 64.4,
+   "avg_pct": 0.16
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 307,
+   "per_week": 0.29,
+   "right": 65.1,
+   "avg_pct": 0.176
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 193,
+   "per_week": 0.18,
+   "right": 66.3,
+   "avg_pct": 0.196
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 486,
+   "per_week": 0.46,
+   "right": 52.5,
+   "avg_pct": 0.078
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 337,
+   "per_week": 0.32,
+   "right": 52.5,
+   "avg_pct": 0.088
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 198,
+   "per_week": 0.19,
+   "right": 56.6,
+   "avg_pct": 0.198
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 119,
+   "per_week": 0.11,
+   "right": 62.2,
+   "avg_pct": 0.338
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 78,
+   "per_week": 0.07,
+   "right": 70.5,
+   "avg_pct": 0.461
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 37,
+   "per_week": 0.04,
+   "right": 81.1,
+   "avg_pct": 0.777
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 23,
+   "per_week": 0.02,
+   "right": 82.6,
+   "avg_pct": 0.809
+  }
+ ],
+ "on|2006-01-01|best": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 2450,
+   "per_week": 2.33,
+   "right": 60.1,
+   "avg_pct": 0.081
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 1914,
+   "per_week": 1.82,
+   "right": 60.6,
+   "avg_pct": 0.093
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 1476,
+   "per_week": 1.4,
+   "right": 61.5,
+   "avg_pct": 0.093
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 1073,
+   "per_week": 1.02,
+   "right": 62.3,
+   "avg_pct": 0.105
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 767,
+   "per_week": 0.73,
+   "right": 63.2,
+   "avg_pct": 0.138
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 537,
+   "per_week": 0.51,
+   "right": 63.9,
+   "avg_pct": 0.163
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 365,
+   "per_week": 0.35,
+   "right": 65.8,
+   "avg_pct": 0.164
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 860,
+   "per_week": 0.82,
+   "right": 50.1,
+   "avg_pct": 0.027
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 586,
+   "per_week": 0.56,
+   "right": 49.1,
+   "avg_pct": 0.034
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 389,
+   "per_week": 0.37,
+   "right": 49.9,
+   "avg_pct": 0.066
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 261,
+   "per_week": 0.25,
+   "right": 56.3,
+   "avg_pct": 0.169
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 179,
+   "per_week": 0.17,
+   "right": 56.4,
+   "avg_pct": 0.219
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 92,
+   "per_week": 0.09,
+   "right": 63.0,
+   "avg_pct": 0.252
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 47,
+   "per_week": 0.04,
+   "right": 68.1,
+   "avg_pct": 0.437
+  }
+ ],
+ "on|2013-10-01|SPY": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 974,
+   "per_week": 1.47,
+   "right": 60.5,
+   "avg_pct": 0.08
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 701,
+   "per_week": 1.06,
+   "right": 60.2,
+   "avg_pct": 0.095
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 463,
+   "per_week": 0.7,
+   "right": 62.0,
+   "avg_pct": 0.122
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 299,
+   "per_week": 0.45,
+   "right": 62.9,
+   "avg_pct": 0.102
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 198,
+   "per_week": 0.3,
+   "right": 63.1,
+   "avg_pct": 0.13
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 116,
+   "per_week": 0.17,
+   "right": 62.9,
+   "avg_pct": 0.158
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 67,
+   "per_week": 0.1,
+   "right": 65.7,
+   "avg_pct": 0.259
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 183,
+   "per_week": 0.28,
+   "right": 46.4,
+   "avg_pct": 0.024
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 107,
+   "per_week": 0.16,
+   "right": 45.8,
+   "avg_pct": 0.057
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 57,
+   "per_week": 0.09,
+   "right": 52.6,
+   "avg_pct": 0.123
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 27,
+   "per_week": 0.04,
+   "right": 70.4,
+   "avg_pct": 0.344
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 16,
+   "per_week": 0.02,
+   "right": 87.5,
+   "avg_pct": 0.519
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 6,
+   "per_week": 0.01,
+   "right": 100.0,
+   "avg_pct": 0.896
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 4,
+   "per_week": 0.01,
+   "right": 100.0,
+   "avg_pct": 0.944
+  }
+ ],
+ "on|2013-10-01|best": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 1490,
+   "per_week": 2.24,
+   "right": 60.4,
+   "avg_pct": 0.075
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 1109,
+   "per_week": 1.67,
+   "right": 61.0,
+   "avg_pct": 0.099
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 797,
+   "per_week": 1.2,
+   "right": 61.6,
+   "avg_pct": 0.094
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 535,
+   "per_week": 0.81,
+   "right": 62.8,
+   "avg_pct": 0.105
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 338,
+   "per_week": 0.51,
+   "right": 64.5,
+   "avg_pct": 0.165
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 223,
+   "per_week": 0.34,
+   "right": 65.9,
+   "avg_pct": 0.207
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 141,
+   "per_week": 0.21,
+   "right": 68.1,
+   "avg_pct": 0.198
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 375,
+   "per_week": 0.56,
+   "right": 47.2,
+   "avg_pct": -0.021
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 212,
+   "per_week": 0.32,
+   "right": 45.3,
+   "avg_pct": -0.006
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 122,
+   "per_week": 0.18,
+   "right": 50.0,
+   "avg_pct": 0.04
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 66,
+   "per_week": 0.1,
+   "right": 62.1,
+   "avg_pct": 0.22
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 42,
+   "per_week": 0.06,
+   "right": 64.3,
+   "avg_pct": 0.335
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 14,
+   "per_week": 0.02,
+   "right": 78.6,
+   "avg_pct": 0.758
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 4,
+   "per_week": 0.01,
+   "right": 100.0,
+   "avg_pct": 1.252
+  }
+ ],
+ "oc|2006-01-01|SPY": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 1139,
+   "per_week": 1.08,
+   "right": 56.1,
+   "avg_pct": 0.042
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 724,
+   "per_week": 0.69,
+   "right": 57.7,
+   "avg_pct": 0.028
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 421,
+   "per_week": 0.4,
+   "right": 58.7,
+   "avg_pct": 0.009
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 250,
+   "per_week": 0.24,
+   "right": 58.4,
+   "avg_pct": -0.026
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 144,
+   "per_week": 0.14,
+   "right": 56.2,
+   "avg_pct": 0.019
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 72,
+   "per_week": 0.07,
+   "right": 55.6,
+   "avg_pct": -0.008
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 30,
+   "per_week": 0.03,
+   "right": 50.0,
+   "avg_pct": -0.061
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 260,
+   "per_week": 0.25,
+   "right": 48.1,
+   "avg_pct": 0.015
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 153,
+   "per_week": 0.15,
+   "right": 51.0,
+   "avg_pct": 0.117
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 94,
+   "per_week": 0.09,
+   "right": 51.1,
+   "avg_pct": 0.1
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 43,
+   "per_week": 0.04,
+   "right": 53.5,
+   "avg_pct": 0.096
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 17,
+   "per_week": 0.02,
+   "right": 52.9,
+   "avg_pct": 0.093
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 6,
+   "per_week": 0.01,
+   "right": 66.7,
+   "avg_pct": 0.213
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 1,
+   "per_week": 0.0,
+   "right": 0.0,
+   "avg_pct": -1.501
+  }
+ ],
+ "oc|2006-01-01|best": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 1695,
+   "per_week": 1.61,
+   "right": 54.7,
+   "avg_pct": 0.048
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 1132,
+   "per_week": 1.07,
+   "right": 56.6,
+   "avg_pct": 0.089
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 694,
+   "per_week": 0.66,
+   "right": 58.6,
+   "avg_pct": 0.09
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 413,
+   "per_week": 0.39,
+   "right": 57.4,
+   "avg_pct": 0.083
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 231,
+   "per_week": 0.22,
+   "right": 57.1,
+   "avg_pct": 0.087
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 113,
+   "per_week": 0.11,
+   "right": 55.8,
+   "avg_pct": 0.016
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 50,
+   "per_week": 0.05,
+   "right": 48.0,
+   "avg_pct": -0.065
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 477,
+   "per_week": 0.45,
+   "right": 48.6,
+   "avg_pct": 0.07
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 293,
+   "per_week": 0.28,
+   "right": 47.8,
+   "avg_pct": 0.08
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 153,
+   "per_week": 0.15,
+   "right": 47.1,
+   "avg_pct": 0.044
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 81,
+   "per_week": 0.08,
+   "right": 44.4,
+   "avg_pct": -0.079
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 37,
+   "per_week": 0.04,
+   "right": 43.2,
+   "avg_pct": 0.093
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 16,
+   "per_week": 0.02,
+   "right": 43.8,
+   "avg_pct": 0.166
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 4,
+   "per_week": 0.0,
+   "right": 50.0,
+   "avg_pct": 0.3
+  }
+ ],
+ "oc|2013-10-01|SPY": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 626,
+   "per_week": 0.94,
+   "right": 54.2,
+   "avg_pct": 0.024
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 347,
+   "per_week": 0.52,
+   "right": 56.5,
+   "avg_pct": 0.034
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 158,
+   "per_week": 0.24,
+   "right": 60.8,
+   "avg_pct": 0.081
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 74,
+   "per_week": 0.11,
+   "right": 60.8,
+   "avg_pct": -0.039
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 33,
+   "per_week": 0.05,
+   "right": 60.6,
+   "avg_pct": 0.098
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 11,
+   "per_week": 0.02,
+   "right": 54.5,
+   "avg_pct": 0.045
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 5,
+   "per_week": 0.01,
+   "right": 60.0,
+   "avg_pct": 0.208
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 74,
+   "per_week": 0.11,
+   "right": 39.2,
+   "avg_pct": 0.019
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 43,
+   "per_week": 0.06,
+   "right": 39.5,
+   "avg_pct": 0.092
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 21,
+   "per_week": 0.03,
+   "right": 47.6,
+   "avg_pct": 0.195
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 8,
+   "per_week": 0.01,
+   "right": 62.5,
+   "avg_pct": 0.258
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 2,
+   "per_week": 0.0,
+   "right": 50.0,
+   "avg_pct": 0.602
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 1,
+   "per_week": 0.0,
+   "right": 100.0,
+   "avg_pct": 2.186
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 0,
+   "per_week": 0.0,
+   "right": null,
+   "avg_pct": null
+  }
+ ],
+ "oc|2013-10-01|best": [
+  {
+   "side": "up",
+   "cut": 0.58,
+   "n": 962,
+   "per_week": 1.45,
+   "right": 53.4,
+   "avg_pct": 0.027
+  },
+  {
+   "side": "up",
+   "cut": 0.6,
+   "n": 570,
+   "per_week": 0.86,
+   "right": 54.2,
+   "avg_pct": 0.037
+  },
+  {
+   "side": "up",
+   "cut": 0.62,
+   "n": 292,
+   "per_week": 0.44,
+   "right": 58.2,
+   "avg_pct": 0.05
+  },
+  {
+   "side": "up",
+   "cut": 0.64,
+   "n": 141,
+   "per_week": 0.21,
+   "right": 63.1,
+   "avg_pct": 0.222
+  },
+  {
+   "side": "up",
+   "cut": 0.66,
+   "n": 57,
+   "per_week": 0.09,
+   "right": 64.9,
+   "avg_pct": 0.225
+  },
+  {
+   "side": "up",
+   "cut": 0.68,
+   "n": 23,
+   "per_week": 0.03,
+   "right": 60.9,
+   "avg_pct": 0.187
+  },
+  {
+   "side": "up",
+   "cut": 0.7,
+   "n": 6,
+   "per_week": 0.01,
+   "right": 66.7,
+   "avg_pct": 0.267
+  },
+  {
+   "side": "down",
+   "cut": 0.58,
+   "n": 164,
+   "per_week": 0.25,
+   "right": 46.3,
+   "avg_pct": 0.14
+  },
+  {
+   "side": "down",
+   "cut": 0.6,
+   "n": 92,
+   "per_week": 0.14,
+   "right": 44.6,
+   "avg_pct": 0.172
+  },
+  {
+   "side": "down",
+   "cut": 0.62,
+   "n": 41,
+   "per_week": 0.06,
+   "right": 43.9,
+   "avg_pct": 0.153
+  },
+  {
+   "side": "down",
+   "cut": 0.64,
+   "n": 18,
+   "per_week": 0.03,
+   "right": 38.9,
+   "avg_pct": 0.216
+  },
+  {
+   "side": "down",
+   "cut": 0.66,
+   "n": 8,
+   "per_week": 0.01,
+   "right": 37.5,
+   "avg_pct": 0.37
+  },
+  {
+   "side": "down",
+   "cut": 0.68,
+   "n": 2,
+   "per_week": 0.0,
+   "right": 50.0,
+   "avg_pct": 1.07
+  },
+  {
+   "side": "down",
+   "cut": 0.7,
+   "n": 1,
+   "per_week": 0.0,
+   "right": 100.0,
+   "avg_pct": 2.877
+  }
+ ]
+}

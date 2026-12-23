@@ -1,0 +1,103 @@
+{
+ "SPY": {
+  "2009_2017": {
+   "trades": 37,
+   "per_week": 0.08,
+   "win": 83.8,
+   "base_win": 58.5,
+   "p": 0.0009,
+   "avg_pct": 0.374,
+   "base_avg_pct": 0.135,
+   "avg_days": 3.3,
+   "worst_pct": -14.02
+  },
+  "2018_2026": {
+   "trades": 44,
+   "per_week": 0.09,
+   "win": 70.5,
+   "base_win": 58.9,
+   "p": 0.0591,
+   "avg_pct": 0.57,
+   "base_avg_pct": 0.141,
+   "avg_days": 3.2,
+   "worst_pct": -4.13
+  }
+ },
+ "QQQ": {
+  "2009_2017": {
+   "trades": 41,
+   "per_week": 0.09,
+   "win": 75.6,
+   "base_win": 60.0,
+   "p": 0.0204,
+   "avg_pct": 0.514,
+   "base_avg_pct": 0.184,
+   "avg_days": 3.5,
+   "worst_pct": -6.01
+  },
+  "2018_2026": {
+   "trades": 40,
+   "per_week": 0.09,
+   "win": 82.5,
+   "base_win": 58.4,
+   "p": 0.001,
+   "avg_pct": 0.756,
+   "base_avg_pct": 0.214,
+   "avg_days": 3.4,
+   "worst_pct": -4.58
+  }
+ },
+ "IWM": {
+  "2009_2017": {
+   "trades": 39,
+   "per_week": 0.08,
+   "win": 89.7,
+   "base_win": 56.5,
+   "p": 0.0,
+   "avg_pct": 0.586,
+   "base_avg_pct": 0.195,
+   "avg_days": 3.4,
+   "worst_pct": -17.39
+  },
+  "2018_2026": {
+   "trades": 39,
+   "per_week": 0.08,
+   "win": 74.4,
+   "base_win": 51.7,
+   "p": 0.0023,
+   "avg_pct": 0.452,
+   "base_avg_pct": 0.073,
+   "avg_days": 3.7,
+   "worst_pct": -6.11
+  }
+ },
+ "DIA": {
+  "2009_2017": {
+   "trades": 43,
+   "per_week": 0.09,
+   "win": 83.7,
+   "base_win": 59.4,
+   "p": 0.0006,
+   "avg_pct": 0.141,
+   "base_avg_pct": 0.155,
+   "avg_days": 3.6,
+   "worst_pct": -12.76
+  },
+  "2018_2026": {
+   "trades": 45,
+   "per_week": 0.1,
+   "win": 68.9,
+   "base_win": 55.7,
+   "p": 0.0377,
+   "avg_pct": 0.322,
+   "base_avg_pct": 0.094,
+   "avg_days": 3.7,
+   "worst_pct": -4.48
+  }
+ },
+ "verdict": {
+  "spy_both_halves": false,
+  "funds_right_2018_2026": "4 of 4",
+  "pass": false
+ }
+}

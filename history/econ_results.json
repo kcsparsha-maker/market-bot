@@ -1,0 +1,67 @@
+{
+ "n_days_with_events": 410,
+ "period": [
+  "2022-12-15",
+  "2026-12-10"
+ ],
+ "normal_range_x": 0.991,
+ "groups": {
+  "growth": {
+   "n": 172,
+   "n_big": 62,
+   "range_x_all": 1.026,
+   "range_x_big": 1.111,
+   "continue_all": {
+    "n": 166,
+    "pct": 46.4,
+    "p": 0.352
+   },
+   "continue_big": {
+    "n": 59,
+    "pct": 39.0,
+    "p": 0.091
+   }
+  },
+  "inflation": {
+   "n": 159,
+   "n_big": 84,
+   "range_x_all": 1.103,
+   "range_x_big": 1.13,
+   "continue_all": {
+    "n": 155,
+    "pct": 46.5,
+    "p": 0.377
+   },
+   "continue_big": {
+    "n": 83,
+    "pct": 47.0,
+    "p": 0.583
+   },
+   "textbook_big": {
+    "n": 84,
+    "pct": 42.9,
+    "p": 0.19
+   },
+   "textbook_reaction_big": {
+    "n": 83,
+    "pct": 75.9
+   }
+  },
+  "jobs": {
+   "n": 241,
+   "n_big": 81,
+   "range_x_all": 1.146,
+   "range_x_big": 1.195,
+   "continue_all": {
+    "n": 227,
+    "pct": 51.1,
+    "p": 0.74
+   },
+   "continue_big": {
+    "n": 75,
+    "pct": 48.0,
+    "p": 0.729
+   }
+  }
+ }
+}

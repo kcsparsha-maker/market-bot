@@ -1,0 +1,4128 @@
+{
+ "generated": "2026-12-12T02:12-05:00",
+ "train_frac": 0.6,
+ "SPX": {
+  "period": [
+   "2022-03-30",
+   "2026-12-11"
+  ],
+  "test_from": "2024-12-18",
+  "levels": {
+   "ON-Low": {
+    "train": {
+     "touches": 369,
+     "bounce": 38.8,
+     "bounce_rand": 36.8,
+     "p_bounce": 0.4299,
+     "breaks": 199,
+     "follow": 39.2,
+     "follow_rand": 41.6,
+     "p_follow": 0.4994
+    },
+    "test": {
+     "touches": 271,
+     "bounce": 37.6,
+     "bounce_rand": 43.5,
+     "p_bounce": 0.0522,
+     "breaks": 154,
+     "follow": 37.0,
+     "follow_rand": 45.1,
+     "p_follow": 0.0434
+    }
+   },
+   "ON-High": {
+    "train": {
+     "touches": 371,
+     "bounce": 37.7,
+     "bounce_rand": 32.8,
+     "p_bounce": 0.0414,
+     "breaks": 204,
+     "follow": 41.2,
+     "follow_rand": 36.5,
+     "p_follow": 0.1699
+    },
+    "test": {
+     "touches": 278,
+     "bounce": 36.7,
+     "bounce_rand": 34.9,
+     "p_bounce": 0.5199,
+     "breaks": 148,
+     "follow": 31.1,
+     "follow_rand": 37.9,
+     "p_follow": 0.0891
+    }
+   },
+   "Cam-L3": {
+    "train": {
+     "touches": 334,
+     "bounce": 42.8,
+     "bounce_rand": 35.8,
+     "p_bounce": 0.0074,
+     "breaks": 162,
+     "follow": 50.6,
+     "follow_rand": 40.1,
+     "p_follow": 0.0061
+    },
+    "test": {
+     "touches": 249,
+     "bounce": 36.5,
+     "bounce_rand": 41.0,
+     "p_bounce": 0.154,
+     "breaks": 133,
+     "follow": 37.6,
+     "follow_rand": 43.0,
+     "p_follow": 0.2047
+    }
+   },
+   "OR15-Low": {
+    "train": {
+     "touches": 402,
+     "bounce": 37.3,
+     "bounce_rand": 36.8,
+     "p_bounce": 0.8153,
+     "breaks": 236,
+     "follow": 45.3,
+     "follow_rand": 41.5,
+     "p_follow": 0.2356
+    },
+    "test": {
+     "touches": 280,
+     "bounce": 45.0,
+     "bounce_rand": 43.5,
+     "p_bounce": 0.6092,
+     "breaks": 140,
+     "follow": 45.7,
+     "follow_rand": 45.1,
+     "p_follow": 0.8858
+    }
+   },
+   "Midnight-Open": {
+    "train": {
+     "touches": 405,
+     "bounce": 42.2,
+     "bounce_rand": 34.9,
+     "p_bounce": 0.0019,
+     "breaks": 219,
+     "follow": 42.9,
+     "follow_rand": 39.3,
+     "p_follow": 0.2699
+    },
+    "test": {
+     "touches": 280,
+     "bounce": 41.4,
+     "bounce_rand": 39.9,
+     "p_bounce": 0.6035,
+     "breaks": 146,
+     "follow": 43.2,
+     "follow_rand": 42.3,
+     "p_follow": 0.8408
+    }
+   },
+   "S2": {
+    "train": {
+     "touches": 137,
+     "bounce": 31.4,
+     "bounce_rand": 36.6,
+     "p_bounce": 0.2056,
+     "breaks": 76,
+     "follow": 35.5,
+     "follow_rand": 41.3,
+     "p_follow": 0.3074
+    },
+    "test": {
+     "touches": 127,
+     "bounce": 34.6,
+     "bounce_rand": 42.1,
+     "p_bounce": 0.0906,
+     "breaks": 73,
+     "follow": 42.5,
+     "follow_rand": 43.5,
+     "p_follow": 0.8557
+    }
+   },
+   "Cam-H4": {
+    "train": {
+     "touches": 291,
+     "bounce": 34.0,
+     "bounce_rand": 33.6,
+     "p_bounce": 0.8669,
+     "breaks": 164,
+     "follow": 47.6,
+     "follow_rand": 37.6,
+     "p_follow": 0.0086
+    },
+    "test": {
+     "touches": 194,
+     "bounce": 34.5,
+     "bounce_rand": 36.8,
+     "p_bounce": 0.5196,
+     "breaks": 110,
+     "follow": 29.1,
+     "follow_rand": 39.4,
+     "p_follow": 0.0273
+    }
+   },
+   "S1": {
+    "train": {
+     "touches": 276,
+     "bounce": 41.3,
+     "bounce_rand": 36.0,
+     "p_bounce": 0.0656,
+     "breaks": 141,
+     "follow": 38.3,
+     "follow_rand": 40.5,
+     "p_follow": 0.5967
+    },
+    "test": {
+     "touches": 208,
+     "bounce": 42.8,
+     "bounce_rand": 41.3,
+     "p_bounce": 0.6686,
+     "breaks": 106,
+     "follow": 39.6,
+     "follow_rand": 43.1,
+     "p_follow": 0.4663
+    }
+   },
+   "PDH": {
+    "train": {
+     "touches": 319,
+     "bounce": 34.5,
+     "bounce_rand": 34.0,
+     "p_bounce": 0.8638,
+     "breaks": 179,
+     "follow": 40.8,
+     "follow_rand": 38.1,
+     "p_follow": 0.4596
+    },
+    "test": {
+     "touches": 218,
+     "bounce": 31.7,
+     "bounce_rand": 37.4,
+     "p_bounce": 0.0781,
+     "breaks": 125,
+     "follow": 35.2,
+     "follow_rand": 40.1,
+     "p_follow": 0.2671
+    }
+   },
+   "SMA20": {
+    "train": {
+     "touches": 84,
+     "bounce": 39.3,
+     "bounce_rand": 35.1,
+     "p_bounce": 0.4268,
+     "breaks": 43,
+     "follow": 34.9,
+     "follow_rand": 39.3,
+     "p_follow": 0.5504
+    },
+    "test": {
+     "touches": 94,
+     "bounce": 38.3,
+     "bounce_rand": 39.4,
+     "p_bounce": 0.8201,
+     "breaks": 53,
+     "follow": 30.2,
+     "follow_rand": 42.0,
+     "p_follow": 0.0824
+    }
+   },
+   "PW-Low": {
+    "train": {
+     "touches": 108,
+     "bounce": 38.9,
+     "bounce_rand": 35.2,
+     "p_bounce": 0.4235,
+     "breaks": 60,
+     "follow": 36.7,
+     "follow_rand": 39.5,
+     "p_follow": 0.6486
+    },
+    "test": {
+     "touches": 94,
+     "bounce": 36.2,
+     "bounce_rand": 40.0,
+     "p_bounce": 0.4491,
+     "breaks": 55,
+     "follow": 27.3,
+     "follow_rand": 41.8,
+     "p_follow": 0.0288
+    }
+   },
+   "PDC": {
+    "train": {
+     "touches": 384,
+     "bounce": 37.0,
+     "bounce_rand": 34.9,
+     "p_bounce": 0.3903,
+     "breaks": 220,
+     "follow": 35.5,
+     "follow_rand": 39.2,
+     "p_follow": 0.2495
+    },
+    "test": {
+     "touches": 272,
+     "bounce": 33.8,
+     "bounce_rand": 39.9,
+     "p_bounce": 0.0408,
+     "breaks": 163,
+     "follow": 36.2,
+     "follow_rand": 42.2,
+     "p_follow": 0.1195
+    }
+   },
+   "Cam-H3": {
+    "train": {
+     "touches": 364,
+     "bounce": 42.9,
+     "bounce_rand": 34.1,
+     "p_bounce": 0.0004,
+     "breaks": 184,
+     "follow": 45.1,
+     "follow_rand": 38.4,
+     "p_follow": 0.0596
+    },
+    "test": {
+     "touches": 258,
+     "bounce": 37.6,
+     "bounce_rand": 37.7,
+     "p_bounce": 0.9738,
+     "breaks": 131,
+     "follow": 45.0,
+     "follow_rand": 40.7,
+     "p_follow": 0.3102
+    }
+   },
+   "Cam-L4": {
+    "train": {
+     "touches": 254,
+     "bounce": 40.2,
+     "bounce_rand": 36.0,
+     "p_bounce": 0.1705,
+     "breaks": 129,
+     "follow": 39.5,
+     "follow_rand": 40.5,
+     "p_follow": 0.8229
+    },
+    "test": {
+     "touches": 195,
+     "bounce": 41.5,
+     "bounce_rand": 41.4,
+     "p_bounce": 0.9697,
+     "breaks": 103,
+     "follow": 36.9,
+     "follow_rand": 43.1,
+     "p_follow": 0.2056
+    }
+   },
+   "R1": {
+    "train": {
+     "touches": 309,
+     "bounce": 38.2,
+     "bounce_rand": 33.5,
+     "p_bounce": 0.0842,
+     "breaks": 163,
+     "follow": 48.5,
+     "follow_rand": 37.8,
+     "p_follow": 0.0049
+    },
+    "test": {
+     "touches": 217,
+     "bounce": 33.2,
+     "bounce_rand": 36.7,
+     "p_bounce": 0.2791,
+     "breaks": 118,
+     "follow": 27.1,
+     "follow_rand": 39.5,
+     "p_follow": 0.0059
+    }
+   },
+   "SMA50": {
+    "train": {
+     "touches": 63,
+     "bounce": 36.5,
+     "bounce_rand": 34.9,
+     "p_bounce": 0.7919,
+     "breaks": 34,
+     "follow": 50.0,
+     "follow_rand": 39.6,
+     "p_follow": 0.2165
+    },
+    "test": {
+     "touches": 58,
+     "bounce": 37.9,
+     "bounce_rand": 39.3,
+     "p_bounce": 0.8289,
+     "breaks": 32,
+     "follow": 46.9,
+     "follow_rand": 41.3,
+     "p_follow": 0.5187
+    }
+   },
+   "OR15-High": {
+    "train": {
+     "touches": 414,
+     "bounce": 42.3,
+     "bounce_rand": 32.8,
+     "p_bounce": 0.0,
+     "breaks": 221,
+     "follow": 43.9,
+     "follow_rand": 36.5,
+     "p_follow": 0.0234
+    },
+    "test": {
+     "touches": 268,
+     "bounce": 39.9,
+     "bounce_rand": 34.9,
+     "p_bounce": 0.0813,
+     "breaks": 149,
+     "follow": 32.2,
+     "follow_rand": 37.9,
+     "p_follow": 0.1554
+    }
+   },
+   "R2": {
+    "train": {
+     "touches": 175,
+     "bounce": 34.9,
+     "bounce_rand": 33.3,
+     "p_bounce": 0.6541,
+     "breaks": 91,
+     "follow": 38.5,
+     "follow_rand": 37.1,
+     "p_follow": 0.7845
+    },
+    "test": {
+     "touches": 106,
+     "bounce": 38.7,
+     "bounce_rand": 35.4,
+     "p_bounce": 0.4831,
+     "breaks": 41,
+     "follow": 14.6,
+     "follow_rand": 38.2,
+     "p_follow": 0.0019
+    }
+   },
+   "Asia-Low": {
+    "train": {
+     "touches": 386,
+     "bounce": 40.4,
+     "bounce_rand": 35.3,
+     "p_bounce": 0.0373,
+     "breaks": 202,
+     "follow": 45.0,
+     "follow_rand": 39.7,
+     "p_follow": 0.1211
+    },
+    "test": {
+     "touches": 273,
+     "bounce": 39.6,
+     "bounce_rand": 41.2,
+     "p_bounce": 0.573,
+     "breaks": 149,
+     "follow": 38.9,
+     "follow_rand": 43.1,
+     "p_follow": 0.3018
+    }
+   },
+   "Round": {
+    "train": {
+     "touches": 614,
+     "bounce": 38.8,
+     "bounce_rand": 34.8,
+     "p_bounce": 0.0391,
+     "breaks": 318,
+     "follow": 40.6,
+     "follow_rand": 38.9,
+     "p_follow": 0.5494
+    },
+    "test": {
+     "touches": 530,
+     "bounce": 36.4,
+     "bounce_rand": 39.1,
+     "p_bounce": 0.2102,
+     "breaks": 290,
+     "follow": 36.6,
+     "follow_rand": 41.4,
+     "p_follow": 0.0964
+    }
+   },
+   "Pivot": {
+    "train": {
+     "touches": 357,
+     "bounce": 39.5,
+     "bounce_rand": 35.0,
+     "p_bounce": 0.0738,
+     "breaks": 191,
+     "follow": 47.6,
+     "follow_rand": 39.1,
+     "p_follow": 0.0156
+    },
+    "test": {
+     "touches": 255,
+     "bounce": 39.2,
+     "bounce_rand": 39.8,
+     "p_bounce": 0.8588,
+     "breaks": 135,
+     "follow": 48.1,
+     "follow_rand": 42.2,
+     "p_follow": 0.1586
+    }
+   },
+   "PW-High": {
+    "train": {
+     "touches": 154,
+     "bounce": 30.5,
+     "bounce_rand": 34.1,
+     "p_bounce": 0.3436,
+     "breaks": 85,
+     "follow": 40.0,
+     "follow_rand": 38.2,
+     "p_follow": 0.7385
+    },
+    "test": {
+     "touches": 108,
+     "bounce": 30.6,
+     "bounce_rand": 38.5,
+     "p_bounce": 0.0886,
+     "breaks": 57,
+     "follow": 31.6,
+     "follow_rand": 40.9,
+     "p_follow": 0.1518
+    }
+   },
+   "London-Low": {
+    "train": {
+     "touches": 390,
+     "bounce": 38.2,
+     "bounce_rand": 35.6,
+     "p_bounce": 0.2842,
+     "breaks": 220,
+     "follow": 47.7,
+     "follow_rand": 40.2,
+     "p_follow": 0.0233
+    },
+    "test": {
+     "touches": 291,
+     "bounce": 40.9,
+     "bounce_rand": 41.5,
+     "p_bounce": 0.8424,
+     "breaks": 159,
+     "follow": 44.0,
+     "follow_rand": 43.2,
+     "p_follow": 0.8327
+    }
+   },
+   "pVWAP": {
+    "train": {
+     "touches": 336,
+     "bounce": 38.1,
+     "bounce_rand": 35.0,
+     "p_bounce": 0.2347,
+     "breaks": 183,
+     "follow": 45.4,
+     "follow_rand": 39.3,
+     "p_follow": 0.0921
+    },
+    "test": {
+     "touches": 230,
+     "bounce": 37.8,
+     "bounce_rand": 39.8,
+     "p_bounce": 0.5395,
+     "breaks": 126,
+     "follow": 46.8,
+     "follow_rand": 42.2,
+     "p_follow": 0.2967
+    }
+   },
+   "5d-High": {
+    "train": {
+     "touches": 185,
+     "bounce": 25.9,
+     "bounce_rand": 33.9,
+     "p_bounce": 0.0229,
+     "breaks": 111,
+     "follow": 41.4,
+     "follow_rand": 38.1,
+     "p_follow": 0.4638
+    },
+    "test": {
+     "touches": 118,
+     "bounce": 28.8,
+     "bounce_rand": 37.2,
+     "p_bounce": 0.0597,
+     "breaks": 60,
+     "follow": 30.0,
+     "follow_rand": 40.0,
+     "p_follow": 0.1126
+    }
+   },
+   "London-High": {
+    "train": {
+     "touches": 398,
+     "bounce": 38.9,
+     "bounce_rand": 34.1,
+     "p_bounce": 0.0432,
+     "breaks": 223,
+     "follow": 40.4,
+     "follow_rand": 38.3,
+     "p_follow": 0.5284
+    },
+    "test": {
+     "touches": 287,
+     "bounce": 40.8,
+     "bounce_rand": 37.5,
+     "p_bounce": 0.2528,
+     "breaks": 152,
+     "follow": 31.6,
+     "follow_rand": 40.0,
+     "p_follow": 0.0339
+    }
+   },
+   "5d-POC": {
+    "train": {
+     "touches": 226,
+     "bounce": 33.6,
+     "bounce_rand": 35.0,
+     "p_bounce": 0.6626,
+     "breaks": 136,
+     "follow": 48.5,
+     "follow_rand": 39.3,
+     "p_follow": 0.0269
+    },
+    "test": {
+     "touches": 155,
+     "bounce": 38.7,
+     "bounce_rand": 39.6,
+     "p_bounce": 0.8234,
+     "breaks": 82,
+     "follow": 43.9,
+     "follow_rand": 42.2,
+     "p_follow": 0.7539
+    }
+   },
+   "Asia-High": {
+    "train": {
+     "touches": 387,
+     "bounce": 38.0,
+     "bounce_rand": 34.5,
+     "p_bounce": 0.1443,
+     "breaks": 225,
+     "follow": 33.3,
+     "follow_rand": 38.8,
+     "p_follow": 0.0948
+    },
+    "test": {
+     "touches": 264,
+     "bounce": 39.4,
+     "bounce_rand": 38.2,
+     "p_bounce": 0.6785,
+     "breaks": 140,
+     "follow": 39.3,
+     "follow_rand": 40.7,
+     "p_follow": 0.7319
+    }
+   },
+   "5d-Low": {
+    "train": {
+     "touches": 125,
+     "bounce": 41.6,
+     "bounce_rand": 36.0,
+     "p_bounce": 0.1922,
+     "breaks": 68,
+     "follow": 38.2,
+     "follow_rand": 40.5,
+     "p_follow": 0.7012
+    },
+    "test": {
+     "touches": 96,
+     "bounce": 39.6,
+     "bounce_rand": 41.1,
+     "p_bounce": 0.7555,
+     "breaks": 50,
+     "follow": 40.0,
+     "follow_rand": 42.9,
+     "p_follow": 0.675
+    }
+   },
+   "PDL": {
+    "train": {
+     "touches": 272,
+     "bounce": 39.7,
+     "bounce_rand": 35.9,
+     "p_bounce": 0.1873,
+     "breaks": 149,
+     "follow": 36.2,
+     "follow_rand": 40.2,
+     "p_follow": 0.3279
+    },
+    "test": {
+     "touches": 195,
+     "bounce": 41.5,
+     "bounce_rand": 41.0,
+     "p_bounce": 0.8798,
+     "breaks": 105,
+     "follow": 42.9,
+     "follow_rand": 43.3,
+     "p_follow": 0.9246
+    }
+   }
+  },
+  "breaks": {
+   "best_by_train_R": {
+    "confirm": 1,
+    "buf": 0.0,
+    "stop": 0.1,
+    "target": "1atr",
+    "window": "midday",
+    "train_R": 0.2,
+    "train_edge": -0.059,
+    "train_n": 2799,
+    "test_R": 0.037,
+    "test_rand_R": 0.111,
+    "test_n": 1977,
+    "test_edge": -0.074,
+    "p_test_vs_rand": 0.5005,
+    "p_test_vs_0": 0.3975
+   },
+   "best_by_train_edge": {
+    "confirm": 3,
+    "buf": 0.03,
+    "stop": 0.25,
+    "target": "1atr",
+    "window": "first_hour",
+    "train_R": 0.038,
+    "train_edge": 0.066,
+    "train_n": 1835,
+    "test_R": 0.016,
+    "test_rand_R": -0.015,
+    "test_n": 1540,
+    "test_edge": 0.031,
+    "p_test_vs_rand": 0.695,
+    "p_test_vs_0": 0.5328
+   },
+   "current_rule": {
+    "confirm": 2,
+    "buf": 0.03,
+    "stop": 0.25,
+    "target": "next",
+    "window": "all",
+    "train_R": 0.022,
+    "train_edge": -0.037,
+    "train_n": 6175,
+    "test_R": 0.024,
+    "test_rand_R": 0.044,
+    "test_n": 4418,
+    "test_edge": -0.02,
+    "p_test_vs_rand": 0.5416,
+    "p_test_vs_0": 0.032
+   },
+   "top10": [
+    {
+     "confirm": 1,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "midday",
+     "train_R": 0.2,
+     "train_edge": -0.059,
+     "train_n": 2799,
+     "test_R": 0.037,
+     "test_rand_R": 0.111,
+     "test_n": 1977,
+     "test_edge": -0.074,
+     "p_test_vs_rand": 0.5005,
+     "p_test_vs_0": 0.3975
+    },
+    {
+     "confirm": 1,
+     "buf": 0.03,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "midday",
+     "train_R": 0.149,
+     "train_edge": -0.102,
+     "train_n": 2813,
+     "test_R": 0.013,
+     "test_rand_R": 0.072,
+     "test_n": 1951,
+     "test_edge": -0.059,
+     "p_test_vs_rand": 0.5573,
+     "p_test_vs_0": 0.7223
+    },
+    {
+     "confirm": 1,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "0.5atr",
+     "window": "midday",
+     "train_R": 0.146,
+     "train_edge": -0.006,
+     "train_n": 2799,
+     "test_R": 0.003,
+     "test_rand_R": 0.138,
+     "test_n": 1977,
+     "test_edge": -0.135,
+     "p_test_vs_rand": 0.1696,
+     "p_test_vs_0": 0.9324
+    },
+    {
+     "confirm": 2,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "midday",
+     "train_R": 0.135,
+     "train_edge": -0.167,
+     "train_n": 3008,
+     "test_R": 0.009,
+     "test_rand_R": 0.04,
+     "test_n": 2061,
+     "test_edge": -0.031,
+     "p_test_vs_rand": 0.7394,
+     "p_test_vs_0": 0.7987
+    },
+    {
+     "confirm": 1,
+     "buf": 0.1,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "last_2h",
+     "train_R": 0.124,
+     "train_edge": -0.071,
+     "train_n": 941,
+     "test_R": -0.195,
+     "test_rand_R": 0.057,
+     "test_n": 482,
+     "test_edge": -0.252,
+     "p_test_vs_rand": 0.031,
+     "p_test_vs_0": 0.0
+    },
+    {
+     "confirm": 1,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "all",
+     "train_R": 0.119,
+     "train_edge": -0.103,
+     "train_n": 7182,
+     "test_R": 0.07,
+     "test_rand_R": 0.123,
+     "test_n": 5182,
+     "test_edge": -0.053,
+     "p_test_vs_rand": 0.4879,
+     "p_test_vs_0": 0.0125
+    },
+    {
+     "confirm": 3,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "first_hour",
+     "train_R": 0.117,
+     "train_edge": 0.024,
+     "train_n": 2211,
+     "test_R": 0.078,
+     "test_rand_R": 0.134,
+     "test_n": 1815,
+     "test_edge": -0.056,
+     "p_test_vs_rand": 0.6534,
+     "p_test_vs_0": 0.042
+    },
+    {
+     "confirm": 2,
+     "buf": 0.03,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "midday",
+     "train_R": 0.115,
+     "train_edge": -0.177,
+     "train_n": 2951,
+     "test_R": 0.02,
+     "test_rand_R": -0.006,
+     "test_n": 2053,
+     "test_edge": 0.026,
+     "p_test_vs_rand": 0.7592,
+     "p_test_vs_0": 0.5365
+    },
+    {
+     "confirm": 3,
+     "buf": 0.03,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "midday",
+     "train_R": 0.114,
+     "train_edge": -0.14,
+     "train_n": 3056,
+     "test_R": 0.026,
+     "test_rand_R": 0.062,
+     "test_n": 2163,
+     "test_edge": -0.036,
+     "p_test_vs_rand": 0.6627,
+     "p_test_vs_0": 0.368
+    },
+    {
+     "confirm": 1,
+     "buf": 0.03,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "all",
+     "train_R": 0.109,
+     "train_edge": -0.087,
+     "train_n": 6708,
+     "test_R": 0.043,
+     "test_rand_R": 0.103,
+     "test_n": 4812,
+     "test_edge": -0.06,
+     "p_test_vs_rand": 0.3846,
+     "p_test_vs_0": 0.0869
+    }
+   ],
+   "n_combos": 324,
+   "per_level_current_rule": {
+    "ON-Low": {
+     "train_R": -0.047,
+     "test_R": 0.002,
+     "test_n": 190,
+     "p": 0.9689
+    },
+    "ON-High": {
+     "train_R": 0.031,
+     "test_R": -0.003,
+     "test_n": 193,
+     "p": 0.9619
+    },
+    "Cam-L3": {
+     "train_R": 0.048,
+     "test_R": 0.017,
+     "test_n": 160,
+     "p": 0.7714
+    },
+    "OR15-Low": {
+     "train_R": -0.025,
+     "test_R": 0.108,
+     "test_n": 187,
+     "p": 0.0432
+    },
+    "Midnight-Open": {
+     "train_R": 0.002,
+     "test_R": -0.006,
+     "test_n": 189,
+     "p": 0.9132
+    },
+    "Cam-H4": {
+     "train_R": 0.118,
+     "test_R": -0.014,
+     "test_n": 131,
+     "p": 0.8356
+    },
+    "S2": {
+     "train_R": -0.071,
+     "test_R": 0.038,
+     "test_n": 93,
+     "p": 0.6601
+    },
+    "S1": {
+     "train_R": 0.02,
+     "test_R": 0.087,
+     "test_n": 135,
+     "p": 0.1982
+    },
+    "PDH": {
+     "train_R": 0.014,
+     "test_R": 0.045,
+     "test_n": 154,
+     "p": 0.4396
+    },
+    "SMA20": {
+     "train_R": -0.075,
+     "test_R": -0.032,
+     "test_n": 65,
+     "p": 0.8236
+    },
+    "PW-Low": {
+     "train_R": -0.008,
+     "test_R": -0.144,
+     "test_n": 72,
+     "p": 0.1931
+    },
+    "PDC": {
+     "train_R": -0.039,
+     "test_R": 0.018,
+     "test_n": 197,
+     "p": 0.7167
+    },
+    "Cam-L4": {
+     "train_R": 0.043,
+     "test_R": 0.028,
+     "test_n": 128,
+     "p": 0.6884
+    },
+    "Cam-H3": {
+     "train_R": 0.005,
+     "test_R": 0.08,
+     "test_n": 163,
+     "p": 0.1309
+    },
+    "R1": {
+     "train_R": 0.101,
+     "test_R": 0.068,
+     "test_n": 145,
+     "p": 0.249
+    },
+    "SMA50": {
+     "train_R": -0.031,
+     "test_R": -0.037,
+     "test_n": 41,
+     "p": 0.7721
+    },
+    "OR15-High": {
+     "train_R": 0.025,
+     "test_R": -0.021,
+     "test_n": 195,
+     "p": 0.6838
+    },
+    "R2": {
+     "train_R": 0.171,
+     "test_R": -0.031,
+     "test_n": 63,
+     "p": 0.7349
+    },
+    "Asia-Low": {
+     "train_R": 0.021,
+     "test_R": 0.024,
+     "test_n": 182,
+     "p": 0.6598
+    },
+    "Round": {
+     "train_R": 0.057,
+     "test_R": -0.01,
+     "test_n": 372,
+     "p": 0.8056
+    },
+    "Pivot": {
+     "train_R": 0.037,
+     "test_R": 0.06,
+     "test_n": 169,
+     "p": 0.2793
+    },
+    "PW-High": {
+     "train_R": 0.029,
+     "test_R": -0.01,
+     "test_n": 69,
+     "p": 0.9063
+    },
+    "London-Low": {
+     "train_R": 0.015,
+     "test_R": 0.089,
+     "test_n": 193,
+     "p": 0.0839
+    },
+    "pVWAP": {
+     "train_R": 0.033,
+     "test_R": 0.088,
+     "test_n": 153,
+     "p": 0.1003
+    },
+    "5d-High": {
+     "train_R": 0.039,
+     "test_R": 0.005,
+     "test_n": 75,
+     "p": 0.9528
+    },
+    "London-High": {
+     "train_R": -0.016,
+     "test_R": -0.003,
+     "test_n": 197,
+     "p": 0.9552
+    },
+    "5d-POC": {
+     "train_R": 0.127,
+     "test_R": -0.021,
+     "test_n": 105,
+     "p": 0.7617
+    },
+    "Asia-High": {
+     "train_R": 0.003,
+     "test_R": 0.025,
+     "test_n": 190,
+     "p": 0.619
+    },
+    "5d-Low": {
+     "train_R": 0.076,
+     "test_R": -0.002,
+     "test_n": 74,
+     "p": 0.983
+    },
+    "PDL": {
+     "train_R": -0.058,
+     "test_R": 0.083,
+     "test_n": 138,
+     "p": 0.1917
+    }
+   },
+   "median_test_R": 0.01
+  },
+  "orb": {
+   "best": {
+    "or_min": 15,
+    "confirm": 2,
+    "stop": "mid",
+    "target": "close",
+    "train_R": 0.242,
+    "train_n": 674,
+    "test_R": 0.103,
+    "test_n": 491,
+    "p_test": 0.1899,
+    "test_win": 36.5
+   },
+   "top5": [
+    {
+     "or_min": 15,
+     "confirm": 2,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.242,
+     "train_n": 674,
+     "test_R": 0.103,
+     "test_n": 491,
+     "p_test": 0.1899,
+     "test_win": 36.5
+    },
+    {
+     "or_min": 5,
+     "confirm": 2,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.226,
+     "train_n": 677,
+     "test_R": 0.166,
+     "test_n": 492,
+     "p_test": 0.1132,
+     "test_win": 29.9
+    },
+    {
+     "or_min": 15,
+     "confirm": 1,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.172,
+     "train_n": 677,
+     "test_R": 0.134,
+     "test_n": 491,
+     "p_test": 0.1447,
+     "test_win": 31.6
+    },
+    {
+     "or_min": 30,
+     "confirm": 1,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.171,
+     "train_n": 670,
+     "test_R": 0.096,
+     "test_n": 488,
+     "p_test": 0.1989,
+     "test_win": 36.9
+    },
+    {
+     "or_min": 30,
+     "confirm": 2,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.167,
+     "train_n": 668,
+     "test_R": 0.066,
+     "test_n": 485,
+     "p_test": 0.2966,
+     "test_win": 40.4
+    }
+   ]
+  },
+  "momentum": {
+   "train": {
+    "first30_last30_same": 50.7,
+    "n1": 678,
+    "base1": 50.1,
+    "p1": 0.7374,
+    "o30_rest_same": 51.3,
+    "n2": 678,
+    "base2": 50.2,
+    "p2": 0.5725,
+    "bigo30_rest_same": 54.4,
+    "n3": 204,
+    "base3": 50.2,
+    "p3": 0.226
+   },
+   "test": {
+    "first30_last30_same": 46.7,
+    "n1": 492,
+    "base1": 49.9,
+    "p1": 0.1646,
+    "o30_rest_same": 51.4,
+    "n2": 492,
+    "base2": 50.2,
+    "p2": 0.5794,
+    "bigo30_rest_same": 53.4,
+    "n3": 148,
+    "base3": 50.0,
+    "p3": 0.4162
+   },
+   "all": {
+    "first30_last30_same": 49.1,
+    "n1": 1170,
+    "base1": 50.0,
+    "p1": 0.5245,
+    "o30_rest_same": 51.4,
+    "n2": 1170,
+    "base2": 50.2,
+    "p2": 0.4355,
+    "bigo30_rest_same": 54.1,
+    "n3": 351,
+    "base3": 50.1,
+    "p3": 0.1294
+   }
+  },
+  "filters": {
+   "breaks_current_rule": {
+    "VIX>20": {
+     "yes_R": -0.028,
+     "yes_n": 1057,
+     "no_R": 0.04,
+     "no_n": 3361,
+     "p": 0.0109
+    },
+    "correction/rally": {
+     "yes_R": 0.04,
+     "yes_n": 1699,
+     "no_R": 0.014,
+     "no_n": 2719,
+     "p": 0.2573
+    },
+    "top_risk>=60": {
+     "yes_R": -0.017,
+     "yes_n": 1948,
+     "no_R": 0.056,
+     "no_n": 2470,
+     "p": 0.0014
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.028,
+     "yes_n": 3967,
+     "no_R": -0.009,
+     "no_n": 451,
+     "p": 0.2923
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": -0.015,
+     "yes_n": 1052,
+     "no_R": 0.036,
+     "no_n": 3366,
+     "p": 0.0614
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.052,
+     "yes_n": 819,
+     "no_R": 0.042,
+     "no_n": 3599,
+     "p": 0.0021
+    }
+   },
+   "breaks_random_levels": {
+    "VIX>20": {
+     "yes_R": 0.041,
+     "yes_n": 211,
+     "no_R": 0.046,
+     "no_n": 531,
+     "p": 0.9472
+    },
+    "correction/rally": {
+     "yes_R": 0.028,
+     "yes_n": 302,
+     "no_R": 0.056,
+     "no_n": 440,
+     "p": 0.6508
+    },
+    "top_risk>=60": {
+     "yes_R": 0.033,
+     "yes_n": 356,
+     "no_R": 0.055,
+     "no_n": 386,
+     "p": 0.7256
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.055,
+     "yes_n": 682,
+     "no_R": -0.077,
+     "no_n": 60,
+     "p": 0.2004
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.147,
+     "yes_n": 237,
+     "no_R": -0.004,
+     "no_n": 505,
+     "p": 0.042
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": 0.004,
+     "yes_n": 159,
+     "no_R": 0.055,
+     "no_n": 583,
+     "p": 0.486
+    }
+   },
+   "orb_best": {
+    "VIX>20": {
+     "yes_R": -0.067,
+     "yes_n": 120,
+     "no_R": 0.158,
+     "no_n": 371,
+     "p": 0.1695
+    },
+    "correction/rally": {
+     "yes_R": -0.005,
+     "yes_n": 189,
+     "no_R": 0.17,
+     "no_n": 302,
+     "p": 0.2574
+    },
+    "top_risk>=60": {
+     "yes_R": 0.031,
+     "yes_n": 212,
+     "no_R": 0.157,
+     "no_n": 279,
+     "p": 0.4138
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.112,
+     "yes_n": 437,
+     "no_R": 0.029,
+     "no_n": 54,
+     "p": 0.7139
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.064,
+     "yes_n": 131,
+     "no_R": 0.117,
+     "no_n": 360,
+     "p": 0.7562
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.085,
+     "yes_n": 89,
+     "no_R": 0.144,
+     "no_n": 402,
+     "p": 0.2011
+    }
+   }
+  },
+  "filters_train": {
+   "breaks_current_rule": {
+    "VIX>20": {
+     "yes_R": -0.012,
+     "yes_n": 2229,
+     "no_R": 0.041,
+     "no_n": 3946,
+     "p": 0.0104
+    },
+    "correction/rally": {
+     "yes_R": 0.021,
+     "yes_n": 2653,
+     "no_R": 0.022,
+     "no_n": 3522,
+     "p": 0.9546
+    },
+    "top_risk>=60": {
+     "yes_R": 0.021,
+     "yes_n": 2310,
+     "no_R": 0.023,
+     "no_n": 3865,
+     "p": 0.9301
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.013,
+     "yes_n": 4211,
+     "no_R": 0.04,
+     "no_n": 1964,
+     "p": 0.2041
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.144,
+     "yes_n": 1165,
+     "no_R": -0.006,
+     "no_n": 5010,
+     "p": 0.0
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.04,
+     "yes_n": 935,
+     "no_R": 0.033,
+     "no_n": 5240,
+     "p": 0.0095
+    }
+   },
+   "breaks_random_levels": {
+    "VIX>20": {
+     "yes_R": 0.022,
+     "yes_n": 381,
+     "no_R": 0.08,
+     "no_n": 670,
+     "p": 0.2534
+    },
+    "correction/rally": {
+     "yes_R": 0.089,
+     "yes_n": 460,
+     "no_R": 0.036,
+     "no_n": 591,
+     "p": 0.2707
+    },
+    "top_risk>=60": {
+     "yes_R": 0.074,
+     "yes_n": 392,
+     "no_R": 0.05,
+     "no_n": 659,
+     "p": 0.6329
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.061,
+     "yes_n": 742,
+     "no_R": 0.054,
+     "no_n": 309,
+     "p": 0.9005
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.11,
+     "yes_n": 280,
+     "no_R": 0.041,
+     "no_n": 771,
+     "p": 0.1933
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.051,
+     "yes_n": 204,
+     "no_R": 0.086,
+     "no_n": 847,
+     "p": 0.0228
+    }
+   },
+   "orb_best": {
+    "VIX>20": {
+     "yes_R": 0.358,
+     "yes_n": 241,
+     "no_R": 0.177,
+     "no_n": 433,
+     "p": 0.3109
+    },
+    "correction/rally": {
+     "yes_R": 0.351,
+     "yes_n": 278,
+     "no_R": 0.165,
+     "no_n": 396,
+     "p": 0.2798
+    },
+    "top_risk>=60": {
+     "yes_R": 0.328,
+     "yes_n": 239,
+     "no_R": 0.194,
+     "no_n": 435,
+     "p": 0.4239
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.31,
+     "yes_n": 459,
+     "no_R": 0.097,
+     "no_n": 215,
+     "p": 0.1895
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.423,
+     "yes_n": 148,
+     "no_R": 0.191,
+     "no_n": 526,
+     "p": 0.2648
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.014,
+     "yes_n": 116,
+     "no_R": 0.295,
+     "no_n": 558,
+     "p": 0.0866
+    }
+   }
+  }
+ },
+ "NDX": {
+  "period": [
+   "2022-03-30",
+   "2026-12-11"
+  ],
+  "test_from": "2024-12-18",
+  "levels": {
+   "ON-Low": {
+    "train": {
+     "touches": 381,
+     "bounce": 41.7,
+     "bounce_rand": 39.4,
+     "p_bounce": 0.3577,
+     "breaks": 207,
+     "follow": 44.9,
+     "follow_rand": 46.7,
+     "p_follow": 0.6094
+    },
+    "test": {
+     "touches": 262,
+     "bounce": 40.1,
+     "bounce_rand": 40.3,
+     "p_bounce": 0.9409,
+     "breaks": 140,
+     "follow": 43.6,
+     "follow_rand": 44.6,
+     "p_follow": 0.8156
+    }
+   },
+   "ON-High": {
+    "train": {
+     "touches": 381,
+     "bounce": 37.3,
+     "bounce_rand": 34.5,
+     "p_bounce": 0.2623,
+     "breaks": 217,
+     "follow": 41.0,
+     "follow_rand": 34.3,
+     "p_follow": 0.0387
+    },
+    "test": {
+     "touches": 271,
+     "bounce": 33.9,
+     "bounce_rand": 37.0,
+     "p_bounce": 0.2935,
+     "breaks": 141,
+     "follow": 24.8,
+     "follow_rand": 30.4,
+     "p_follow": 0.1499
+    }
+   },
+   "Cam-L3": {
+    "train": {
+     "touches": 351,
+     "bounce": 47.0,
+     "bounce_rand": 38.2,
+     "p_bounce": 0.0007,
+     "breaks": 170,
+     "follow": 39.4,
+     "follow_rand": 43.0,
+     "p_follow": 0.3477
+    },
+    "test": {
+     "touches": 237,
+     "bounce": 40.9,
+     "bounce_rand": 39.3,
+     "p_bounce": 0.6125,
+     "breaks": 122,
+     "follow": 43.4,
+     "follow_rand": 39.9,
+     "p_follow": 0.4258
+    }
+   },
+   "OR15-Low": {
+    "train": {
+     "touches": 422,
+     "bounce": 41.7,
+     "bounce_rand": 39.4,
+     "p_bounce": 0.3385,
+     "breaks": 232,
+     "follow": 41.8,
+     "follow_rand": 46.7,
+     "p_follow": 0.1355
+    },
+    "test": {
+     "touches": 296,
+     "bounce": 39.5,
+     "bounce_rand": 40.3,
+     "p_bounce": 0.786,
+     "breaks": 156,
+     "follow": 41.0,
+     "follow_rand": 44.6,
+     "p_follow": 0.3756
+    }
+   },
+   "Midnight-Open": {
+    "train": {
+     "touches": 409,
+     "bounce": 45.5,
+     "bounce_rand": 36.9,
+     "p_bounce": 0.0003,
+     "breaks": 210,
+     "follow": 42.4,
+     "follow_rand": 40.1,
+     "p_follow": 0.4967
+    },
+    "test": {
+     "touches": 272,
+     "bounce": 36.0,
+     "bounce_rand": 38.8,
+     "p_bounce": 0.3426,
+     "breaks": 156,
+     "follow": 41.0,
+     "follow_rand": 38.0,
+     "p_follow": 0.4393
+    }
+   },
+   "S2": {
+    "train": {
+     "touches": 141,
+     "bounce": 37.6,
+     "bounce_rand": 39.0,
+     "p_bounce": 0.7226,
+     "breaks": 77,
+     "follow": 45.5,
+     "follow_rand": 45.6,
+     "p_follow": 0.9836
+    },
+    "test": {
+     "touches": 135,
+     "bounce": 40.7,
+     "bounce_rand": 39.6,
+     "p_bounce": 0.7905,
+     "breaks": 72,
+     "follow": 38.9,
+     "follow_rand": 41.4,
+     "p_follow": 0.6645
+    }
+   },
+   "Cam-H4": {
+    "train": {
+     "touches": 276,
+     "bounce": 37.0,
+     "bounce_rand": 35.4,
+     "p_bounce": 0.5966,
+     "breaks": 162,
+     "follow": 44.4,
+     "follow_rand": 36.6,
+     "p_follow": 0.0379
+    },
+    "test": {
+     "touches": 180,
+     "bounce": 38.3,
+     "bounce_rand": 37.8,
+     "p_bounce": 0.8931,
+     "breaks": 96,
+     "follow": 31.2,
+     "follow_rand": 33.9,
+     "p_follow": 0.5781
+    }
+   },
+   "S1": {
+    "train": {
+     "touches": 274,
+     "bounce": 42.3,
+     "bounce_rand": 38.7,
+     "p_bounce": 0.2115,
+     "breaks": 142,
+     "follow": 37.3,
+     "follow_rand": 44.8,
+     "p_follow": 0.0741
+    },
+    "test": {
+     "touches": 195,
+     "bounce": 41.5,
+     "bounce_rand": 39.5,
+     "p_bounce": 0.5628,
+     "breaks": 103,
+     "follow": 46.6,
+     "follow_rand": 40.7,
+     "p_follow": 0.2231
+    }
+   },
+   "PDH": {
+    "train": {
+     "touches": 294,
+     "bounce": 30.3,
+     "bounce_rand": 35.9,
+     "p_bounce": 0.0445,
+     "breaks": 182,
+     "follow": 38.5,
+     "follow_rand": 38.0,
+     "p_follow": 0.8921
+    },
+    "test": {
+     "touches": 210,
+     "bounce": 35.2,
+     "bounce_rand": 38.1,
+     "p_bounce": 0.3873,
+     "breaks": 113,
+     "follow": 31.0,
+     "follow_rand": 35.7,
+     "p_follow": 0.2983
+    }
+   },
+   "SMA20": {
+    "train": {
+     "touches": 84,
+     "bounce": 36.9,
+     "bounce_rand": 37.2,
+     "p_bounce": 0.9536,
+     "breaks": 41,
+     "follow": 48.8,
+     "follow_rand": 41.3,
+     "p_follow": 0.3275
+    },
+    "test": {
+     "touches": 87,
+     "bounce": 40.2,
+     "bounce_rand": 38.8,
+     "p_bounce": 0.7894,
+     "breaks": 45,
+     "follow": 42.2,
+     "follow_rand": 38.6,
+     "p_follow": 0.6154
+    }
+   },
+   "PW-Low": {
+    "train": {
+     "touches": 100,
+     "bounce": 44.0,
+     "bounce_rand": 37.9,
+     "p_bounce": 0.2056,
+     "breaks": 55,
+     "follow": 43.6,
+     "follow_rand": 42.4,
+     "p_follow": 0.8544
+    },
+    "test": {
+     "touches": 92,
+     "bounce": 41.3,
+     "bounce_rand": 38.9,
+     "p_bounce": 0.6332,
+     "breaks": 52,
+     "follow": 38.5,
+     "follow_rand": 39.1,
+     "p_follow": 0.9238
+    }
+   },
+   "PDC": {
+    "train": {
+     "touches": 373,
+     "bounce": 37.5,
+     "bounce_rand": 36.9,
+     "p_bounce": 0.8139,
+     "breaks": 217,
+     "follow": 35.0,
+     "follow_rand": 40.0,
+     "p_follow": 0.1338
+    },
+    "test": {
+     "touches": 249,
+     "bounce": 35.7,
+     "bounce_rand": 38.9,
+     "p_bounce": 0.2997,
+     "breaks": 143,
+     "follow": 31.5,
+     "follow_rand": 38.9,
+     "p_follow": 0.068
+    }
+   },
+   "Cam-H3": {
+    "train": {
+     "touches": 374,
+     "bounce": 40.4,
+     "bounce_rand": 36.1,
+     "p_bounce": 0.0823,
+     "breaks": 197,
+     "follow": 43.7,
+     "follow_rand": 38.4,
+     "p_follow": 0.1284
+    },
+    "test": {
+     "touches": 244,
+     "bounce": 36.5,
+     "bounce_rand": 38.2,
+     "p_bounce": 0.586,
+     "breaks": 127,
+     "follow": 42.5,
+     "follow_rand": 36.4,
+     "p_follow": 0.1529
+    }
+   },
+   "Cam-L4": {
+    "train": {
+     "touches": 253,
+     "bounce": 39.1,
+     "bounce_rand": 38.7,
+     "p_bounce": 0.8914,
+     "breaks": 134,
+     "follow": 42.5,
+     "follow_rand": 44.5,
+     "p_follow": 0.6514
+    },
+    "test": {
+     "touches": 190,
+     "bounce": 41.1,
+     "bounce_rand": 39.5,
+     "p_bounce": 0.6598,
+     "breaks": 99,
+     "follow": 38.4,
+     "follow_rand": 40.7,
+     "p_follow": 0.6402
+    }
+   },
+   "R1": {
+    "train": {
+     "touches": 314,
+     "bounce": 39.5,
+     "bounce_rand": 35.5,
+     "p_bounce": 0.139,
+     "breaks": 165,
+     "follow": 44.8,
+     "follow_rand": 37.1,
+     "p_follow": 0.0387
+    },
+    "test": {
+     "touches": 215,
+     "bounce": 41.4,
+     "bounce_rand": 37.9,
+     "p_bounce": 0.2861,
+     "breaks": 103,
+     "follow": 37.9,
+     "follow_rand": 34.7,
+     "p_follow": 0.4943
+    }
+   },
+   "SMA50": {
+    "train": {
+     "touches": 51,
+     "bounce": 39.2,
+     "bounce_rand": 37.1,
+     "p_bounce": 0.757,
+     "breaks": 26,
+     "follow": 57.7,
+     "follow_rand": 39.5,
+     "p_follow": 0.0584
+    },
+    "test": {
+     "touches": 46,
+     "bounce": 32.6,
+     "bounce_rand": 38.6,
+     "p_bounce": 0.4043,
+     "breaks": 26,
+     "follow": 38.5,
+     "follow_rand": 37.5,
+     "p_follow": 0.9173
+    }
+   },
+   "OR15-High": {
+    "train": {
+     "touches": 390,
+     "bounce": 39.0,
+     "bounce_rand": 34.5,
+     "p_bounce": 0.0647,
+     "breaks": 226,
+     "follow": 38.1,
+     "follow_rand": 34.3,
+     "p_follow": 0.2337
+    },
+    "test": {
+     "touches": 282,
+     "bounce": 40.8,
+     "bounce_rand": 37.0,
+     "p_bounce": 0.1921,
+     "breaks": 149,
+     "follow": 30.2,
+     "follow_rand": 30.4,
+     "p_follow": 0.958
+    }
+   },
+   "R2": {
+    "train": {
+     "touches": 164,
+     "bounce": 35.4,
+     "bounce_rand": 35.1,
+     "p_bounce": 0.9356,
+     "breaks": 90,
+     "follow": 35.6,
+     "follow_rand": 35.5,
+     "p_follow": 0.9965
+    },
+    "test": {
+     "touches": 131,
+     "bounce": 33.6,
+     "bounce_rand": 37.5,
+     "p_bounce": 0.3545,
+     "breaks": 61,
+     "follow": 29.5,
+     "follow_rand": 32.7,
+     "p_follow": 0.5929
+    }
+   },
+   "Asia-Low": {
+    "train": {
+     "touches": 382,
+     "bounce": 40.8,
+     "bounce_rand": 37.5,
+     "p_bounce": 0.1801,
+     "breaks": 207,
+     "follow": 43.0,
+     "follow_rand": 41.7,
+     "p_follow": 0.6978
+    },
+    "test": {
+     "touches": 268,
+     "bounce": 33.6,
+     "bounce_rand": 39.3,
+     "p_bounce": 0.0538,
+     "breaks": 162,
+     "follow": 45.7,
+     "follow_rand": 40.6,
+     "p_follow": 0.1899
+    }
+   },
+   "Pivot": {
+    "train": {
+     "touches": 382,
+     "bounce": 41.9,
+     "bounce_rand": 37.2,
+     "p_bounce": 0.0594,
+     "breaks": 201,
+     "follow": 40.3,
+     "follow_rand": 41.1,
+     "p_follow": 0.8213
+    },
+    "test": {
+     "touches": 234,
+     "bounce": 33.3,
+     "bounce_rand": 38.9,
+     "p_bounce": 0.0798,
+     "breaks": 138,
+     "follow": 34.1,
+     "follow_rand": 38.6,
+     "p_follow": 0.2727
+    }
+   },
+   "Round": {
+    "train": {
+     "touches": 698,
+     "bounce": 38.4,
+     "bounce_rand": 36.9,
+     "p_bounce": 0.4266,
+     "breaks": 380,
+     "follow": 39.2,
+     "follow_rand": 40.2,
+     "p_follow": 0.703
+    },
+    "test": {
+     "touches": 575,
+     "bounce": 41.7,
+     "bounce_rand": 38.7,
+     "p_bounce": 0.1349,
+     "breaks": 290,
+     "follow": 39.3,
+     "follow_rand": 37.8,
+     "p_follow": 0.5881
+    }
+   },
+   "PW-High": {
+    "train": {
+     "touches": 176,
+     "bounce": 32.4,
+     "bounce_rand": 36.2,
+     "p_bounce": 0.2892,
+     "breaks": 101,
+     "follow": 37.6,
+     "follow_rand": 38.3,
+     "p_follow": 0.8813
+    },
+    "test": {
+     "touches": 111,
+     "bounce": 39.6,
+     "bounce_rand": 38.4,
+     "p_bounce": 0.7858,
+     "breaks": 55,
+     "follow": 29.1,
+     "follow_rand": 36.1,
+     "p_follow": 0.2817
+    }
+   },
+   "London-Low": {
+    "train": {
+     "touches": 400,
+     "bounce": 39.0,
+     "bounce_rand": 38.0,
+     "p_bounce": 0.6863,
+     "breaks": 233,
+     "follow": 35.2,
+     "follow_rand": 43.2,
+     "p_follow": 0.0132
+    },
+    "test": {
+     "touches": 286,
+     "bounce": 39.9,
+     "bounce_rand": 39.5,
+     "p_bounce": 0.8947,
+     "breaks": 153,
+     "follow": 41.8,
+     "follow_rand": 41.1,
+     "p_follow": 0.8601
+    }
+   },
+   "pVWAP": {
+    "train": {
+     "touches": 361,
+     "bounce": 41.3,
+     "bounce_rand": 37.2,
+     "p_bounce": 0.1059,
+     "breaks": 187,
+     "follow": 42.2,
+     "follow_rand": 40.7,
+     "p_follow": 0.6727
+    },
+    "test": {
+     "touches": 231,
+     "bounce": 38.1,
+     "bounce_rand": 38.9,
+     "p_bounce": 0.8055,
+     "breaks": 129,
+     "follow": 37.2,
+     "follow_rand": 38.1,
+     "p_follow": 0.8388
+    }
+   },
+   "5d-High": {
+    "train": {
+     "touches": 194,
+     "bounce": 27.3,
+     "bounce_rand": 35.6,
+     "p_bounce": 0.0162,
+     "breaks": 122,
+     "follow": 36.9,
+     "follow_rand": 36.9,
+     "p_follow": 0.9906
+    },
+    "test": {
+     "touches": 124,
+     "bounce": 35.5,
+     "bounce_rand": 38.1,
+     "p_bounce": 0.5549,
+     "breaks": 62,
+     "follow": 29.0,
+     "follow_rand": 35.4,
+     "p_follow": 0.2929
+    }
+   },
+   "London-High": {
+    "train": {
+     "touches": 420,
+     "bounce": 38.3,
+     "bounce_rand": 36.0,
+     "p_bounce": 0.326,
+     "breaks": 242,
+     "follow": 38.8,
+     "follow_rand": 38.1,
+     "p_follow": 0.8085
+    },
+    "test": {
+     "touches": 285,
+     "bounce": 34.7,
+     "bounce_rand": 37.9,
+     "p_bounce": 0.269,
+     "breaks": 155,
+     "follow": 31.0,
+     "follow_rand": 34.3,
+     "p_follow": 0.3786
+    }
+   },
+   "5d-POC": {
+    "train": {
+     "touches": 220,
+     "bounce": 35.0,
+     "bounce_rand": 37.0,
+     "p_bounce": 0.53,
+     "breaks": 127,
+     "follow": 48.8,
+     "follow_rand": 40.6,
+     "p_follow": 0.0607
+    },
+    "test": {
+     "touches": 149,
+     "bounce": 43.0,
+     "bounce_rand": 38.7,
+     "p_bounce": 0.2914,
+     "breaks": 73,
+     "follow": 41.1,
+     "follow_rand": 37.2,
+     "p_follow": 0.4893
+    }
+   },
+   "Asia-High": {
+    "train": {
+     "touches": 401,
+     "bounce": 41.6,
+     "bounce_rand": 36.5,
+     "p_bounce": 0.0334,
+     "breaks": 216,
+     "follow": 44.0,
+     "follow_rand": 39.1,
+     "p_follow": 0.143
+    },
+    "test": {
+     "touches": 271,
+     "bounce": 39.9,
+     "bounce_rand": 38.4,
+     "p_bounce": 0.6244,
+     "breaks": 141,
+     "follow": 35.5,
+     "follow_rand": 36.4,
+     "p_follow": 0.8126
+    }
+   },
+   "5d-Low": {
+    "train": {
+     "touches": 133,
+     "bounce": 39.1,
+     "bounce_rand": 38.4,
+     "p_bounce": 0.875,
+     "breaks": 75,
+     "follow": 32.0,
+     "follow_rand": 44.5,
+     "p_follow": 0.0288
+    },
+    "test": {
+     "touches": 88,
+     "bounce": 44.3,
+     "bounce_rand": 39.5,
+     "p_bounce": 0.3535,
+     "breaks": 48,
+     "follow": 43.8,
+     "follow_rand": 41.6,
+     "p_follow": 0.7628
+    }
+   },
+   "PDL": {
+    "train": {
+     "touches": 259,
+     "bounce": 34.0,
+     "bounce_rand": 38.3,
+     "p_bounce": 0.1565,
+     "breaks": 154,
+     "follow": 35.7,
+     "follow_rand": 43.6,
+     "p_follow": 0.0474
+    },
+    "test": {
+     "touches": 175,
+     "bounce": 37.1,
+     "bounce_rand": 39.4,
+     "p_bounce": 0.5372,
+     "breaks": 101,
+     "follow": 50.5,
+     "follow_rand": 40.8,
+     "p_follow": 0.0467
+    }
+   }
+  },
+  "breaks": {
+   "best_by_train_R": {
+    "confirm": 1,
+    "buf": 0.0,
+    "stop": 0.1,
+    "target": "1atr",
+    "window": "first_hour",
+    "train_R": 0.15,
+    "train_edge": -0.036,
+    "train_n": 4130,
+    "test_R": 0.048,
+    "test_rand_R": 0.106,
+    "test_n": 3134,
+    "test_edge": -0.058,
+    "p_test_vs_rand": 0.583,
+    "p_test_vs_0": 0.1812
+   },
+   "best_by_train_edge": {
+    "confirm": 3,
+    "buf": 0.1,
+    "stop": 0.1,
+    "target": "1atr",
+    "window": "first_hour",
+    "train_R": 0.052,
+    "train_edge": 0.153,
+    "train_n": 1642,
+    "test_R": 0.036,
+    "test_rand_R": -0.123,
+    "test_n": 1236,
+    "test_edge": 0.159,
+    "p_test_vs_rand": 0.066,
+    "p_test_vs_0": 0.286
+   },
+   "current_rule": {
+    "confirm": 2,
+    "buf": 0.03,
+    "stop": 0.25,
+    "target": "next",
+    "window": "all",
+    "train_R": 0.007,
+    "train_edge": -0.084,
+    "train_n": 6398,
+    "test_R": -0.004,
+    "test_rand_R": -0.009,
+    "test_n": 4420,
+    "test_edge": 0.005,
+    "p_test_vs_rand": 0.8709,
+    "p_test_vs_0": 0.7298
+   },
+   "top10": [
+    {
+     "confirm": 1,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "first_hour",
+     "train_R": 0.15,
+     "train_edge": -0.036,
+     "train_n": 4130,
+     "test_R": 0.048,
+     "test_rand_R": 0.106,
+     "test_n": 3134,
+     "test_edge": -0.058,
+     "p_test_vs_rand": 0.583,
+     "p_test_vs_0": 0.1812
+    },
+    {
+     "confirm": 2,
+     "buf": 0.03,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "first_hour",
+     "train_R": 0.136,
+     "train_edge": -0.007,
+     "train_n": 2943,
+     "test_R": 0.031,
+     "test_rand_R": -0.046,
+     "test_n": 2163,
+     "test_edge": 0.077,
+     "p_test_vs_rand": 0.395,
+     "p_test_vs_0": 0.3325
+    },
+    {
+     "confirm": 2,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "first_hour",
+     "train_R": 0.132,
+     "train_edge": -0.086,
+     "train_n": 3345,
+     "test_R": 0.034,
+     "test_rand_R": -0.082,
+     "test_n": 2498,
+     "test_edge": 0.116,
+     "p_test_vs_rand": 0.1872,
+     "p_test_vs_0": 0.318
+    },
+    {
+     "confirm": 1,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "all",
+     "train_R": 0.123,
+     "train_edge": -0.08,
+     "train_n": 7411,
+     "test_R": -0.05,
+     "test_rand_R": 0.034,
+     "test_n": 5158,
+     "test_edge": -0.084,
+     "p_test_vs_rand": 0.2509,
+     "p_test_vs_0": 0.0538
+    },
+    {
+     "confirm": 1,
+     "buf": 0.03,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "first_hour",
+     "train_R": 0.122,
+     "train_edge": 0.016,
+     "train_n": 3669,
+     "test_R": 0.025,
+     "test_rand_R": 0.131,
+     "test_n": 2748,
+     "test_edge": -0.106,
+     "p_test_vs_rand": 0.3216,
+     "p_test_vs_0": 0.4609
+    },
+    {
+     "confirm": 1,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "0.5atr",
+     "window": "first_hour",
+     "train_R": 0.12,
+     "train_edge": 0.041,
+     "train_n": 4130,
+     "test_R": 0.091,
+     "test_rand_R": 0.086,
+     "test_n": 3134,
+     "test_edge": 0.005,
+     "p_test_vs_rand": 0.9523,
+     "p_test_vs_0": 0.0038
+    },
+    {
+     "confirm": 1,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "last_2h",
+     "train_R": 0.116,
+     "train_edge": 0.059,
+     "train_n": 698,
+     "test_R": -0.385,
+     "test_rand_R": -0.091,
+     "test_n": 362,
+     "test_edge": -0.294,
+     "p_test_vs_rand": 0.074,
+     "p_test_vs_0": 0.0
+    },
+    {
+     "confirm": 3,
+     "buf": 0.0,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "first_hour",
+     "train_R": 0.113,
+     "train_edge": 0.143,
+     "train_n": 2776,
+     "test_R": 0.03,
+     "test_rand_R": -0.121,
+     "test_n": 2041,
+     "test_edge": 0.151,
+     "p_test_vs_rand": 0.0881,
+     "p_test_vs_0": 0.37
+    },
+    {
+     "confirm": 2,
+     "buf": 0.03,
+     "stop": 0.1,
+     "target": "0.5atr",
+     "window": "first_hour",
+     "train_R": 0.11,
+     "train_edge": 0.02,
+     "train_n": 2943,
+     "test_R": 0.047,
+     "test_rand_R": -0.072,
+     "test_n": 2163,
+     "test_edge": 0.119,
+     "p_test_vs_rand": 0.133,
+     "p_test_vs_0": 0.1116
+    },
+    {
+     "confirm": 1,
+     "buf": 0.1,
+     "stop": 0.1,
+     "target": "1atr",
+     "window": "first_hour",
+     "train_R": 0.102,
+     "train_edge": 0.021,
+     "train_n": 2667,
+     "test_R": 0.036,
+     "test_rand_R": -0.034,
+     "test_n": 1991,
+     "test_edge": 0.07,
+     "p_test_vs_rand": 0.4396,
+     "p_test_vs_0": 0.2668
+    }
+   ],
+   "n_combos": 324,
+   "per_level_current_rule": {
+    "ON-Low": {
+     "train_R": -0.011,
+     "test_R": -0.025,
+     "test_n": 189,
+     "p": 0.6634
+    },
+    "ON-High": {
+     "train_R": -0.02,
+     "test_R": -0.086,
+     "test_n": 184,
+     "p": 0.136
+    },
+    "Cam-L3": {
+     "train_R": -0.026,
+     "test_R": -0.036,
+     "test_n": 160,
+     "p": 0.5292
+    },
+    "Midnight-Open": {
+     "train_R": -0.055,
+     "test_R": 0.035,
+     "test_n": 193,
+     "p": 0.4679
+    },
+    "Cam-H4": {
+     "train_R": 0.04,
+     "test_R": 0.061,
+     "test_n": 126,
+     "p": 0.3194
+    },
+    "S2": {
+     "train_R": 0.036,
+     "test_R": 0.0,
+     "test_n": 93,
+     "p": 0.9983
+    },
+    "S1": {
+     "train_R": -0.005,
+     "test_R": 0.065,
+     "test_n": 132,
+     "p": 0.3217
+    },
+    "PDH": {
+     "train_R": 0.007,
+     "test_R": 0.122,
+     "test_n": 151,
+     "p": 0.0297
+    },
+    "SMA20": {
+     "train_R": -0.054,
+     "test_R": -0.014,
+     "test_n": 63,
+     "p": 0.9011
+    },
+    "PW-Low": {
+     "train_R": 0.07,
+     "test_R": -0.116,
+     "test_n": 71,
+     "p": 0.2211
+    },
+    "PDC": {
+     "train_R": -0.034,
+     "test_R": -0.046,
+     "test_n": 180,
+     "p": 0.3756
+    },
+    "Cam-L4": {
+     "train_R": -0.06,
+     "test_R": -0.02,
+     "test_n": 124,
+     "p": 0.7716
+    },
+    "Cam-H3": {
+     "train_R": 0.001,
+     "test_R": -0.035,
+     "test_n": 169,
+     "p": 0.5244
+    },
+    "R1": {
+     "train_R": 0.039,
+     "test_R": 0.058,
+     "test_n": 141,
+     "p": 0.3255
+    },
+    "SMA50": {
+     "train_R": 0.243,
+     "test_R": -0.021,
+     "test_n": 29,
+     "p": 0.8897
+    },
+    "OR15-High": {
+     "train_R": 0.017,
+     "test_R": -0.023,
+     "test_n": 199,
+     "p": 0.6334
+    },
+    "R2": {
+     "train_R": 0.239,
+     "test_R": -0.046,
+     "test_n": 72,
+     "p": 0.5826
+    },
+    "Asia-Low": {
+     "train_R": -0.046,
+     "test_R": 0.075,
+     "test_n": 195,
+     "p": 0.121
+    },
+    "Pivot": {
+     "train_R": 0.024,
+     "test_R": -0.121,
+     "test_n": 164,
+     "p": 0.0347
+    },
+    "Round": {
+     "train_R": 0.04,
+     "test_R": -0.031,
+     "test_n": 392,
+     "p": 0.4022
+    },
+    "PW-High": {
+     "train_R": -0.026,
+     "test_R": 0.068,
+     "test_n": 71,
+     "p": 0.3713
+    },
+    "London-Low": {
+     "train_R": -0.015,
+     "test_R": 0.065,
+     "test_n": 193,
+     "p": 0.2093
+    },
+    "pVWAP": {
+     "train_R": 0.028,
+     "test_R": -0.144,
+     "test_n": 165,
+     "p": 0.0111
+    },
+    "5d-High": {
+     "train_R": 0.058,
+     "test_R": 0.058,
+     "test_n": 82,
+     "p": 0.4026
+    },
+    "London-High": {
+     "train_R": 0.018,
+     "test_R": -0.007,
+     "test_n": 203,
+     "p": 0.8824
+    },
+    "5d-POC": {
+     "train_R": 0.1,
+     "test_R": 0.02,
+     "test_n": 93,
+     "p": 0.7933
+    },
+    "Asia-High": {
+     "train_R": -0.049,
+     "test_R": -0.006,
+     "test_n": 194,
+     "p": 0.9065
+    },
+    "5d-Low": {
+     "train_R": 0.043,
+     "test_R": -0.017,
+     "test_n": 67,
+     "p": 0.8654
+    },
+    "OR15-Low": {
+     "train_R": 0.043,
+     "test_R": 0.046,
+     "test_n": 193,
+     "p": 0.3909
+    },
+    "PDL": {
+     "train_R": -0.046,
+     "test_R": 0.048,
+     "test_n": 132,
+     "p": 0.4455
+    }
+   },
+   "median_test_R": -0.015
+  },
+  "orb": {
+   "best": {
+    "or_min": 5,
+    "confirm": 1,
+    "stop": "mid",
+    "target": "close",
+    "train_R": 0.185,
+    "train_n": 678,
+    "test_R": 0.037,
+    "test_n": 492,
+    "p_test": 0.72,
+    "test_win": 25.2
+   },
+   "top5": [
+    {
+     "or_min": 5,
+     "confirm": 1,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.185,
+     "train_n": 678,
+     "test_R": 0.037,
+     "test_n": 492,
+     "p_test": 0.72,
+     "test_win": 25.2
+    },
+    {
+     "or_min": 5,
+     "confirm": 2,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.165,
+     "train_n": 678,
+     "test_R": -0.041,
+     "test_n": 492,
+     "p_test": 0.5998,
+     "test_win": 30.7
+    },
+    {
+     "or_min": 15,
+     "confirm": 1,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.165,
+     "train_n": 676,
+     "test_R": 0.014,
+     "test_n": 491,
+     "p_test": 0.8595,
+     "test_win": 32.2
+    },
+    {
+     "or_min": 15,
+     "confirm": 2,
+     "stop": "mid",
+     "target": "close",
+     "train_R": 0.154,
+     "train_n": 674,
+     "test_R": 0.046,
+     "test_n": 487,
+     "p_test": 0.5138,
+     "test_win": 38.2
+    },
+    {
+     "or_min": 5,
+     "confirm": 2,
+     "stop": "other_side",
+     "target": "2R",
+     "train_R": 0.138,
+     "train_n": 678,
+     "test_R": -0.021,
+     "test_n": 492,
+     "p_test": 0.6884,
+     "test_win": 41.7
+    }
+   ]
+  },
+  "momentum": {
+   "train": {
+    "first30_last30_same": 48.4,
+    "n1": 678,
+    "base1": 49.9,
+    "p1": 0.4198,
+    "o30_rest_same": 53.7,
+    "n2": 678,
+    "base2": 50.4,
+    "p2": 0.083,
+    "bigo30_rest_same": 56.9,
+    "n3": 204,
+    "base3": 50.0,
+    "p3": 0.0504
+   },
+   "test": {
+    "first30_last30_same": 49.2,
+    "n1": 492,
+    "base1": 50.2,
+    "p1": 0.6537,
+    "o30_rest_same": 53.0,
+    "n2": 492,
+    "base2": 50.3,
+    "p2": 0.2304,
+    "bigo30_rest_same": 56.1,
+    "n3": 148,
+    "base3": 49.9,
+    "p3": 0.1343
+   },
+   "all": {
+    "first30_last30_same": 48.7,
+    "n1": 1170,
+    "base1": 50.0,
+    "p1": 0.3693,
+    "o30_rest_same": 53.4,
+    "n2": 1170,
+    "base2": 50.4,
+    "p2": 0.036,
+    "bigo30_rest_same": 56.4,
+    "n3": 351,
+    "base3": 50.0,
+    "p3": 0.017
+   }
+  },
+  "filters": {
+   "breaks_current_rule": {
+    "VIX>20": {
+     "yes_R": -0.052,
+     "yes_n": 1035,
+     "no_R": 0.011,
+     "no_n": 3385,
+     "p": 0.0183
+    },
+    "correction/rally": {
+     "yes_R": 0.014,
+     "yes_n": 1665,
+     "no_R": -0.014,
+     "no_n": 2755,
+     "p": 0.2186
+    },
+    "top_risk>=60": {
+     "yes_R": -0.041,
+     "yes_n": 1894,
+     "no_R": 0.024,
+     "no_n": 2526,
+     "p": 0.0032
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.007,
+     "yes_n": 3934,
+     "no_R": -0.095,
+     "no_n": 486,
+     "p": 0.0036
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.003,
+     "yes_n": 1102,
+     "no_R": -0.006,
+     "no_n": 3318,
+     "p": 0.7195
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.081,
+     "yes_n": 777,
+     "no_R": 0.013,
+     "no_n": 3643,
+     "p": 0.0024
+    }
+   },
+   "breaks_random_levels": {
+    "VIX>20": {
+     "yes_R": -0.101,
+     "yes_n": 198,
+     "no_R": 0.024,
+     "no_n": 542,
+     "p": 0.0586
+    },
+    "correction/rally": {
+     "yes_R": -0.052,
+     "yes_n": 277,
+     "no_R": 0.017,
+     "no_n": 463,
+     "p": 0.2857
+    },
+    "top_risk>=60": {
+     "yes_R": -0.039,
+     "yes_n": 349,
+     "no_R": 0.017,
+     "no_n": 391,
+     "p": 0.3752
+    },
+    "dist_HIGH+": {
+     "yes_R": -0.01,
+     "yes_n": 686,
+     "no_R": 0.003,
+     "no_n": 54,
+     "p": 0.892
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.136,
+     "yes_n": 242,
+     "no_R": -0.08,
+     "no_n": 498,
+     "p": 0.0036
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.125,
+     "yes_n": 171,
+     "no_R": 0.026,
+     "no_n": 569,
+     "p": 0.0376
+    }
+   },
+   "orb_best": {
+    "VIX>20": {
+     "yes_R": -0.122,
+     "yes_n": 120,
+     "no_R": 0.088,
+     "no_n": 372,
+     "p": 0.3455
+    },
+    "correction/rally": {
+     "yes_R": -0.004,
+     "yes_n": 190,
+     "no_R": 0.062,
+     "no_n": 302,
+     "p": 0.7591
+    },
+    "top_risk>=60": {
+     "yes_R": 0.084,
+     "yes_n": 213,
+     "no_R": 0.001,
+     "no_n": 279,
+     "p": 0.6944
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.084,
+     "yes_n": 438,
+     "no_R": -0.346,
+     "no_n": 54,
+     "p": 0.047
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.088,
+     "yes_n": 146,
+     "no_R": 0.015,
+     "no_n": 346,
+     "p": 0.7563
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.097,
+     "yes_n": 88,
+     "no_R": 0.066,
+     "no_n": 404,
+     "p": 0.4657
+    }
+   }
+  },
+  "filters_train": {
+   "breaks_current_rule": {
+    "VIX>20": {
+     "yes_R": -0.017,
+     "yes_n": 2280,
+     "no_R": 0.021,
+     "no_n": 4118,
+     "p": 0.0566
+    },
+    "correction/rally": {
+     "yes_R": -0.003,
+     "yes_n": 2761,
+     "no_R": 0.016,
+     "no_n": 3637,
+     "p": 0.3135
+    },
+    "top_risk>=60": {
+     "yes_R": 0.01,
+     "yes_n": 2366,
+     "no_R": 0.006,
+     "no_n": 4032,
+     "p": 0.8685
+    },
+    "dist_HIGH+": {
+     "yes_R": -0.01,
+     "yes_n": 4337,
+     "no_R": 0.045,
+     "no_n": 2061,
+     "p": 0.0049
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.059,
+     "yes_n": 1197,
+     "no_R": -0.004,
+     "no_n": 5201,
+     "p": 0.0081
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.181,
+     "yes_n": 897,
+     "no_R": 0.038,
+     "no_n": 5501,
+     "p": 0.0
+    }
+   },
+   "breaks_random_levels": {
+    "VIX>20": {
+     "yes_R": 0.105,
+     "yes_n": 362,
+     "no_R": 0.084,
+     "no_n": 664,
+     "p": 0.6675
+    },
+    "correction/rally": {
+     "yes_R": 0.131,
+     "yes_n": 419,
+     "no_R": 0.064,
+     "no_n": 607,
+     "p": 0.1749
+    },
+    "top_risk>=60": {
+     "yes_R": 0.096,
+     "yes_n": 380,
+     "no_R": 0.089,
+     "no_n": 646,
+     "p": 0.8805
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.079,
+     "yes_n": 699,
+     "no_R": 0.118,
+     "no_n": 327,
+     "p": 0.4393
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.148,
+     "yes_n": 259,
+     "no_R": 0.072,
+     "no_n": 767,
+     "p": 0.1811
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.125,
+     "yes_n": 138,
+     "no_R": 0.125,
+     "no_n": 888,
+     "p": 0.0004
+    }
+   },
+   "orb_best": {
+    "VIX>20": {
+     "yes_R": 0.203,
+     "yes_n": 244,
+     "no_R": 0.175,
+     "no_n": 434,
+     "p": 0.8819
+    },
+    "correction/rally": {
+     "yes_R": 0.241,
+     "yes_n": 280,
+     "no_R": 0.146,
+     "no_n": 398,
+     "p": 0.6184
+    },
+    "top_risk>=60": {
+     "yes_R": 0.293,
+     "yes_n": 242,
+     "no_R": 0.125,
+     "no_n": 436,
+     "p": 0.3905
+    },
+    "dist_HIGH+": {
+     "yes_R": 0.122,
+     "yes_n": 462,
+     "no_R": 0.321,
+     "no_n": 216,
+     "p": 0.3279
+    },
+    "big_gap(>0.5ATR)": {
+     "yes_R": 0.142,
+     "yes_n": 148,
+     "no_R": 0.197,
+     "no_n": 530,
+     "p": 0.7919
+    },
+    "prev_day_wide(>1.2ATR)": {
+     "yes_R": -0.447,
+     "yes_n": 116,
+     "no_R": 0.316,
+     "no_n": 562,
+     "p": 0.0
+    }
+   }
+  }
+ },
+ "daily": {
+  "period": [
+   "1994-01-03",
+   "2026-12-11"
+  ],
+  "split": "2013-10-04",
+  "gaps": [
+   {
+    "gap_atr": "-9 to -1",
+    "train": {
+     "n": 69,
+     "fill": 33.3,
+     "fade": 56.5,
+     "fade_base": 51.7,
+     "up": 56.5,
+     "p_fade": 0.4208
+    },
+    "test": {
+     "n": 71,
+     "fill": 22.5,
+     "fade": 50.7,
+     "fade_base": 53.8,
+     "up": 50.7,
+     "p_fade": 0.5956
+    }
+   },
+   {
+    "gap_atr": "-1 to -0.5",
+    "train": {
+     "n": 282,
+     "fill": 40.8,
+     "fade": 51.8,
+     "fade_base": 51.7,
+     "up": 51.8,
+     "p_fade": 0.9746
+    },
+    "test": {
+     "n": 287,
+     "fill": 33.8,
+     "fade": 55.4,
+     "fade_base": 53.8,
+     "up": 55.4,
+     "p_fade": 0.5968
+    }
+   },
+   {
+    "gap_atr": "-0.5 to -0.2",
+    "train": {
+     "n": 790,
+     "fill": 63.9,
+     "fade": 51.1,
+     "fade_base": 51.7,
+     "up": 51.1,
+     "p_fade": 0.7617
+    },
+    "test": {
+     "n": 507,
+     "fill": 57.6,
+     "fade": 53.6,
+     "fade_base": 53.8,
+     "up": 53.6,
+     "p_fade": 0.9298
+    }
+   },
+   {
+    "gap_atr": "-0.2 to 0.2",
+    "train": {
+     "n": 2338,
+     "fill": 89.9,
+     "fade": 48.9,
+     "fade_base": 51.7,
+     "up": 52.1,
+     "p_fade": 0.0069
+    },
+    "test": {
+     "n": 1281,
+     "fill": 87.6,
+     "fade": 50.3,
+     "fade_base": 53.8,
+     "up": 51.8,
+     "p_fade": 0.0104
+    }
+   },
+   {
+    "gap_atr": "0.2 to 0.5",
+    "train": {
+     "n": 1108,
+     "fill": 61.6,
+     "fade": 48.9,
+     "fade_base": 48.3,
+     "up": 50.3,
+     "p_fade": 0.6917
+    },
+    "test": {
+     "n": 753,
+     "fill": 54.2,
+     "fade": 45.4,
+     "fade_base": 46.2,
+     "up": 53.9,
+     "p_fade": 0.6846
+    }
+   },
+   {
+    "gap_atr": "0.5 to 1",
+    "train": {
+     "n": 349,
+     "fill": 38.4,
+     "fade": 46.1,
+     "fade_base": 48.3,
+     "up": 52.7,
+     "p_fade": 0.413
+    },
+    "test": {
+     "n": 362,
+     "fill": 27.9,
+     "fade": 37.6,
+     "fade_base": 46.2,
+     "up": 61.9,
+     "p_fade": 0.001
+    }
+   },
+   {
+    "gap_atr": "1 to 9",
+    "train": {
+     "n": 39,
+     "fill": 20.5,
+     "fade": 38.5,
+     "fade_base": 48.3,
+     "up": 59.0,
+     "p_fade": 0.2179
+    },
+    "test": {
+     "n": 56,
+     "fill": 23.2,
+     "fade": 53.6,
+     "fade_base": 46.2,
+     "up": 46.4,
+     "p_fade": 0.2657
+    }
+   }
+  ],
+  "overnight_vs_day": {
+   "train": {
+    "same_dir": 49.3,
+    "base": 50.3,
+    "n": 4830,
+    "p": 0.1708
+   },
+   "test": {
+    "same_dir": 50.5,
+    "base": 50.5,
+    "n": 3270,
+    "p": 0.9862
+   }
+  },
+  "weekday_up_pct": {
+   "train": {
+    "0": 51.4,
+    "1": 52.6,
+    "2": 53.1,
+    "3": 51.1,
+    "4": 50.1
+   },
+   "test": {
+    "0": 56.3,
+    "1": 51.0,
+    "2": 53.8,
+    "3": 53.0,
+    "4": 55.3
+   }
+  }
+ },
+ "claims": [
+  {
+   "name": "SPX ON-Low bounce vs random",
+   "p": 0.0522,
+   "text": "ON-Low: bounced 37.6% vs random 43.5% (test, 271 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX ON-Low break-follow vs random",
+   "p": 0.0434,
+   "text": "ON-Low: breaks ran on 37.0% vs random 45.1% (test, 154 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX ON-High bounce vs random",
+   "p": 0.5199,
+   "text": "ON-High: bounced 36.7% vs random 34.9% (test, 278 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX ON-High break-follow vs random",
+   "p": 0.0891,
+   "text": "ON-High: breaks ran on 31.1% vs random 37.9% (test, 148 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-L3 bounce vs random",
+   "p": 0.154,
+   "text": "Cam-L3: bounced 36.5% vs random 41.0% (test, 249 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-L3 break-follow vs random",
+   "p": 0.2047,
+   "text": "Cam-L3: breaks ran on 37.6% vs random 43.0% (test, 133 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX OR15-Low bounce vs random",
+   "p": 0.6092,
+   "text": "OR15-Low: bounced 45.0% vs random 43.5% (test, 280 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX OR15-Low break-follow vs random",
+   "p": 0.8858,
+   "text": "OR15-Low: breaks ran on 45.7% vs random 45.1% (test, 140 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Midnight-Open bounce vs random",
+   "p": 0.6035,
+   "text": "Midnight-Open: bounced 41.4% vs random 39.9% (test, 280 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Midnight-Open break-follow vs random",
+   "p": 0.8408,
+   "text": "Midnight-Open: breaks ran on 43.2% vs random 42.3% (test, 146 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX S2 bounce vs random",
+   "p": 0.0906,
+   "text": "S2: bounced 34.6% vs random 42.1% (test, 127 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX S2 break-follow vs random",
+   "p": 0.8557,
+   "text": "S2: breaks ran on 42.5% vs random 43.5% (test, 73 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-H4 bounce vs random",
+   "p": 0.5196,
+   "text": "Cam-H4: bounced 34.5% vs random 36.8% (test, 194 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-H4 break-follow vs random",
+   "p": 0.0273,
+   "text": "Cam-H4: breaks ran on 29.1% vs random 39.4% (test, 110 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX S1 bounce vs random",
+   "p": 0.6686,
+   "text": "S1: bounced 42.8% vs random 41.3% (test, 208 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX S1 break-follow vs random",
+   "p": 0.4663,
+   "text": "S1: breaks ran on 39.6% vs random 43.1% (test, 106 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX PDH bounce vs random",
+   "p": 0.0781,
+   "text": "PDH: bounced 31.7% vs random 37.4% (test, 218 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX PDH break-follow vs random",
+   "p": 0.2671,
+   "text": "PDH: breaks ran on 35.2% vs random 40.1% (test, 125 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX SMA20 bounce vs random",
+   "p": 0.8201,
+   "text": "SMA20: bounced 38.3% vs random 39.4% (test, 94 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX SMA20 break-follow vs random",
+   "p": 0.0824,
+   "text": "SMA20: breaks ran on 30.2% vs random 42.0% (test, 53 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX PW-Low bounce vs random",
+   "p": 0.4491,
+   "text": "PW-Low: bounced 36.2% vs random 40.0% (test, 94 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX PW-Low break-follow vs random",
+   "p": 0.0288,
+   "text": "PW-Low: breaks ran on 27.3% vs random 41.8% (test, 55 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX PDC bounce vs random",
+   "p": 0.0408,
+   "text": "PDC: bounced 33.8% vs random 39.9% (test, 272 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX PDC break-follow vs random",
+   "p": 0.1195,
+   "text": "PDC: breaks ran on 36.2% vs random 42.2% (test, 163 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-H3 bounce vs random",
+   "p": 0.9738,
+   "text": "Cam-H3: bounced 37.6% vs random 37.7% (test, 258 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-H3 break-follow vs random",
+   "p": 0.3102,
+   "text": "Cam-H3: breaks ran on 45.0% vs random 40.7% (test, 131 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-L4 bounce vs random",
+   "p": 0.9697,
+   "text": "Cam-L4: bounced 41.5% vs random 41.4% (test, 195 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Cam-L4 break-follow vs random",
+   "p": 0.2056,
+   "text": "Cam-L4: breaks ran on 36.9% vs random 43.1% (test, 103 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX R1 bounce vs random",
+   "p": 0.2791,
+   "text": "R1: bounced 33.2% vs random 36.7% (test, 217 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX R1 break-follow vs random",
+   "p": 0.0059,
+   "text": "R1: breaks ran on 27.1% vs random 39.5% (test, 118 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX SMA50 bounce vs random",
+   "p": 0.8289,
+   "text": "SMA50: bounced 37.9% vs random 39.3% (test, 58 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX SMA50 break-follow vs random",
+   "p": 0.5187,
+   "text": "SMA50: breaks ran on 46.9% vs random 41.3% (test, 32 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX OR15-High bounce vs random",
+   "p": 0.0813,
+   "text": "OR15-High: bounced 39.9% vs random 34.9% (test, 268 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX OR15-High break-follow vs random",
+   "p": 0.1554,
+   "text": "OR15-High: breaks ran on 32.2% vs random 37.9% (test, 149 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX R2 bounce vs random",
+   "p": 0.4831,
+   "text": "R2: bounced 38.7% vs random 35.4% (test, 106 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX R2 break-follow vs random",
+   "p": 0.0019,
+   "text": "R2: breaks ran on 14.6% vs random 38.2% (test, 41 breaks)",
+   "survives": true
+  },
+  {
+   "name": "SPX Asia-Low bounce vs random",
+   "p": 0.573,
+   "text": "Asia-Low: bounced 39.6% vs random 41.2% (test, 273 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Asia-Low break-follow vs random",
+   "p": 0.3018,
+   "text": "Asia-Low: breaks ran on 38.9% vs random 43.1% (test, 149 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Round bounce vs random",
+   "p": 0.2102,
+   "text": "Round: bounced 36.4% vs random 39.1% (test, 530 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Round break-follow vs random",
+   "p": 0.0964,
+   "text": "Round: breaks ran on 36.6% vs random 41.4% (test, 290 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Pivot bounce vs random",
+   "p": 0.8588,
+   "text": "Pivot: bounced 39.2% vs random 39.8% (test, 255 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Pivot break-follow vs random",
+   "p": 0.1586,
+   "text": "Pivot: breaks ran on 48.1% vs random 42.2% (test, 135 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX PW-High bounce vs random",
+   "p": 0.0886,
+   "text": "PW-High: bounced 30.6% vs random 38.5% (test, 108 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX PW-High break-follow vs random",
+   "p": 0.1518,
+   "text": "PW-High: breaks ran on 31.6% vs random 40.9% (test, 57 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX London-Low bounce vs random",
+   "p": 0.8424,
+   "text": "London-Low: bounced 40.9% vs random 41.5% (test, 291 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX London-Low break-follow vs random",
+   "p": 0.8327,
+   "text": "London-Low: breaks ran on 44.0% vs random 43.2% (test, 159 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX pVWAP bounce vs random",
+   "p": 0.5395,
+   "text": "pVWAP: bounced 37.8% vs random 39.8% (test, 230 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX pVWAP break-follow vs random",
+   "p": 0.2967,
+   "text": "pVWAP: breaks ran on 46.8% vs random 42.2% (test, 126 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX 5d-High bounce vs random",
+   "p": 0.0597,
+   "text": "5d-High: bounced 28.8% vs random 37.2% (test, 118 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX 5d-High break-follow vs random",
+   "p": 0.1126,
+   "text": "5d-High: breaks ran on 30.0% vs random 40.0% (test, 60 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX London-High bounce vs random",
+   "p": 0.2528,
+   "text": "London-High: bounced 40.8% vs random 37.5% (test, 287 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX London-High break-follow vs random",
+   "p": 0.0339,
+   "text": "London-High: breaks ran on 31.6% vs random 40.0% (test, 152 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX 5d-POC bounce vs random",
+   "p": 0.8234,
+   "text": "5d-POC: bounced 38.7% vs random 39.6% (test, 155 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX 5d-POC break-follow vs random",
+   "p": 0.7539,
+   "text": "5d-POC: breaks ran on 43.9% vs random 42.2% (test, 82 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX Asia-High bounce vs random",
+   "p": 0.6785,
+   "text": "Asia-High: bounced 39.4% vs random 38.2% (test, 264 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX Asia-High break-follow vs random",
+   "p": 0.7319,
+   "text": "Asia-High: breaks ran on 39.3% vs random 40.7% (test, 140 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX 5d-Low bounce vs random",
+   "p": 0.7555,
+   "text": "5d-Low: bounced 39.6% vs random 41.1% (test, 96 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX 5d-Low break-follow vs random",
+   "p": 0.675,
+   "text": "5d-Low: breaks ran on 40.0% vs random 42.9% (test, 50 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX PDL bounce vs random",
+   "p": 0.8798,
+   "text": "PDL: bounced 41.5% vs random 41.0% (test, 195 touches)",
+   "survives": false
+  },
+  {
+   "name": "SPX PDL break-follow vs random",
+   "p": 0.9246,
+   "text": "PDL: breaks ran on 42.9% vs random 43.3% (test, 105 breaks)",
+   "survives": false
+  },
+  {
+   "name": "SPX best break rule vs random",
+   "p": 0.695,
+   "text": "best break rule (3 candles, buffer 0.03 ATR, stop 0.25 ATR, target 1atr, first_hour): test 0.016R vs random -0.015R (n=1540)",
+   "survives": false
+  },
+  {
+   "name": "SPX best ORB vs 0",
+   "p": 0.1899,
+   "text": "best opening-range breakout (15 min, 2 candle, stop mid, target close): test 0.103R/trade, 36.5% winners (n=491)",
+   "survives": false
+  },
+  {
+   "name": "SPX first30->last30",
+   "p": 0.1646,
+   "text": "first 30 min direction = last 30 min direction 46.7% (test)",
+   "survives": false
+  },
+  {
+   "name": "SPX o30->rest",
+   "p": 0.5794,
+   "text": "9:30-10:00 direction = rest of day 51.4% (test)",
+   "survives": false
+  },
+  {
+   "name": "SPX big o30->rest",
+   "p": 0.4162,
+   "text": "big 9:30-10:00 moves continued 53.4% (test)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_current_rule filter VIX>20",
+   "p": 0.0109,
+   "text": "breaks_current_rule when VIX>20: -0.028R (n=1057) vs otherwise 0.04R (n=3361)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_current_rule filter correction/rally",
+   "p": 0.2573,
+   "text": "breaks_current_rule when correction/rally: 0.04R (n=1699) vs otherwise 0.014R (n=2719)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_current_rule filter top_risk>=60",
+   "p": 0.0014,
+   "text": "breaks_current_rule when top_risk>=60: -0.017R (n=1948) vs otherwise 0.056R (n=2470)",
+   "survives": true
+  },
+  {
+   "name": "SPX breaks_current_rule filter dist_HIGH+",
+   "p": 0.2923,
+   "text": "breaks_current_rule when dist_HIGH+: 0.028R (n=3967) vs otherwise -0.009R (n=451)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_current_rule filter big_gap(>0.5ATR)",
+   "p": 0.0614,
+   "text": "breaks_current_rule when big_gap(>0.5ATR): -0.015R (n=1052) vs otherwise 0.036R (n=3366)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_current_rule filter prev_day_wide(>1.2ATR)",
+   "p": 0.0021,
+   "text": "breaks_current_rule when prev_day_wide(>1.2ATR): -0.052R (n=819) vs otherwise 0.042R (n=3599)",
+   "survives": true
+  },
+  {
+   "name": "SPX breaks_random_levels filter VIX>20",
+   "p": 0.9472,
+   "text": "breaks_random_levels when VIX>20: 0.041R (n=211) vs otherwise 0.046R (n=531)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_random_levels filter correction/rally",
+   "p": 0.6508,
+   "text": "breaks_random_levels when correction/rally: 0.028R (n=302) vs otherwise 0.056R (n=440)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_random_levels filter top_risk>=60",
+   "p": 0.7256,
+   "text": "breaks_random_levels when top_risk>=60: 0.033R (n=356) vs otherwise 0.055R (n=386)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_random_levels filter dist_HIGH+",
+   "p": 0.2004,
+   "text": "breaks_random_levels when dist_HIGH+: 0.055R (n=682) vs otherwise -0.077R (n=60)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_random_levels filter big_gap(>0.5ATR)",
+   "p": 0.042,
+   "text": "breaks_random_levels when big_gap(>0.5ATR): 0.147R (n=237) vs otherwise -0.004R (n=505)",
+   "survives": false
+  },
+  {
+   "name": "SPX breaks_random_levels filter prev_day_wide(>1.2ATR)",
+   "p": 0.486,
+   "text": "breaks_random_levels when prev_day_wide(>1.2ATR): 0.004R (n=159) vs otherwise 0.055R (n=583)",
+   "survives": false
+  },
+  {
+   "name": "SPX orb_best filter VIX>20",
+   "p": 0.1695,
+   "text": "orb_best when VIX>20: -0.067R (n=120) vs otherwise 0.158R (n=371)",
+   "survives": false
+  },
+  {
+   "name": "SPX orb_best filter correction/rally",
+   "p": 0.2574,
+   "text": "orb_best when correction/rally: -0.005R (n=189) vs otherwise 0.17R (n=302)",
+   "survives": false
+  },
+  {
+   "name": "SPX orb_best filter top_risk>=60",
+   "p": 0.4138,
+   "text": "orb_best when top_risk>=60: 0.031R (n=212) vs otherwise 0.157R (n=279)",
+   "survives": false
+  },
+  {
+   "name": "SPX orb_best filter dist_HIGH+",
+   "p": 0.7139,
+   "text": "orb_best when dist_HIGH+: 0.112R (n=437) vs otherwise 0.029R (n=54)",
+   "survives": false
+  },
+  {
+   "name": "SPX orb_best filter big_gap(>0.5ATR)",
+   "p": 0.7562,
+   "text": "orb_best when big_gap(>0.5ATR): 0.064R (n=131) vs otherwise 0.117R (n=360)",
+   "survives": false
+  },
+  {
+   "name": "SPX orb_best filter prev_day_wide(>1.2ATR)",
+   "p": 0.2011,
+   "text": "orb_best when prev_day_wide(>1.2ATR): -0.085R (n=89) vs otherwise 0.144R (n=402)",
+   "survives": false
+  },
+  {
+   "name": "NDX ON-Low bounce vs random",
+   "p": 0.9409,
+   "text": "ON-Low: bounced 40.1% vs random 40.3% (test, 262 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX ON-Low break-follow vs random",
+   "p": 0.8156,
+   "text": "ON-Low: breaks ran on 43.6% vs random 44.6% (test, 140 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX ON-High bounce vs random",
+   "p": 0.2935,
+   "text": "ON-High: bounced 33.9% vs random 37.0% (test, 271 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX ON-High break-follow vs random",
+   "p": 0.1499,
+   "text": "ON-High: breaks ran on 24.8% vs random 30.4% (test, 141 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-L3 bounce vs random",
+   "p": 0.6125,
+   "text": "Cam-L3: bounced 40.9% vs random 39.3% (test, 237 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-L3 break-follow vs random",
+   "p": 0.4258,
+   "text": "Cam-L3: breaks ran on 43.4% vs random 39.9% (test, 122 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX OR15-Low bounce vs random",
+   "p": 0.786,
+   "text": "OR15-Low: bounced 39.5% vs random 40.3% (test, 296 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX OR15-Low break-follow vs random",
+   "p": 0.3756,
+   "text": "OR15-Low: breaks ran on 41.0% vs random 44.6% (test, 156 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Midnight-Open bounce vs random",
+   "p": 0.3426,
+   "text": "Midnight-Open: bounced 36.0% vs random 38.8% (test, 272 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Midnight-Open break-follow vs random",
+   "p": 0.4393,
+   "text": "Midnight-Open: breaks ran on 41.0% vs random 38.0% (test, 156 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX S2 bounce vs random",
+   "p": 0.7905,
+   "text": "S2: bounced 40.7% vs random 39.6% (test, 135 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX S2 break-follow vs random",
+   "p": 0.6645,
+   "text": "S2: breaks ran on 38.9% vs random 41.4% (test, 72 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-H4 bounce vs random",
+   "p": 0.8931,
+   "text": "Cam-H4: bounced 38.3% vs random 37.8% (test, 180 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-H4 break-follow vs random",
+   "p": 0.5781,
+   "text": "Cam-H4: breaks ran on 31.2% vs random 33.9% (test, 96 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX S1 bounce vs random",
+   "p": 0.5628,
+   "text": "S1: bounced 41.5% vs random 39.5% (test, 195 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX S1 break-follow vs random",
+   "p": 0.2231,
+   "text": "S1: breaks ran on 46.6% vs random 40.7% (test, 103 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX PDH bounce vs random",
+   "p": 0.3873,
+   "text": "PDH: bounced 35.2% vs random 38.1% (test, 210 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX PDH break-follow vs random",
+   "p": 0.2983,
+   "text": "PDH: breaks ran on 31.0% vs random 35.7% (test, 113 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX SMA20 bounce vs random",
+   "p": 0.7894,
+   "text": "SMA20: bounced 40.2% vs random 38.8% (test, 87 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX SMA20 break-follow vs random",
+   "p": 0.6154,
+   "text": "SMA20: breaks ran on 42.2% vs random 38.6% (test, 45 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX PW-Low bounce vs random",
+   "p": 0.6332,
+   "text": "PW-Low: bounced 41.3% vs random 38.9% (test, 92 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX PW-Low break-follow vs random",
+   "p": 0.9238,
+   "text": "PW-Low: breaks ran on 38.5% vs random 39.1% (test, 52 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX PDC bounce vs random",
+   "p": 0.2997,
+   "text": "PDC: bounced 35.7% vs random 38.9% (test, 249 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX PDC break-follow vs random",
+   "p": 0.068,
+   "text": "PDC: breaks ran on 31.5% vs random 38.9% (test, 143 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-H3 bounce vs random",
+   "p": 0.586,
+   "text": "Cam-H3: bounced 36.5% vs random 38.2% (test, 244 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-H3 break-follow vs random",
+   "p": 0.1529,
+   "text": "Cam-H3: breaks ran on 42.5% vs random 36.4% (test, 127 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-L4 bounce vs random",
+   "p": 0.6598,
+   "text": "Cam-L4: bounced 41.1% vs random 39.5% (test, 190 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Cam-L4 break-follow vs random",
+   "p": 0.6402,
+   "text": "Cam-L4: breaks ran on 38.4% vs random 40.7% (test, 99 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX R1 bounce vs random",
+   "p": 0.2861,
+   "text": "R1: bounced 41.4% vs random 37.9% (test, 215 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX R1 break-follow vs random",
+   "p": 0.4943,
+   "text": "R1: breaks ran on 37.9% vs random 34.7% (test, 103 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX SMA50 bounce vs random",
+   "p": 0.4043,
+   "text": "SMA50: bounced 32.6% vs random 38.6% (test, 46 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX SMA50 break-follow vs random",
+   "p": 0.9173,
+   "text": "SMA50: breaks ran on 38.5% vs random 37.5% (test, 26 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX OR15-High bounce vs random",
+   "p": 0.1921,
+   "text": "OR15-High: bounced 40.8% vs random 37.0% (test, 282 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX OR15-High break-follow vs random",
+   "p": 0.958,
+   "text": "OR15-High: breaks ran on 30.2% vs random 30.4% (test, 149 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX R2 bounce vs random",
+   "p": 0.3545,
+   "text": "R2: bounced 33.6% vs random 37.5% (test, 131 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX R2 break-follow vs random",
+   "p": 0.5929,
+   "text": "R2: breaks ran on 29.5% vs random 32.7% (test, 61 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Asia-Low bounce vs random",
+   "p": 0.0538,
+   "text": "Asia-Low: bounced 33.6% vs random 39.3% (test, 268 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Asia-Low break-follow vs random",
+   "p": 0.1899,
+   "text": "Asia-Low: breaks ran on 45.7% vs random 40.6% (test, 162 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Pivot bounce vs random",
+   "p": 0.0798,
+   "text": "Pivot: bounced 33.3% vs random 38.9% (test, 234 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Pivot break-follow vs random",
+   "p": 0.2727,
+   "text": "Pivot: breaks ran on 34.1% vs random 38.6% (test, 138 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Round bounce vs random",
+   "p": 0.1349,
+   "text": "Round: bounced 41.7% vs random 38.7% (test, 575 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Round break-follow vs random",
+   "p": 0.5881,
+   "text": "Round: breaks ran on 39.3% vs random 37.8% (test, 290 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX PW-High bounce vs random",
+   "p": 0.7858,
+   "text": "PW-High: bounced 39.6% vs random 38.4% (test, 111 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX PW-High break-follow vs random",
+   "p": 0.2817,
+   "text": "PW-High: breaks ran on 29.1% vs random 36.1% (test, 55 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX London-Low bounce vs random",
+   "p": 0.8947,
+   "text": "London-Low: bounced 39.9% vs random 39.5% (test, 286 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX London-Low break-follow vs random",
+   "p": 0.8601,
+   "text": "London-Low: breaks ran on 41.8% vs random 41.1% (test, 153 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX pVWAP bounce vs random",
+   "p": 0.8055,
+   "text": "pVWAP: bounced 38.1% vs random 38.9% (test, 231 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX pVWAP break-follow vs random",
+   "p": 0.8388,
+   "text": "pVWAP: breaks ran on 37.2% vs random 38.1% (test, 129 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX 5d-High bounce vs random",
+   "p": 0.5549,
+   "text": "5d-High: bounced 35.5% vs random 38.1% (test, 124 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX 5d-High break-follow vs random",
+   "p": 0.2929,
+   "text": "5d-High: breaks ran on 29.0% vs random 35.4% (test, 62 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX London-High bounce vs random",
+   "p": 0.269,
+   "text": "London-High: bounced 34.7% vs random 37.9% (test, 285 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX London-High break-follow vs random",
+   "p": 0.3786,
+   "text": "London-High: breaks ran on 31.0% vs random 34.3% (test, 155 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX 5d-POC bounce vs random",
+   "p": 0.2914,
+   "text": "5d-POC: bounced 43.0% vs random 38.7% (test, 149 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX 5d-POC break-follow vs random",
+   "p": 0.4893,
+   "text": "5d-POC: breaks ran on 41.1% vs random 37.2% (test, 73 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX Asia-High bounce vs random",
+   "p": 0.6244,
+   "text": "Asia-High: bounced 39.9% vs random 38.4% (test, 271 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX Asia-High break-follow vs random",
+   "p": 0.8126,
+   "text": "Asia-High: breaks ran on 35.5% vs random 36.4% (test, 141 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX 5d-Low bounce vs random",
+   "p": 0.3535,
+   "text": "5d-Low: bounced 44.3% vs random 39.5% (test, 88 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX 5d-Low break-follow vs random",
+   "p": 0.7628,
+   "text": "5d-Low: breaks ran on 43.8% vs random 41.6% (test, 48 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX PDL bounce vs random",
+   "p": 0.5372,
+   "text": "PDL: bounced 37.1% vs random 39.4% (test, 175 touches)",
+   "survives": false
+  },
+  {
+   "name": "NDX PDL break-follow vs random",
+   "p": 0.0467,
+   "text": "PDL: breaks ran on 50.5% vs random 40.8% (test, 101 breaks)",
+   "survives": false
+  },
+  {
+   "name": "NDX best break rule vs random",
+   "p": 0.066,
+   "text": "best break rule (3 candles, buffer 0.1 ATR, stop 0.1 ATR, target 1atr, first_hour): test 0.036R vs random -0.123R (n=1236)",
+   "survives": false
+  },
+  {
+   "name": "NDX best ORB vs 0",
+   "p": 0.72,
+   "text": "best opening-range breakout (5 min, 1 candle, stop mid, target close): test 0.037R/trade, 25.2% winners (n=492)",
+   "survives": false
+  },
+  {
+   "name": "NDX first30->last30",
+   "p": 0.6537,
+   "text": "first 30 min direction = last 30 min direction 49.2% (test)",
+   "survives": false
+  },
+  {
+   "name": "NDX o30->rest",
+   "p": 0.2304,
+   "text": "9:30-10:00 direction = rest of day 53.0% (test)",
+   "survives": false
+  },
+  {
+   "name": "NDX big o30->rest",
+   "p": 0.1343,
+   "text": "big 9:30-10:00 moves continued 56.1% (test)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_current_rule filter VIX>20",
+   "p": 0.0183,
+   "text": "breaks_current_rule when VIX>20: -0.052R (n=1035) vs otherwise 0.011R (n=3385)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_current_rule filter correction/rally",
+   "p": 0.2186,
+   "text": "breaks_current_rule when correction/rally: 0.014R (n=1665) vs otherwise -0.014R (n=2755)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_current_rule filter top_risk>=60",
+   "p": 0.0032,
+   "text": "breaks_current_rule when top_risk>=60: -0.041R (n=1894) vs otherwise 0.024R (n=2526)",
+   "survives": true
+  },
+  {
+   "name": "NDX breaks_current_rule filter dist_HIGH+",
+   "p": 0.0036,
+   "text": "breaks_current_rule when dist_HIGH+: 0.007R (n=3934) vs otherwise -0.095R (n=486)",
+   "survives": true
+  },
+  {
+   "name": "NDX breaks_current_rule filter big_gap(>0.5ATR)",
+   "p": 0.7195,
+   "text": "breaks_current_rule when big_gap(>0.5ATR): 0.003R (n=1102) vs otherwise -0.006R (n=3318)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_current_rule filter prev_day_wide(>1.2ATR)",
+   "p": 0.0024,
+   "text": "breaks_current_rule when prev_day_wide(>1.2ATR): -0.081R (n=777) vs otherwise 0.013R (n=3643)",
+   "survives": true
+  },
+  {
+   "name": "NDX breaks_random_levels filter VIX>20",
+   "p": 0.0586,
+   "text": "breaks_random_levels when VIX>20: -0.101R (n=198) vs otherwise 0.024R (n=542)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_random_levels filter correction/rally",
+   "p": 0.2857,
+   "text": "breaks_random_levels when correction/rally: -0.052R (n=277) vs otherwise 0.017R (n=463)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_random_levels filter top_risk>=60",
+   "p": 0.3752,
+   "text": "breaks_random_levels when top_risk>=60: -0.039R (n=349) vs otherwise 0.017R (n=391)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_random_levels filter dist_HIGH+",
+   "p": 0.892,
+   "text": "breaks_random_levels when dist_HIGH+: -0.01R (n=686) vs otherwise 0.003R (n=54)",
+   "survives": false
+  },
+  {
+   "name": "NDX breaks_random_levels filter big_gap(>0.5ATR)",
+   "p": 0.0036,
+   "text": "breaks_random_levels when big_gap(>0.5ATR): 0.136R (n=242) vs otherwise -0.08R (n=498)",
+   "survives": true
+  },
+  {
+   "name": "NDX breaks_random_levels filter prev_day_wide(>1.2ATR)",
+   "p": 0.0376,
+   "text": "breaks_random_levels when prev_day_wide(>1.2ATR): -0.125R (n=171) vs otherwise 0.026R (n=569)",
+   "survives": false
+  },
+  {
+   "name": "NDX orb_best filter VIX>20",
+   "p": 0.3455,
+   "text": "orb_best when VIX>20: -0.122R (n=120) vs otherwise 0.088R (n=372)",
+   "survives": false
+  },
+  {
+   "name": "NDX orb_best filter correction/rally",
+   "p": 0.7591,
+   "text": "orb_best when correction/rally: -0.004R (n=190) vs otherwise 0.062R (n=302)",
+   "survives": false
+  },
+  {
+   "name": "NDX orb_best filter top_risk>=60",
+   "p": 0.6944,
+   "text": "orb_best when top_risk>=60: 0.084R (n=213) vs otherwise 0.001R (n=279)",
+   "survives": false
+  },
+  {
+   "name": "NDX orb_best filter dist_HIGH+",
+   "p": 0.047,
+   "text": "orb_best when dist_HIGH+: 0.084R (n=438) vs otherwise -0.346R (n=54)",
+   "survives": false
+  },
+  {
+   "name": "NDX orb_best filter big_gap(>0.5ATR)",
+   "p": 0.7563,
+   "text": "orb_best when big_gap(>0.5ATR): 0.088R (n=146) vs otherwise 0.015R (n=346)",
+   "survives": false
+  },
+  {
+   "name": "NDX orb_best filter prev_day_wide(>1.2ATR)",
+   "p": 0.4657,
+   "text": "orb_best when prev_day_wide(>1.2ATR): -0.097R (n=88) vs otherwise 0.066R (n=404)",
+   "survives": false
+  },
+  {
+   "name": "SPY gap -9 to -1 fade",
+   "p": 0.5956,
+   "text": "SPY gap -9 to -1 ATR: day faded the gap 50.7% vs 53.8% for any day, filled 22.5% (test, n=71)",
+   "survives": false
+  },
+  {
+   "name": "SPY gap -1 to -0.5 fade",
+   "p": 0.5968,
+   "text": "SPY gap -1 to -0.5 ATR: day faded the gap 55.4% vs 53.8% for any day, filled 33.8% (test, n=287)",
+   "survives": false
+  },
+  {
+   "name": "SPY gap -0.5 to -0.2 fade",
+   "p": 0.9298,
+   "text": "SPY gap -0.5 to -0.2 ATR: day faded the gap 53.6% vs 53.8% for any day, filled 57.6% (test, n=507)",
+   "survives": false
+  },
+  {
+   "name": "SPY gap -0.2 to 0.2 fade",
+   "p": 0.0104,
+   "text": "SPY gap -0.2 to 0.2 ATR: day faded the gap 50.3% vs 53.8% for any day, filled 87.6% (test, n=1281)",
+   "survives": false
+  },
+  {
+   "name": "SPY gap 0.2 to 0.5 fade",
+   "p": 0.6846,
+   "text": "SPY gap 0.2 to 0.5 ATR: day faded the gap 45.4% vs 46.2% for any day, filled 54.2% (test, n=753)",
+   "survives": false
+  },
+  {
+   "name": "SPY gap 0.5 to 1 fade",
+   "p": 0.001,
+   "text": "SPY gap 0.5 to 1 ATR: day faded the gap 37.6% vs 46.2% for any day, filled 27.9% (test, n=362)",
+   "survives": true
+  },
+  {
+   "name": "SPY gap 1 to 9 fade",
+   "p": 0.2657,
+   "text": "SPY gap 1 to 9 ATR: day faded the gap 53.6% vs 46.2% for any day, filled 23.2% (test, n=56)",
+   "survives": false
+  },
+  {
+   "name": "SPY overnight->day",
+   "p": 0.9862,
+   "text": "overnight move direction = day direction 50.5% (test)",
+   "survives": false
+  }
+ ]
+}

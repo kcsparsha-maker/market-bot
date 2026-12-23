@@ -1,0 +1,85 @@
+{
+ "qqq": [
+  {
+   "test": "H1 trend-aligned, -20% stop, hold",
+   "trades": 1918,
+   "days": 714,
+   "avg_pct": -10.77,
+   "win": 16.1,
+   "pf": 1.01,
+   "p": 1.0,
+   "per_week": 5.33,
+   "base_pct": -4.3,
+   "pass": false
+  },
+  {
+   "test": "H2 trend-aligned, -20% stop, +100% target",
+   "trades": 1918,
+   "days": 714,
+   "avg_pct": -7.43,
+   "win": 21.1,
+   "pf": 1.0,
+   "p": 1.0,
+   "per_week": 5.33,
+   "base_pct": -3.63,
+   "pass": false
+  },
+  {
+   "test": "H3 trend-aligned, -20%/+50%/2h",
+   "trades": 1918,
+   "days": 714,
+   "avg_pct": -6.33,
+   "win": 31.0,
+   "pf": 0.95,
+   "p": 1.0,
+   "per_week": 5.33,
+   "base_pct": -3.38,
+   "pass": false
+  },
+  {
+   "test": "H4 any entry, -20%/+50%/2h",
+   "trades": 18530,
+   "days": 1324,
+   "avg_pct": -3.26,
+   "win": 27.9,
+   "pf": 0.84,
+   "p": 1.0,
+   "per_week": 51.05,
+   "base_pct": -3.25,
+   "pass": false
+  }
+ ],
+ "fed": {
+  "r_14:05": {
+   "n": 100,
+   "avg_pct": -5.0,
+   "win": 15.0,
+   "p": 1.0
+  },
+  "r_14:15": {
+   "n": 100,
+   "avg_pct": -4.4,
+   "win": 20.0,
+   "p": 0.994
+  },
+  "r_14:30": {
+   "n": 100,
+   "avg_pct": -6.5,
+   "win": 17.0,
+   "p": 0.999,
+   "pass": false
+  },
+  "r_15:00": {
+   "n": 100,
+   "avg_pct": -8.3,
+   "win": 26.0,
+   "p": 0.972
+  },
+  "r_15:55": {
+   "n": 100,
+   "avg_pct": -5.2,
+   "win": 34.0,
+   "p": 0.739
+  }
+ }
+}

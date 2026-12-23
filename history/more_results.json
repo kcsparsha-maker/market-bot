@@ -1,0 +1,1501 @@
+{
+ "per_ticker": {
+  "SPY": {
+   "BASIC": {
+    "n": 455,
+    "per_week": 0.69,
+    "open": {
+     "up": 63.3,
+     "normal": 55.4,
+     "avg_pct": 0.154
+    },
+    "close": {
+     "up": 59.6,
+     "normal": 54.5,
+     "avg_pct": 0.256
+    },
+    "2 days": {
+     "up": 59.9,
+     "normal": 58.1,
+     "avg_pct": 0.31
+    },
+    "5 days": {
+     "up": 64.7,
+     "normal": 60.2,
+     "avg_pct": 0.673
+    }
+   },
+   "GOOD": {
+    "n": 293,
+    "per_week": 0.44,
+    "open": {
+     "up": 66.6,
+     "normal": 55.4,
+     "avg_pct": 0.129
+    },
+    "close": {
+     "up": 61.8,
+     "normal": 54.5,
+     "avg_pct": 0.148
+    },
+    "2 days": {
+     "up": 60.1,
+     "normal": 58.1,
+     "avg_pct": 0.231
+    },
+    "5 days": {
+     "up": 65.9,
+     "normal": 60.2,
+     "avg_pct": 0.526
+    }
+   },
+   "STRONG": {
+    "n": 202,
+    "per_week": 0.3,
+    "open": {
+     "up": 70.3,
+     "normal": 55.4,
+     "avg_pct": 0.161
+    },
+    "close": {
+     "up": 62.9,
+     "normal": 54.5,
+     "avg_pct": 0.179
+    },
+    "2 days": {
+     "up": 58.9,
+     "normal": 58.1,
+     "avg_pct": 0.261
+    },
+    "5 days": {
+     "up": 66.8,
+     "normal": 60.2,
+     "avg_pct": 0.655
+    }
+   }
+  },
+  "QQQ": {
+   "BASIC": {
+    "n": 508,
+    "per_week": 0.77,
+    "open": {
+     "up": 58.7,
+     "normal": 56.2,
+     "avg_pct": 0.147
+    },
+    "close": {
+     "up": 57.3,
+     "normal": 55.9,
+     "avg_pct": 0.28
+    },
+    "2 days": {
+     "up": 57.8,
+     "normal": 58.2,
+     "avg_pct": 0.354
+    },
+    "5 days": {
+     "up": 60.9,
+     "normal": 59.8,
+     "avg_pct": 0.663
+    }
+   },
+   "GOOD": {
+    "n": 349,
+    "per_week": 0.53,
+    "open": {
+     "up": 60.7,
+     "normal": 56.2,
+     "avg_pct": 0.117
+    },
+    "close": {
+     "up": 57.9,
+     "normal": 55.9,
+     "avg_pct": 0.212
+    },
+    "2 days": {
+     "up": 58.7,
+     "normal": 58.2,
+     "avg_pct": 0.237
+    },
+    "5 days": {
+     "up": 61.9,
+     "normal": 59.8,
+     "avg_pct": 0.562
+    }
+   },
+   "STRONG": {
+    "n": 240,
+    "per_week": 0.36,
+    "open": {
+     "up": 62.9,
+     "normal": 56.2,
+     "avg_pct": 0.173
+    },
+    "close": {
+     "up": 60.0,
+     "normal": 55.9,
+     "avg_pct": 0.315
+    },
+    "2 days": {
+     "up": 60.0,
+     "normal": 58.2,
+     "avg_pct": 0.284
+    },
+    "5 days": {
+     "up": 63.3,
+     "normal": 59.8,
+     "avg_pct": 0.738
+    }
+   }
+  },
+  "DIA": {
+   "BASIC": {
+    "n": 482,
+    "per_week": 0.73,
+    "open": {
+     "up": 60.0,
+     "normal": 54.7,
+     "avg_pct": 0.065
+    },
+    "close": {
+     "up": 57.1,
+     "normal": 54.3,
+     "avg_pct": 0.14
+    },
+    "2 days": {
+     "up": 59.3,
+     "normal": 56.7,
+     "avg_pct": 0.155
+    },
+    "5 days": {
+     "up": 58.8,
+     "normal": 58.2,
+     "avg_pct": 0.443
+    }
+   },
+   "GOOD": {
+    "n": 330,
+    "per_week": 0.5,
+    "open": {
+     "up": 61.8,
+     "normal": 54.7,
+     "avg_pct": 0.051
+    },
+    "close": {
+     "up": 56.7,
+     "normal": 54.3,
+     "avg_pct": 0.055
+    },
+    "2 days": {
+     "up": 59.1,
+     "normal": 56.7,
+     "avg_pct": 0.122
+    },
+    "5 days": {
+     "up": 57.6,
+     "normal": 58.2,
+     "avg_pct": 0.321
+    }
+   },
+   "STRONG": {
+    "n": 234,
+    "per_week": 0.35,
+    "open": {
+     "up": 62.4,
+     "normal": 54.7,
+     "avg_pct": 0.069
+    },
+    "close": {
+     "up": 55.6,
+     "normal": 54.3,
+     "avg_pct": 0.089
+    },
+    "2 days": {
+     "up": 57.7,
+     "normal": 56.7,
+     "avg_pct": 0.135
+    },
+    "5 days": {
+     "up": 59.8,
+     "normal": 58.2,
+     "avg_pct": 0.405
+    }
+   }
+  },
+  "IWM": {
+   "BASIC": {
+    "n": 528,
+    "per_week": 0.8,
+    "open": {
+     "up": 57.0,
+     "normal": 54.9,
+     "avg_pct": 0.065
+    },
+    "close": {
+     "up": 55.1,
+     "normal": 53.0,
+     "avg_pct": 0.148
+    },
+    "2 days": {
+     "up": 54.8,
+     "normal": 53.5,
+     "avg_pct": 0.158
+    },
+    "5 days": {
+     "up": 57.5,
+     "normal": 54.2,
+     "avg_pct": 0.357
+    }
+   },
+   "GOOD": {
+    "n": 267,
+    "per_week": 0.4,
+    "open": {
+     "up": 60.3,
+     "normal": 54.9,
+     "avg_pct": 0.084
+    },
+    "close": {
+     "up": 56.9,
+     "normal": 53.0,
+     "avg_pct": 0.164
+    },
+    "2 days": {
+     "up": 56.6,
+     "normal": 53.5,
+     "avg_pct": 0.255
+    },
+    "5 days": {
+     "up": 59.6,
+     "normal": 54.2,
+     "avg_pct": 0.576
+    }
+   },
+   "STRONG": {
+    "n": 193,
+    "per_week": 0.29,
+    "open": {
+     "up": 64.2,
+     "normal": 54.9,
+     "avg_pct": 0.146
+    },
+    "close": {
+     "up": 57.0,
+     "normal": 53.0,
+     "avg_pct": 0.234
+    },
+    "2 days": {
+     "up": 57.5,
+     "normal": 53.5,
+     "avg_pct": 0.337
+    },
+    "5 days": {
+     "up": 61.7,
+     "normal": 54.2,
+     "avg_pct": 0.803
+    }
+   }
+  },
+  "XLK": {
+   "BASIC": {
+    "n": 510,
+    "per_week": 0.77,
+    "open": {
+     "up": 56.1,
+     "normal": 55.1,
+     "avg_pct": 0.094
+    },
+    "close": {
+     "up": 58.4,
+     "normal": 55.8,
+     "avg_pct": 0.294
+    },
+    "2 days": {
+     "up": 57.0,
+     "normal": 57.5,
+     "avg_pct": 0.349
+    },
+    "5 days": {
+     "up": 58.9,
+     "normal": 59.8,
+     "avg_pct": 0.556
+    }
+   },
+   "GOOD": {
+    "n": 360,
+    "per_week": 0.54,
+    "open": {
+     "up": 58.1,
+     "normal": 55.1,
+     "avg_pct": 0.072
+    },
+    "close": {
+     "up": 59.4,
+     "normal": 55.8,
+     "avg_pct": 0.203
+    },
+    "2 days": {
+     "up": 57.2,
+     "normal": 57.5,
+     "avg_pct": 0.221
+    },
+    "5 days": {
+     "up": 61.1,
+     "normal": 59.8,
+     "avg_pct": 0.483
+    }
+   },
+   "STRONG": {
+    "n": 246,
+    "per_week": 0.37,
+    "open": {
+     "up": 60.6,
+     "normal": 55.1,
+     "avg_pct": 0.134
+    },
+    "close": {
+     "up": 61.8,
+     "normal": 55.8,
+     "avg_pct": 0.325
+    },
+    "2 days": {
+     "up": 56.9,
+     "normal": 57.5,
+     "avg_pct": 0.352
+    },
+    "5 days": {
+     "up": 63.0,
+     "normal": 59.8,
+     "avg_pct": 0.664
+    }
+   }
+  },
+  "XLF": {
+   "BASIC": {
+    "n": 536,
+    "per_week": 0.81,
+    "open": {
+     "up": 54.3,
+     "normal": 52.5,
+     "avg_pct": 0.002
+    },
+    "close": {
+     "up": 53.0,
+     "normal": 52.4,
+     "avg_pct": 0.062
+    },
+    "2 days": {
+     "up": 54.0,
+     "normal": 54.3,
+     "avg_pct": 0.07
+    },
+    "5 days": {
+     "up": 57.7,
+     "normal": 56.0,
+     "avg_pct": 0.381
+    }
+   },
+   "GOOD": {
+    "n": 290,
+    "per_week": 0.44,
+    "open": {
+     "up": 57.2,
+     "normal": 52.5,
+     "avg_pct": 0.069
+    },
+    "close": {
+     "up": 56.6,
+     "normal": 52.4,
+     "avg_pct": 0.024
+    },
+    "2 days": {
+     "up": 55.4,
+     "normal": 54.3,
+     "avg_pct": 0.12
+    },
+    "5 days": {
+     "up": 58.3,
+     "normal": 56.0,
+     "avg_pct": 0.373
+    }
+   },
+   "STRONG": {
+    "n": 207,
+    "per_week": 0.31,
+    "open": {
+     "up": 58.0,
+     "normal": 52.5,
+     "avg_pct": 0.092
+    },
+    "close": {
+     "up": 57.0,
+     "normal": 52.4,
+     "avg_pct": 0.042
+    },
+    "2 days": {
+     "up": 55.8,
+     "normal": 54.3,
+     "avg_pct": 0.114
+    },
+    "5 days": {
+     "up": 59.0,
+     "normal": 56.0,
+     "avg_pct": 0.479
+    }
+   }
+  },
+  "XLE": {
+   "BASIC": {
+    "n": 690,
+    "per_week": 1.04,
+    "open": {
+     "up": 49.1,
+     "normal": 53.1,
+     "avg_pct": -0.064
+    },
+    "close": {
+     "up": 51.7,
+     "normal": 51.9,
+     "avg_pct": -0.027
+    },
+    "2 days": {
+     "up": 50.4,
+     "normal": 51.6,
+     "avg_pct": -0.085
+    },
+    "5 days": {
+     "up": 52.5,
+     "normal": 53.5,
+     "avg_pct": 0.136
+    }
+   },
+   "GOOD": {
+    "n": 308,
+    "per_week": 0.46,
+    "open": {
+     "up": 49.4,
+     "normal": 53.1,
+     "avg_pct": -0.085
+    },
+    "close": {
+     "up": 51.0,
+     "normal": 51.9,
+     "avg_pct": -0.072
+    },
+    "2 days": {
+     "up": 52.1,
+     "normal": 51.6,
+     "avg_pct": -0.04
+    },
+    "5 days": {
+     "up": 53.7,
+     "normal": 53.5,
+     "avg_pct": 0.328
+    }
+   },
+   "STRONG": {
+    "n": 228,
+    "per_week": 0.34,
+    "open": {
+     "up": 50.9,
+     "normal": 53.1,
+     "avg_pct": -0.087
+    },
+    "close": {
+     "up": 49.6,
+     "normal": 51.9,
+     "avg_pct": -0.046
+    },
+    "2 days": {
+     "up": 51.1,
+     "normal": 51.6,
+     "avg_pct": -0.046
+    },
+    "5 days": {
+     "up": 56.4,
+     "normal": 53.5,
+     "avg_pct": 0.514
+    }
+   }
+  },
+  "XLV": {
+   "BASIC": {
+    "n": 525,
+    "per_week": 0.79,
+    "open": {
+     "up": 54.5,
+     "normal": 53.6,
+     "avg_pct": 0.06
+    },
+    "close": {
+     "up": 53.7,
+     "normal": 52.4,
+     "avg_pct": 0.112
+    },
+    "2 days": {
+     "up": 56.5,
+     "normal": 54.8,
+     "avg_pct": 0.15
+    },
+    "5 days": {
+     "up": 60.4,
+     "normal": 56.5,
+     "avg_pct": 0.469
+    }
+   },
+   "GOOD": {
+    "n": 319,
+    "per_week": 0.48,
+    "open": {
+     "up": 55.8,
+     "normal": 53.6,
+     "avg_pct": 0.047
+    },
+    "close": {
+     "up": 53.6,
+     "normal": 52.4,
+     "avg_pct": 0.071
+    },
+    "2 days": {
+     "up": 57.2,
+     "normal": 54.8,
+     "avg_pct": 0.097
+    },
+    "5 days": {
+     "up": 58.7,
+     "normal": 56.5,
+     "avg_pct": 0.312
+    }
+   },
+   "STRONG": {
+    "n": 235,
+    "per_week": 0.35,
+    "open": {
+     "up": 57.0,
+     "normal": 53.6,
+     "avg_pct": 0.055
+    },
+    "close": {
+     "up": 54.0,
+     "normal": 52.4,
+     "avg_pct": 0.074
+    },
+    "2 days": {
+     "up": 56.4,
+     "normal": 54.8,
+     "avg_pct": 0.047
+    },
+    "5 days": {
+     "up": 59.2,
+     "normal": 56.5,
+     "avg_pct": 0.391
+    }
+   }
+  },
+  "XLY": {
+   "BASIC": {
+    "n": 515,
+    "per_week": 0.78,
+    "open": {
+     "up": 57.5,
+     "normal": 56.4,
+     "avg_pct": 0.062
+    },
+    "close": {
+     "up": 58.3,
+     "normal": 54.3,
+     "avg_pct": 0.168
+    },
+    "2 days": {
+     "up": 56.4,
+     "normal": 55.8,
+     "avg_pct": 0.162
+    },
+    "5 days": {
+     "up": 57.5,
+     "normal": 56.3,
+     "avg_pct": 0.388
+    }
+   },
+   "GOOD": {
+    "n": 321,
+    "per_week": 0.48,
+    "open": {
+     "up": 59.5,
+     "normal": 56.4,
+     "avg_pct": 0.061
+    },
+    "close": {
+     "up": 59.2,
+     "normal": 54.3,
+     "avg_pct": 0.083
+    },
+    "2 days": {
+     "up": 58.6,
+     "normal": 55.8,
+     "avg_pct": 0.114
+    },
+    "5 days": {
+     "up": 58.2,
+     "normal": 56.3,
+     "avg_pct": 0.326
+    }
+   },
+   "STRONG": {
+    "n": 218,
+    "per_week": 0.33,
+    "open": {
+     "up": 61.0,
+     "normal": 56.4,
+     "avg_pct": 0.103
+    },
+    "close": {
+     "up": 58.3,
+     "normal": 54.3,
+     "avg_pct": 0.091
+    },
+    "2 days": {
+     "up": 56.9,
+     "normal": 55.8,
+     "avg_pct": 0.099
+    },
+    "5 days": {
+     "up": 59.1,
+     "normal": 56.3,
+     "avg_pct": 0.4
+    }
+   }
+  },
+  "XLP": {
+   "BASIC": {
+    "n": 500,
+    "per_week": 0.75,
+    "open": {
+     "up": 54.4,
+     "normal": 50.9,
+     "avg_pct": 0.037
+    },
+    "close": {
+     "up": 55.4,
+     "normal": 52.2,
+     "avg_pct": 0.086
+    },
+    "2 days": {
+     "up": 56.5,
+     "normal": 52.7,
+     "avg_pct": 0.109
+    },
+    "5 days": {
+     "up": 60.0,
+     "normal": 56.1,
+     "avg_pct": 0.284
+    }
+   },
+   "GOOD": {
+    "n": 303,
+    "per_week": 0.46,
+    "open": {
+     "up": 52.5,
+     "normal": 50.9,
+     "avg_pct": 0.01
+    },
+    "close": {
+     "up": 54.5,
+     "normal": 52.2,
+     "avg_pct": 0.014
+    },
+    "2 days": {
+     "up": 54.6,
+     "normal": 52.7,
+     "avg_pct": -0.024
+    },
+    "5 days": {
+     "up": 56.8,
+     "normal": 56.1,
+     "avg_pct": 0.06
+    }
+   },
+   "STRONG": {
+    "n": 236,
+    "per_week": 0.36,
+    "open": {
+     "up": 52.1,
+     "normal": 50.9,
+     "avg_pct": 0.004
+    },
+    "close": {
+     "up": 53.8,
+     "normal": 52.2,
+     "avg_pct": 0.014
+    },
+    "2 days": {
+     "up": 55.3,
+     "normal": 52.7,
+     "avg_pct": 0.018
+    },
+    "5 days": {
+     "up": 58.1,
+     "normal": 56.1,
+     "avg_pct": 0.12
+    }
+   }
+  },
+  "XLI": {
+   "BASIC": {
+    "n": 501,
+    "per_week": 0.75,
+    "open": {
+     "up": 56.9,
+     "normal": 53.8,
+     "avg_pct": 0.05
+    },
+    "close": {
+     "up": 58.7,
+     "normal": 53.7,
+     "avg_pct": 0.131
+    },
+    "2 days": {
+     "up": 56.4,
+     "normal": 54.8,
+     "avg_pct": 0.103
+    },
+    "5 days": {
+     "up": 57.8,
+     "normal": 56.8,
+     "avg_pct": 0.321
+    }
+   },
+   "GOOD": {
+    "n": 306,
+    "per_week": 0.46,
+    "open": {
+     "up": 59.5,
+     "normal": 53.8,
+     "avg_pct": 0.048
+    },
+    "close": {
+     "up": 59.5,
+     "normal": 53.7,
+     "avg_pct": 0.103
+    },
+    "2 days": {
+     "up": 59.8,
+     "normal": 54.8,
+     "avg_pct": 0.13
+    },
+    "5 days": {
+     "up": 59.5,
+     "normal": 56.8,
+     "avg_pct": 0.205
+    }
+   },
+   "STRONG": {
+    "n": 219,
+    "per_week": 0.33,
+    "open": {
+     "up": 62.1,
+     "normal": 53.8,
+     "avg_pct": 0.077
+    },
+    "close": {
+     "up": 59.4,
+     "normal": 53.7,
+     "avg_pct": 0.15
+    },
+    "2 days": {
+     "up": 60.7,
+     "normal": 54.8,
+     "avg_pct": 0.198
+    },
+    "5 days": {
+     "up": 60.7,
+     "normal": 56.8,
+     "avg_pct": 0.413
+    }
+   }
+  },
+  "XLU": {
+   "BASIC": {
+    "n": 549,
+    "per_week": 0.83,
+    "open": {
+     "up": 57.7,
+     "normal": 51.1,
+     "avg_pct": 0.063
+    },
+    "close": {
+     "up": 52.1,
+     "normal": 53.4,
+     "avg_pct": -0.03
+    },
+    "2 days": {
+     "up": 51.5,
+     "normal": 53.9,
+     "avg_pct": -0.046
+    },
+    "5 days": {
+     "up": 55.3,
+     "normal": 55.4,
+     "avg_pct": 0.105
+    }
+   },
+   "GOOD": {
+    "n": 293,
+    "per_week": 0.44,
+    "open": {
+     "up": 58.0,
+     "normal": 51.1,
+     "avg_pct": 0.053
+    },
+    "close": {
+     "up": 51.9,
+     "normal": 53.4,
+     "avg_pct": -0.058
+    },
+    "2 days": {
+     "up": 52.9,
+     "normal": 53.9,
+     "avg_pct": -0.105
+    },
+    "5 days": {
+     "up": 54.3,
+     "normal": 55.4,
+     "avg_pct": -0.194
+    }
+   },
+   "STRONG": {
+    "n": 222,
+    "per_week": 0.33,
+    "open": {
+     "up": 56.3,
+     "normal": 51.1,
+     "avg_pct": 0.041
+    },
+    "close": {
+     "up": 50.9,
+     "normal": 53.4,
+     "avg_pct": -0.086
+    },
+    "2 days": {
+     "up": 51.8,
+     "normal": 53.9,
+     "avg_pct": -0.154
+    },
+    "5 days": {
+     "up": 52.7,
+     "normal": 55.4,
+     "avg_pct": -0.31
+    }
+   }
+  },
+  "XLB": {
+   "BASIC": {
+    "n": 542,
+    "per_week": 0.82,
+    "open": {
+     "up": 55.7,
+     "normal": 53.4,
+     "avg_pct": 0.021
+    },
+    "close": {
+     "up": 52.6,
+     "normal": 52.4,
+     "avg_pct": 0.017
+    },
+    "2 days": {
+     "up": 52.5,
+     "normal": 53.6,
+     "avg_pct": 0.009
+    },
+    "5 days": {
+     "up": 54.0,
+     "normal": 54.6,
+     "avg_pct": 0.213
+    }
+   },
+   "GOOD": {
+    "n": 290,
+    "per_week": 0.44,
+    "open": {
+     "up": 54.5,
+     "normal": 53.4,
+     "avg_pct": 0.01
+    },
+    "close": {
+     "up": 54.1,
+     "normal": 52.4,
+     "avg_pct": -0.055
+    },
+    "2 days": {
+     "up": 54.1,
+     "normal": 53.6,
+     "avg_pct": -0.011
+    },
+    "5 days": {
+     "up": 52.1,
+     "normal": 54.6,
+     "avg_pct": 0.077
+    }
+   },
+   "STRONG": {
+    "n": 216,
+    "per_week": 0.33,
+    "open": {
+     "up": 56.0,
+     "normal": 53.4,
+     "avg_pct": 0.042
+    },
+    "close": {
+     "up": 54.6,
+     "normal": 52.4,
+     "avg_pct": -0.005
+    },
+    "2 days": {
+     "up": 54.2,
+     "normal": 53.6,
+     "avg_pct": 0.004
+    },
+    "5 days": {
+     "up": 52.3,
+     "normal": 54.6,
+     "avg_pct": 0.197
+    }
+   }
+  },
+  "SMH": {
+   "BASIC": {
+    "n": 634,
+    "per_week": 0.96,
+    "open": {
+     "up": 56.5,
+     "normal": 55.6,
+     "avg_pct": 0.166
+    },
+    "close": {
+     "up": 54.1,
+     "normal": 54.6,
+     "avg_pct": 0.295
+    },
+    "2 days": {
+     "up": 55.9,
+     "normal": 57.8,
+     "avg_pct": 0.335
+    },
+    "5 days": {
+     "up": 56.9,
+     "normal": 58.4,
+     "avg_pct": 0.713
+    }
+   },
+   "GOOD": {
+    "n": 431,
+    "per_week": 0.65,
+    "open": {
+     "up": 58.9,
+     "normal": 55.6,
+     "avg_pct": 0.212
+    },
+    "close": {
+     "up": 56.4,
+     "normal": 54.6,
+     "avg_pct": 0.273
+    },
+    "2 days": {
+     "up": 56.8,
+     "normal": 57.8,
+     "avg_pct": 0.411
+    },
+    "5 days": {
+     "up": 58.0,
+     "normal": 58.4,
+     "avg_pct": 0.862
+    }
+   },
+   "STRONG": {
+    "n": 302,
+    "per_week": 0.45,
+    "open": {
+     "up": 62.3,
+     "normal": 55.6,
+     "avg_pct": 0.319
+    },
+    "close": {
+     "up": 58.3,
+     "normal": 54.6,
+     "avg_pct": 0.404
+    },
+    "2 days": {
+     "up": 57.9,
+     "normal": 57.8,
+     "avg_pct": 0.609
+    },
+    "5 days": {
+     "up": 59.3,
+     "normal": 58.4,
+     "avg_pct": 1.019
+    }
+   }
+  },
+  "XBI": {
+   "BASIC": {
+    "n": 771,
+    "per_week": 1.16,
+    "open": {
+     "up": 56.2,
+     "normal": 56.0,
+     "avg_pct": 0.051
+    },
+    "close": {
+     "up": 53.2,
+     "normal": 52.4,
+     "avg_pct": 0.145
+    },
+    "2 days": {
+     "up": 53.9,
+     "normal": 51.2,
+     "avg_pct": 0.345
+    },
+    "5 days": {
+     "up": 55.7,
+     "normal": 52.9,
+     "avg_pct": 0.476
+    }
+   },
+   "GOOD": {
+    "n": 406,
+    "per_week": 0.61,
+    "open": {
+     "up": 57.6,
+     "normal": 56.0,
+     "avg_pct": 0.07
+    },
+    "close": {
+     "up": 52.0,
+     "normal": 52.4,
+     "avg_pct": 0.113
+    },
+    "2 days": {
+     "up": 53.6,
+     "normal": 51.2,
+     "avg_pct": 0.3
+    },
+    "5 days": {
+     "up": 54.7,
+     "normal": 52.9,
+     "avg_pct": 0.418
+    }
+   },
+   "STRONG": {
+    "n": 271,
+    "per_week": 0.41,
+    "open": {
+     "up": 59.0,
+     "normal": 56.0,
+     "avg_pct": 0.101
+    },
+    "close": {
+     "up": 52.0,
+     "normal": 52.4,
+     "avg_pct": 0.129
+    },
+    "2 days": {
+     "up": 51.5,
+     "normal": 51.2,
+     "avg_pct": 0.341
+    },
+    "5 days": {
+     "up": 56.5,
+     "normal": 52.9,
+     "avg_pct": 0.596
+    }
+   }
+  },
+  "GLD": {
+   "BASIC": {
+    "n": 571,
+    "per_week": 0.86,
+    "open": {
+     "up": 54.8,
+     "normal": 53.9,
+     "avg_pct": 0.045
+    },
+    "close": {
+     "up": 53.1,
+     "normal": 52.5,
+     "avg_pct": 0.011
+    },
+    "2 days": {
+     "up": 49.8,
+     "normal": 51.8,
+     "avg_pct": -0.028
+    },
+    "5 days": {
+     "up": 49.5,
+     "normal": 53.9,
+     "avg_pct": -0.033
+    }
+   },
+   "GOOD": {
+    "n": 274,
+    "per_week": 0.41,
+    "open": {
+     "up": 57.3,
+     "normal": 53.9,
+     "avg_pct": 0.084
+    },
+    "close": {
+     "up": 55.1,
+     "normal": 52.5,
+     "avg_pct": 0.056
+    },
+    "2 days": {
+     "up": 51.1,
+     "normal": 51.8,
+     "avg_pct": 0.069
+    },
+    "5 days": {
+     "up": 52.2,
+     "normal": 53.9,
+     "avg_pct": 0.207
+    }
+   },
+   "STRONG": {
+    "n": 247,
+    "per_week": 0.37,
+    "open": {
+     "up": 57.9,
+     "normal": 53.9,
+     "avg_pct": 0.074
+    },
+    "close": {
+     "up": 55.5,
+     "normal": 52.5,
+     "avg_pct": 0.049
+    },
+    "2 days": {
+     "up": 51.0,
+     "normal": 51.8,
+     "avg_pct": 0.036
+    },
+    "5 days": {
+     "up": 53.0,
+     "normal": 53.9,
+     "avg_pct": 0.198
+    }
+   }
+  },
+  "TLT": {
+   "BASIC": {
+    "n": 570,
+    "per_week": 0.86,
+    "open": {
+     "up": 49.6,
+     "normal": 48.7,
+     "avg_pct": 0.036
+    },
+    "close": {
+     "up": 53.3,
+     "normal": 51.2,
+     "avg_pct": 0.043
+    },
+    "2 days": {
+     "up": 53.3,
+     "normal": 50.7,
+     "avg_pct": 0.065
+    },
+    "5 days": {
+     "up": 51.8,
+     "normal": 50.6,
+     "avg_pct": 0.116
+    }
+   },
+   "GOOD": {
+    "n": 203,
+    "per_week": 0.31,
+    "open": {
+     "up": 47.8,
+     "normal": 48.7,
+     "avg_pct": 0.069
+    },
+    "close": {
+     "up": 50.7,
+     "normal": 51.2,
+     "avg_pct": -0.055
+    },
+    "2 days": {
+     "up": 47.3,
+     "normal": 50.7,
+     "avg_pct": -0.074
+    },
+    "5 days": {
+     "up": 49.8,
+     "normal": 50.6,
+     "avg_pct": 0.104
+    }
+   },
+   "STRONG": {
+    "n": 175,
+    "per_week": 0.26,
+    "open": {
+     "up": 48.6,
+     "normal": 48.7,
+     "avg_pct": 0.072
+    },
+    "close": {
+     "up": 49.1,
+     "normal": 51.2,
+     "avg_pct": -0.076
+    },
+    "2 days": {
+     "up": 44.6,
+     "normal": 50.7,
+     "avg_pct": -0.136
+    },
+    "5 days": {
+     "up": 47.4,
+     "normal": 50.6,
+     "avg_pct": 0.044
+    }
+   }
+  },
+  "EEM": {
+   "BASIC": {
+    "n": 587,
+    "per_week": 0.88,
+    "open": {
+     "up": 55.2,
+     "normal": 52.2,
+     "avg_pct": 0.054
+    },
+    "close": {
+     "up": 53.5,
+     "normal": 52.2,
+     "avg_pct": 0.063
+    },
+    "2 days": {
+     "up": 51.7,
+     "normal": 52.0,
+     "avg_pct": 0.022
+    },
+    "5 days": {
+     "up": 53.2,
+     "normal": 53.3,
+     "avg_pct": 0.202
+    }
+   },
+   "GOOD": {
+    "n": 244,
+    "per_week": 0.37,
+    "open": {
+     "up": 57.0,
+     "normal": 52.2,
+     "avg_pct": 0.072
+    },
+    "close": {
+     "up": 55.3,
+     "normal": 52.2,
+     "avg_pct": 0.156
+    },
+    "2 days": {
+     "up": 57.8,
+     "normal": 52.0,
+     "avg_pct": 0.219
+    },
+    "5 days": {
+     "up": 54.5,
+     "normal": 53.3,
+     "avg_pct": 0.395
+    }
+   },
+   "STRONG": {
+    "n": 202,
+    "per_week": 0.3,
+    "open": {
+     "up": 56.9,
+     "normal": 52.2,
+     "avg_pct": 0.079
+    },
+    "close": {
+     "up": 54.5,
+     "normal": 52.2,
+     "avg_pct": 0.184
+    },
+    "2 days": {
+     "up": 57.9,
+     "normal": 52.0,
+     "avg_pct": 0.237
+    },
+    "5 days": {
+     "up": 55.0,
+     "normal": 53.3,
+     "avg_pct": 0.557
+    }
+   }
+  },
+  "EFA": {
+   "BASIC": {
+    "n": 504,
+    "per_week": 0.76,
+    "open": {
+     "up": 52.6,
+     "normal": 50.8,
+     "avg_pct": -0.013
+    },
+    "close": {
+     "up": 53.4,
+     "normal": 52.4,
+     "avg_pct": 0.007
+    },
+    "2 days": {
+     "up": 53.5,
+     "normal": 54.0,
+     "avg_pct": -0.095
+    },
+    "5 days": {
+     "up": 55.1,
+     "normal": 55.0,
+     "avg_pct": 0.121
+    }
+   },
+   "GOOD": {
+    "n": 242,
+    "per_week": 0.36,
+    "open": {
+     "up": 54.5,
+     "normal": 50.8,
+     "avg_pct": -0.009
+    },
+    "close": {
+     "up": 57.4,
+     "normal": 52.4,
+     "avg_pct": 0.05
+    },
+    "2 days": {
+     "up": 58.7,
+     "normal": 54.0,
+     "avg_pct": 0.056
+    },
+    "5 days": {
+     "up": 58.3,
+     "normal": 55.0,
+     "avg_pct": 0.214
+    }
+   },
+   "STRONG": {
+    "n": 200,
+    "per_week": 0.3,
+    "open": {
+     "up": 55.5,
+     "normal": 50.8,
+     "avg_pct": -0.003
+    },
+    "close": {
+     "up": 58.5,
+     "normal": 52.4,
+     "avg_pct": 0.075
+    },
+    "2 days": {
+     "up": 59.5,
+     "normal": 54.0,
+     "avg_pct": 0.095
+    },
+    "5 days": {
+     "up": 58.0,
+     "normal": 55.0,
+     "avg_pct": 0.241
+    }
+   }
+  },
+  "HYG": {
+   "BASIC": {
+    "n": 559,
+    "per_week": 0.84,
+    "open": {
+     "up": 53.1,
+     "normal": 49.7,
+     "avg_pct": 0.01
+    },
+    "close": {
+     "up": 52.1,
+     "normal": 50.7,
+     "avg_pct": 0.018
+    },
+    "2 days": {
+     "up": 51.3,
+     "normal": 50.7,
+     "avg_pct": 0.001
+    },
+    "5 days": {
+     "up": 58.1,
+     "normal": 51.8,
+     "avg_pct": 0.082
+    }
+   },
+   "GOOD": {
+    "n": 183,
+    "per_week": 0.28,
+    "open": {
+     "up": 59.0,
+     "normal": 49.7,
+     "avg_pct": 0.036
+    },
+    "close": {
+     "up": 63.4,
+     "normal": 50.7,
+     "avg_pct": 0.039
+    },
+    "2 days": {
+     "up": 57.9,
+     "normal": 50.7,
+     "avg_pct": 0.061
+    },
+    "5 days": {
+     "up": 65.6,
+     "normal": 51.8,
+     "avg_pct": 0.151
+    }
+   },
+   "STRONG": {
+    "n": 127,
+    "per_week": 0.19,
+    "open": {
+     "up": 66.1,
+     "normal": 49.7,
+     "avg_pct": 0.06
+    },
+    "close": {
+     "up": 68.5,
+     "normal": 50.7,
+     "avg_pct": 0.093
+    },
+    "2 days": {
+     "up": 61.4,
+     "normal": 50.7,
+     "avg_pct": 0.118
+    },
+    "5 days": {
+     "up": 70.1,
+     "normal": 51.8,
+     "avg_pct": 0.215
+    }
+   }
+  }
+ },
+ "coverage": {
+  "BASIC": {
+   "days_per_week": 3.56,
+   "all_signals_right": 55.5,
+   "best_one_per_day_right": 56.0
+  },
+  "GOOD": {
+   "days_per_week": 2.73,
+   "all_signals_right": 57.5,
+   "best_one_per_day_right": 56.8
+  },
+  "STRONG": {
+   "days_per_week": 2.35,
+   "all_signals_right": 59.0,
+   "best_one_per_day_right": 57.3
+  }
+ }
+}

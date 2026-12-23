@@ -1,0 +1,73 @@
+{
+ "A_2017_2020": {
+  "intraday_posts": 68,
+  "R34-1": {
+   "post_move_atr": 0.211,
+   "base_move_atr": 0.159,
+   "ratio": 1.33,
+   "p": 0.08466618786219327
+  },
+  "R34-2": {
+   "n": 65,
+   "continue_pct": 47.7,
+   "p_continue": 0.6450923667171413,
+   "p_reverse": 0.3549076332828587
+  },
+  "R34-3": {
+   "days_with": 332,
+   "gap_with": 0.363,
+   "gap_without": 0.379,
+   "ratio": 0.96,
+   "p": 0.7720153294448859
+  }
+ },
+ "B_2025": {
+  "intraday_posts": 70,
+  "R34-1": {
+   "post_move_atr": 0.262,
+   "base_move_atr": 0.167,
+   "ratio": 1.56,
+   "p": 0.011702084761928336
+  },
+  "R34-2": {
+   "n": 70,
+   "continue_pct": 52.9,
+   "p_continue": 0.31629256084802077,
+   "p_reverse": 0.6837074391519793
+  },
+  "R34-3": {
+   "days_with": 79,
+   "gap_with": 0.361,
+   "gap_without": 0.377,
+   "ratio": 0.96,
+   "p": 0.6583816380703562
+  }
+ },
+ "mid_2022_2024": {
+  "intraday_posts": 83,
+  "R34-1": {
+   "post_move_atr": 0.166,
+   "base_move_atr": 0.163,
+   "ratio": 1.02,
+   "p": 0.4470738418739457
+  },
+  "R34-2": {
+   "n": 83,
+   "continue_pct": 51.8,
+   "p_continue": 0.3709672004241771,
+   "p_reverse": 0.6290327995758229
+  },
+  "R34-3": {
+   "days_with": 119,
+   "gap_with": 0.352,
+   "gap_without": 0.34,
+   "ratio": 1.03,
+   "p": 0.36560287902657107
+  }
+ },
+ "verdict": {
+  "R34-1": false,
+  "R34-2": false,
+  "R34-3": false
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "a": {
+  "all": {
+   "n": 303,
+   "win": 32.3,
+   "avg_pct": -21.82,
+   "pf": 0.26,
+   "worst_pct": -100.0,
+   "per_1000": -218.2
+  },
+  "H1": {
+   "n": 146,
+   "win": 30.8,
+   "avg_pct": -20.58,
+   "pf": 0.29,
+   "worst_pct": -100.0,
+   "per_1000": -205.8
+  },
+  "H2": {
+   "n": 157,
+   "win": 33.8,
+   "avg_pct": -22.98,
+   "pf": 0.23,
+   "worst_pct": -100.0,
+   "per_1000": -229.8
+  },
+  "p_day": 0.9999999999999947,
+  "avg_cost_usd": 179,
+  "by_sym": {
+   "AAPL": {
+    "count": 2,
+    "mean": -0.066
+   },
+   "AMD": {
+    "count": 2,
+    "mean": 0.1
+   },
+   "AMZN": {
+    "count": 1,
+    "mean": 0.266
+   },
+   "BAC": {
+    "count": 19,
+    "mean": -0.137
+   },
+   "DIS": {
+    "count": 4,
+    "mean": -0.471
+   },
+   "EWA": {
+    "count": 28,
+    "mean": -0.367
+   },
+   "EWC": {
+    "count": 28,
+    "mean": -0.22
+   },
+   "EWG": {
+    "count": 22,
+    "mean": 0.005
+   },
+   "EWJ": {
+    "count": 18,
+    "mean": -0.118
+   },
+   "EWU": {
+    "count": 22,
+    "mean": -0.152
+   },
+   "GOOGL": {
+    "count": 1,
+    "mean": 1.271
+   },
+   "INTC": {
+    "count": 12,
+    "mean": -0.012
+   },
+   "IWM": {
+    "count": 3,
+    "mean": -0.287
+   },
+   "JPM": {
+    "count": 6,
+    "mean": -0.063
+   },
+   "WMT": {
+    "count": 17,
+    "mean": -0.03
+   },
+   "XLE": {
+    "count": 16,
+    "mean": -0.33
+   },
+   "XLF": {
+    "count": 23,
+    "mean": -0.255
+   },
+   "XLI": {
+    "count": 11,
+    "mean": -0.311
+   },
+   "XLK": {
+    "count": 2,
+    "mean": -0.373
+   },
+   "XLP": {
+    "count": 21,
+    "mean": -0.394
+   },
+   "XLU": {
+    "count": 13,
+    "mean": -0.561
+   },
+   "XLV": {
+    "count": 18,
+    "mean": -0.362
+   },
+   "XLY": {
+    "count": 4,
+    "mean": -0.552
+   },
+   "XOM": {
+    "count": 10,
+    "mean": 0.011
+   }
+  }
+ },
+ "b": {
+  "all": {
+   "n": 303,
+   "win": 32.7,
+   "avg_pct": -19.31,
+   "pf": 0.62,
+   "worst_pct": -100.0,
+   "per_1000": -193.1
+  },
+  "H1": {
+   "n": 146,
+   "win": 35.6,
+   "avg_pct": -11.56,
+   "pf": 0.77,
+   "worst_pct": -100.0,
+   "per_1000": -115.6
+  },
+  "H2": {
+   "n": 157,
+   "win": 29.9,
+   "avg_pct": -26.52,
+   "pf": 0.5,
+   "worst_pct": -100.0,
+   "per_1000": -265.2
+  },
+  "p_day": 0.9999943245119794,
+  "avg_cost_usd": 179,
+  "by_sym": {
+   "AAPL": {
+    "count": 2,
+    "mean": 0.27
+   },
+   "AMD": {
+    "count": 2,
+    "mean": 0.88
+   },
+   "AMZN": {
+    "count": 1,
+    "mean": 1.215
+   },
+   "BAC": {
+    "count": 19,
+    "mean": -0.009
+   },
+   "DIS": {
+    "count": 4,
+    "mean": -1.0
+   },
+   "EWA": {
+    "count": 28,
+    "mean": -0.401
+   },
+   "EWC": {
+    "count": 28,
+    "mean": -0.215
+   },
+   "EWG": {
+    "count": 22,
+    "mean": -0.328
+   },
+   "EWJ": {
+    "count": 18,
+    "mean": -0.003
+   },
+   "EWU": {
+    "count": 22,
+    "mean": -0.187
+   },
+   "GOOGL": {
+    "count": 1,
+    "mean": 1.271
+   },
+   "INTC": {
+    "count": 12,
+    "mean": -0.301
+   },
+   "IWM": {
+    "count": 3,
+    "mean": -0.141
+   },
+   "JPM": {
+    "count": 6,
+    "mean": 0.096
+   },
+   "WMT": {
+    "count": 17,
+    "mean": 0.046
+   },
+   "XLE": {
+    "count": 16,
+    "mean": -0.123
+   },
+   "XLF": {
+    "count": 23,
+    "mean": 0.054
+   },
+   "XLI": {
+    "count": 11,
+    "mean": -0.041
+   },
+   "XLK": {
+    "count": 2,
+    "mean": -0.993
+   },
+   "XLP": {
+    "count": 21,
+    "mean": -0.455
+   },
+   "XLU": {
+    "count": 13,
+    "mean": -0.872
+   },
+   "XLV": {
+    "count": 18,
+    "mean": -0.341
+   },
+   "XLY": {
+    "count": 4,
+    "mean": -0.06
+   },
+   "XOM": {
+    "count": 10,
+    "mean": 0.261
+   }
+  }
+ },
+ "random": {
+  "n": 447,
+  "win": 26.2,
+  "avg_pct": -23.3,
+  "pf": 0.3,
+  "worst_pct": -100.0,
+  "per_1000": -233.0
+ },
+ "pass": false
+}

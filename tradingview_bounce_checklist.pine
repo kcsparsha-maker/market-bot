@@ -1,0 +1,98 @@
+//@version=5
+indicator("SPY Bounce Checklist", overlay=true)
+
+lvl1     = input.float(688.0, "Level 1")
+lvl2     = input.float(684.0, "Level 2")
+tol      = input.float(0.10, "Counts as a touch within ($)", minval=0)
+maxChase = input.float(1.00, "Too late if this far above level ($)", minval=0)
+bid      = input.float(0.0, "Your call: sell price (bid)", minval=0)
+ask      = input.float(0.0, "Your call: buy price (ask)", minval=0)
+hasDT    = input.bool(false, "I have a day trade available")
+
+if not (timeframe.isminutes and timeframe.multiplier == 5)
+    runtime.error("Switch this chart to 5 minutes")
+
+tz      = "America/New_York"
+inRTH   = not na(time(timeframe.period, "0930-1600", tz))
+dayNum  = dayofmonth(time, tz)
+newDay  = dayNum != nz(dayNum[1], -1)
+closeHM = hour(time_close, tz) * 100 + minute(time_close, tz)
+timeOK  = inRTH and closeHM >= 945 and closeHM <= 1530
+done    = barstate.isconfirmed
+
+// returns: touched today, closes in a row back above, low of the bounce
+track(float lvl) =>
+    var bool touched = false
+    var int above = 0
+    var float lowPt = na
+    if newDay
+        touched := false
+        above := 0
+        lowPt := na
+    if done and inRTH
+        if low <= lvl + tol
+            touched := true
+        if touched
+            lowPt := na(lowPt) ? low : math.min(lowPt, low)
+            above := close > lvl ? above + 1 : 0
+    [touched, above, lowPt]
+
+[t1, a1, low1] = track(lvl1)
+[t2, a2, low2] = track(lvl2)
+
+ok1 = t1 and a1 >= 2 and close - lvl1 <= maxChase
+ok2 = t2 and a2 >= 2 and close - lvl2 <= maxChase
+
+var bool fired = false
+var bool ended = false
+var float stopPt = na
+if newDay
+    fired := false
+    ended := false
+    stopPt := na
+
+bounce = done and timeOK and not fired and (ok1 or ok2)
+if bounce
+    fired := true
+    stopPt := ok1 ? low1 : low2
+
+wrong   = done and inRTH and fired and not ended and not bounce and close < stopPt
+timeUp  = done and inRTH and fired and not ended and not wrong and closeHM >= 1545
+if wrong or timeUp
+    ended := true
+
+if bounce
+    alert("SPY bounce rule met at " + str.tostring(close, "#.##") + ". Check the call's price gap and your day trades. Bounce low: " + str.tostring(stopPt, "#.##"), alert.freq_once_per_bar_close)
+if wrong
+    alert("SPY closed under the bounce low " + str.tostring(stopPt, "#.##") + ". The bounce failed.", alert.freq_once_per_bar_close)
+if timeUp
+    alert("3:45 PM: time to be out of the call.", alert.freq_once_per_bar_close)
+
+plot(lvl1, "Level 1", color=color.orange, linewidth=2)
+plot(lvl2, "Level 2", color=color.yellow, linewidth=2)
+plot(fired and not ended ? stopPt : na, "Bounce low", color=color.red, style=plot.style_linebr)
+plotshape(bounce, "Bounce rule met", shape.triangleup, location.belowbar, color.green, size=size.small, text="BOUNCE", textcolor=color.green)
+plotshape(wrong, "Bounce failed", shape.xcross, location.abovebar, color.red, size=size.small, text="FAILED", textcolor=color.red)
+plotshape(timeUp, "Time up", shape.square, location.abovebar, color.gray, size=size.tiny, text="3:45 OUT", textcolor=color.gray)
+
+// checklist
+gapPct  = ask > 0 and bid > 0 ? (ask - bid) / ask * 100 : na
+gapOK   = not na(gapPct) and gapPct < 4
+touched = t1 or t2
+twoUp   = (t1 and a1 >= 2) or (t2 and a2 >= 2)
+near    = ok1 or ok2
+allOK   = near and timeOK and gapOK and hasDT and not ended
+
+var table tb = table.new(position.top_right, 2, 8, bgcolor=color.new(color.black, 10), border_width=1)
+row(int r, string label, bool good, string note) =>
+    table.cell(tb, 0, r, label, text_color=color.white, text_halign=text.align_left)
+    table.cell(tb, 1, r, note, text_color=good ? color.lime : color.orange)
+
+if barstate.islast
+    row(0, "Level hit today", touched, touched ? "YES" : "NO")
+    row(1, "Two 5m closes back above", twoUp, twoUp ? "YES" : "NO")
+    row(2, "Not too far above level", near, near ? "YES" : "NO")
+    row(3, "Between 9:45 and 3:30", timeOK, timeOK ? "YES" : "NO")
+    row(4, "Call price gap under 4%", gapOK, na(gapPct) ? "TYPE IT IN" : str.tostring(gapPct, "#.#") + "%")
+    row(5, "Day trade available", hasDT, hasDT ? "YES" : "CHECK")
+    row(6, "RESULT", allOK, ended ? "DONE TODAY" : allOK ? "RULES MET" : "NO TRADE")

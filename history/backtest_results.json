@@ -1,0 +1,366 @@
+{
+ "sessions": 597,
+ "from": "2024-07-29",
+ "to": "2026-12-11",
+ "always_long": 0.526,
+ "variants": {
+  "A_bot_now": {
+   "label": "Bot as it is now (no ICT)",
+   "close": {
+    "every_n": 596,
+    "every_acc": 0.4966,
+    "every_p": 0.9022,
+    "calls_n": 419,
+    "coverage": 0.703,
+    "calls_acc": 0.5012,
+    "calls_p": 1.0,
+    "calls_pnl_pct": -15.0412,
+    "avg_bp": -3.5898
+   },
+   "am": {
+    "every_n": 595,
+    "every_acc": 0.4924,
+    "every_p": 0.743,
+    "calls_n": 420,
+    "coverage": 0.7059,
+    "calls_acc": 0.4786,
+    "calls_p": 0.4068,
+    "calls_pnl_pct": -15.2494,
+    "avg_bp": -3.6308
+   }
+  },
+  "B_bot_plus_ict": {
+   "label": "Bot + ICT",
+   "close": {
+    "every_n": 596,
+    "every_acc": 0.505,
+    "every_p": 0.8377,
+    "calls_n": 344,
+    "coverage": 0.5772,
+    "calls_acc": 0.5203,
+    "calls_p": 0.4834,
+    "calls_pnl_pct": -16.1555,
+    "avg_bp": -4.6964
+   },
+   "am": {
+    "every_n": 595,
+    "every_acc": 0.4891,
+    "every_p": 0.6228,
+    "calls_n": 344,
+    "coverage": 0.5782,
+    "calls_acc": 0.4767,
+    "calls_p": 0.4187,
+    "calls_pnl_pct": -10.3638,
+    "avg_bp": -3.0127
+   }
+  },
+  "C_ict_only": {
+   "label": "ICT only",
+   "close": {
+    "every_n": 596,
+    "every_acc": 0.5134,
+    "every_p": 0.539,
+    "calls_n": 395,
+    "coverage": 0.6628,
+    "calls_acc": 0.5342,
+    "calls_p": 0.1907,
+    "calls_pnl_pct": 18.8519,
+    "avg_bp": 4.7726
+   },
+   "am": {
+    "every_n": 595,
+    "every_acc": 0.4941,
+    "every_p": 0.8057,
+    "calls_n": 395,
+    "coverage": 0.6639,
+    "calls_acc": 0.5013,
+    "calls_p": 1.0,
+    "calls_pnl_pct": 12.5114,
+    "avg_bp": 3.1675
+   }
+  },
+  "D_everything": {
+   "label": "Bot + ICT + RSI(2)",
+   "close": {
+    "every_n": 596,
+    "every_acc": 0.5117,
+    "every_p": 0.5944,
+    "calls_n": 321,
+    "coverage": 0.5386,
+    "calls_acc": 0.5296,
+    "calls_p": 0.3151,
+    "calls_pnl_pct": -7.4467,
+    "avg_bp": -2.3198
+   },
+   "am": {
+    "every_n": 595,
+    "every_acc": 0.4924,
+    "every_p": 0.743,
+    "calls_n": 321,
+    "coverage": 0.5395,
+    "calls_acc": 0.4829,
+    "calls_p": 0.5768,
+    "calls_pnl_pct": -2.3888,
+    "avg_bp": -0.7442
+   }
+  },
+  "L_bot_learning": {
+   "label": "Bot, learning as it goes",
+   "close": {
+    "every_n": 596,
+    "every_acc": 0.5168,
+    "every_p": 0.4364,
+    "calls_n": 109,
+    "coverage": 0.1829,
+    "calls_acc": 0.4954,
+    "calls_p": 1.0,
+    "calls_pnl_pct": -7.1515,
+    "avg_bp": -6.561
+   },
+   "am": {
+    "every_n": 595,
+    "every_acc": 0.5261,
+    "every_p": 0.2187,
+    "calls_n": 110,
+    "coverage": 0.1849,
+    "calls_acc": 0.4818,
+    "calls_p": 0.775,
+    "calls_pnl_pct": -3.2394,
+    "avg_bp": -2.9449
+   }
+  },
+  "L_all_learning": {
+   "label": "Bot + ICT + RSI(2), learning as it goes",
+   "close": {
+    "every_n": 596,
+    "every_acc": 0.5151,
+    "every_p": 0.4862,
+    "calls_n": 252,
+    "coverage": 0.4228,
+    "calls_acc": 0.5159,
+    "calls_p": 0.6593,
+    "calls_pnl_pct": 7.5969,
+    "avg_bp": 3.0146
+   },
+   "am": {
+    "every_n": 595,
+    "every_acc": 0.521,
+    "every_p": 0.3252,
+    "calls_n": 253,
+    "coverage": 0.4252,
+    "calls_acc": 0.5178,
+    "calls_p": 0.6151,
+    "calls_pnl_pct": 13.3062,
+    "avg_bp": 5.2594
+   }
+  }
+ },
+ "confluences": {
+  "trend": {
+   "name": "Trend (20/50/200-day averages)",
+   "group": "base",
+   "n": 596,
+   "acc": 0.5034,
+   "p": 0.9022,
+   "acc_am": 0.4992,
+   "learned_w": -0.0571,
+   "start_w": 0.4
+  },
+  "momentum": {
+   "name": "Momentum (RSI-14, 5-day move)",
+   "group": "base",
+   "n": 596,
+   "acc": 0.505,
+   "p": 0.8377,
+   "acc_am": 0.4975,
+   "learned_w": 0.0623,
+   "start_w": 0.2
+  },
+  "futures": {
+   "name": "Overnight futures",
+   "group": "base",
+   "n": 592,
+   "acc": 0.4882,
+   "p": 0.5932,
+   "acc_am": 0.4713,
+   "learned_w": 0.1619,
+   "start_w": 0.4
+  },
+  "vix": {
+   "name": "Fear gauge (VIX)",
+   "group": "base",
+   "n": 594,
+   "acc": 0.5118,
+   "p": 0.5938,
+   "acc_am": 0.5076,
+   "learned_w": 0.2707,
+   "start_w": 0.2
+  },
+  "fx": {
+   "name": "Dollar / yields / yen",
+   "group": "base",
+   "n": 596,
+   "acc": 0.4966,
+   "p": 0.9022,
+   "acc_am": 0.4706,
+   "learned_w": 0.1493,
+   "start_w": 0.2
+  },
+  "gap": {
+   "name": "Gap size (fade big gaps)",
+   "group": "base",
+   "n": 105,
+   "acc": 0.5429,
+   "p": 0.4351,
+   "acc_am": 0.6,
+   "learned_w": 0.2645,
+   "start_w": 0.2
+  },
+  "ict_daily_bias": {
+   "name": "ICT daily bias (prior candle)",
+   "group": "ict",
+   "n": 535,
+   "acc": 0.5327,
+   "p": 0.1415,
+   "acc_am": 0.5009,
+   "learned_w": 0.3908,
+   "start_w": 0.3
+  },
+  "ict_judas": {
+   "name": "ICT Judas swing (London sweeps Asia)",
+   "group": "ict",
+   "n": 194,
+   "acc": 0.5206,
+   "p": 0.6154,
+   "acc_am": 0.5412,
+   "learned_w": 0.0536,
+   "start_w": 0.2
+  },
+  "ict_midnight": {
+   "name": "ICT midnight open",
+   "group": "ict",
+   "n": 587,
+   "acc": 0.5009,
+   "p": 1.0,
+   "acc_am": 0.4906,
+   "learned_w": 0.0196,
+   "start_w": 0.2
+  },
+  "ict_smt": {
+   "name": "ICT SMT divergence (ES vs NQ)",
+   "group": "ict",
+   "n": 94,
+   "acc": 0.4787,
+   "p": 0.7572,
+   "acc_am": 0.4468,
+   "learned_w": -0.009,
+   "start_w": 0.2
+  },
+  "ict_structure": {
+   "name": "ICT market structure (1h break)",
+   "group": "ict",
+   "n": 596,
+   "acc": 0.5151,
+   "p": 0.4862,
+   "acc_am": 0.5008,
+   "learned_w": 0.3604,
+   "start_w": 0.3
+  },
+  "ict_fvg": {
+   "name": "ICT fair value gap draw",
+   "group": "ict",
+   "n": 523,
+   "acc": 0.4857,
+   "p": 0.5405,
+   "acc_am": 0.5077,
+   "learned_w": 0.0206,
+   "start_w": 0.1
+  },
+  "ict_pd": {
+   "name": "ICT premium / discount",
+   "group": "ict",
+   "n": 596,
+   "acc": 0.5,
+   "p": 1.0,
+   "acc_am": 0.5109,
+   "learned_w": 0.4113,
+   "start_w": 0.1
+  },
+  "rsi2": {
+   "name": "RSI(2) mean reversion",
+   "group": "extra",
+   "n": 349,
+   "acc": 0.5043,
+   "p": 0.9148,
+   "acc_am": 0.523,
+   "learned_w": 0.2155,
+   "start_w": 0.2
+  }
+ },
+ "halves": {
+  "A_bot_now": [
+   0.5051,
+   0.4883
+  ],
+  "B_bot_plus_ict": [
+   0.4646,
+   0.5452
+  ],
+  "C_ict_only": [
+   0.4983,
+   0.5284
+  ],
+  "D_everything": [
+   0.4747,
+   0.5485
+  ],
+  "L_bot_learning": [
+   0.5253,
+   0.5084
+  ],
+  "L_all_learning": [
+   0.4781,
+   0.5518
+  ]
+ },
+ "levels": {
+  "without_ict": {
+   "days": 54,
+   "triggers": 108,
+   "broke_and_held": 58,
+   "win": 47,
+   "fake": 10,
+   "stall": 1,
+   "none": 50,
+   "win_rate": 0.8103,
+   "fake_rate": 0.1724
+  },
+  "with_ict": {
+   "days": 54,
+   "triggers": 108,
+   "broke_and_held": 57,
+   "win": 46,
+   "fake": 10,
+   "stall": 1,
+   "none": 51,
+   "win_rate": 0.807,
+   "fake_rate": 0.1754
+  },
+  "random_control": {
+   "days": 54,
+   "triggers": 0,
+   "broke_and_held": 1189,
+   "win": 929,
+   "fake": 251,
+   "stall": 9,
+   "none": 971,
+   "win_rate": 0.7813,
+   "fake_rate": 0.2111
+  }
+ },
+ "calibration": {
+  "slope": 0.107,
+  "intercept": 0.4697
+ },
+ "seconds": 6.1966
+}

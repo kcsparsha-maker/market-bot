@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ULTRON">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.svg">
+<title>ULTRON · Market Levels</title>
+<style>
+  :root {
+    --bg: #0b0f14; --card: #131a22; --card2: #18212b; --line: #243040;
+    --text: #e8eef5; --muted: #8b9aab; --up: #3ddc97; --down: #ff6b6b;
+    --mid: #f5b84b; --accent: #5aa9ff;
+    --upbg: rgba(61,220,151,.10); --downbg: rgba(255,107,107,.10); --midbg: rgba(245,184,75,.10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  b { font-weight: 700; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11,15,20,.92);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top) + 10px) 16px 10px; }
+  .bar { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .brand { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+  .brand img { width: 26px; height: 26px; }
+  .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: var(--up); box-shadow: 0 0 0 4px rgba(61,220,151,.18); }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1 1 100%; order: 3; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  form.search { display: flex; gap: 6px; order: 2; }
+  form.search input { width: 150px; background: var(--card); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 8px 12px; font-size: 16px; text-transform: uppercase; }
+  form.search input::placeholder { text-transform: none; color: var(--muted); }
+  form.search button, .btn { background: var(--accent); color: #04121f; border: 0; border-radius: 10px;
+    padding: 8px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .btn.ghost { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 16px 16px calc(env(safe-area-inset-bottom) + 40px); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @media (min-width: 1000px) {
+    .grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .col.side { position: sticky; top: 92px; max-height: calc(100vh - 110px); overflow-y: auto;
+      scrollbar-width: thin; padding-right: 2px; }
+    header .tabs { flex: 0 1 auto; order: 1; margin-right: auto; }
+    .brand { margin-right: 18px; }
+  }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .card h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .sym { font-size: 15px; color: var(--muted); font-weight: 700; }
+  .price { font-size: 40px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .chg { font-weight: 700; font-size: 16px; }
+  .up { color: var(--up); } .down { color: var(--down); } .mid { color: var(--mid); }
+  .sub { color: var(--muted); font-size: 13px; }
+
+  .mood { border-radius: 18px; padding: 18px; border: 1px solid var(--line); }
+  .mood.up { background: linear-gradient(135deg, rgba(61,220,151,.16), var(--card)); border-color: rgba(61,220,151,.35); }
+  .mood.down { background: linear-gradient(135deg, rgba(255,107,107,.16), var(--card)); border-color: rgba(255,107,107,.35); }
+  .mood.neutral { background: linear-gradient(135deg, rgba(245,184,75,.14), var(--card)); border-color: rgba(245,184,75,.3); }
+  .mood .label { font-size: 26px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .mood .summary { margin: 10px 0 14px; font-size: 16px; }
+  .meter { height: 8px; background: var(--card2); border-radius: 99px; overflow: hidden; }
+  .meter i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+  .meter.updown { position: relative; background: linear-gradient(90deg, rgba(255,107,107,.35), var(--card2) 50%, rgba(61,220,151,.35)); }
+  .meter.updown i { background: transparent; border-right: 3px solid var(--text); border-radius: 0; }
+  .meter.updown::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .stat { background: var(--card2); border-radius: 12px; padding: 10px 12px; }
+  .stat .n { font-size: 24px; font-weight: 800; }
+  .stat .d { font-size: 13px; color: var(--muted); }
+  .meterrow { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .key { margin-top: 14px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.25); font-size: 15px; }
+
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .fgrid label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .fgrid input, .fgrid select { background: var(--card2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 8px 10px; font-size: 16px; width: 100%; box-sizing: border-box; }
+  .gate { border-radius: 14px; padding: 12px 14px; font-weight: 700; margin-bottom: 12px; }
+  .gate.ok { background: var(--upbg); border: 1px solid rgba(61,220,151,.35); }
+  .gate.cool { background: var(--midbg); border: 1px solid rgba(245,184,75,.35); }
+  .gate.halt { background: var(--downbg); border: 1px solid rgba(255,107,107,.4); }
+  .gate .sub { font-weight: 400; display: block; margin-top: 4px; }
+  .out { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.25); font-size: 15px; }
+  .tr { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .tr button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 16px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 12px 0 8px; }
+  h3.mini { font-size: 13px; color: var(--muted); margin: 16px 0 8px; font-weight: 700; }
+
+  .warn { background: var(--midbg); border: 1px solid rgba(245,184,75,.35); color: #ffd99a;
+    border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+
+  .scen { border-radius: 16px; padding: 14px 16px; border: 1px solid var(--line); margin-bottom: 10px; }
+  .scen:last-child { margin-bottom: 0; }
+  .scen.up { background: var(--upbg); border-color: rgba(61,220,151,.3); }
+  .scen.down { background: var(--downbg); border-color: rgba(255,107,107,.3); }
+  .scen.mid { background: var(--midbg); border-color: rgba(245,184,75,.25); }
+  .scen .t { font-weight: 800; font-size: 18px; display: flex; gap: 10px; align-items: baseline; }
+  .scen .ico { font-size: 20px; width: 22px; flex: none; text-align: center; }
+  .scen p { margin: 6px 0 0 32px; }
+  .scen .why { color: var(--muted); font-size: 14px; }
+  .scen .fake { font-size: 14px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.25); }
+
+  .ladder { display: flex; flex-direction: column; gap: 4px; }
+  .lv { display: grid; grid-template-columns: 82px 1fr auto; gap: 10px; align-items: center;
+    padding: 8px 10px; border-radius: 10px; background: var(--card2); font-size: 14px; }
+  .lv .p { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lv.above .p { color: var(--up); } .lv.below .p { color: var(--down); }
+  .lv .l { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+  .lv .tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+    padding: 3px 7px; border-radius: 6px; background: var(--line); color: var(--text); white-space: nowrap; }
+  .lv.hl { outline: 1px solid var(--line); }
+  .str { color: var(--mid); letter-spacing: 1px; font-size: 11px; }
+  .now { display: flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 800; font-size: 13px; padding: 4px 0; }
+  .now::before, .now::after { content: ""; flex: 1; height: 2px; background: var(--accent); opacity: .6; border-radius: 2px; }
+
+  ul.reasons { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  ul.reasons li { display: flex; gap: 10px; font-size: 15px; }
+  ul.reasons .r { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 13px; font-weight: 800; margin-top: 1px; }
+  .r.good { background: var(--upbg); color: var(--up); }
+  .r.bad { background: var(--downbg); color: var(--down); }
+  .r.meh { background: var(--card2); color: var(--muted); }
+
+  .alerts { display: flex; flex-direction: column; gap: 8px; }
+  .al { border-left: 3px solid var(--accent); background: var(--card2); border-radius: 10px; padding: 10px 12px; }
+  .al.bull { border-color: var(--up); } .al.bear { border-color: var(--down); } .al.warn { border-color: var(--mid); }
+  .al .h { font-weight: 700; font-size: 15px; }
+  .al .m { font-size: 14px; color: #c3cfdc; white-space: pre-line; }
+  .al .w { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .item { font-size: 14px; display: flex; gap: 10px; }
+  .item .w { color: var(--muted); font-size: 12px; white-space: nowrap; min-width: 82px; }
+  .item a { text-decoration: none; }
+  .item a:hover { text-decoration: underline; }
+  .pill { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; margin-right: 4px; }
+  .pill.High { background: var(--downbg); color: var(--down); }
+  .pill.Medium { background: var(--midbg); color: var(--mid); }
+  .tone { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 7px; }
+  .tone.good { background: var(--up); } .tone.bad { background: var(--down); } .tone.meh { background: var(--line); }
+
+  .empty, .loading { text-align: center; color: var(--muted); padding: 60px 16px; }
+  .spinner { width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--accent);
+    border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 26px; }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%);
+    background: var(--card2); border: 1px solid var(--line); padding: 10px 16px; border-radius: 12px;
+    font-size: 14px; display: none; z-index: 20; max-width: 92vw; }
+.vconf{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.vconf h3{margin:0 0 6px;font-size:14px}
+.crow{display:grid;grid-template-columns:86px 62px 1fr;gap:8px;padding:6px 4px;border-top:1px solid var(--line);font-size:13.5px}
+.crow.above{box-shadow:inset 3px 0 0 var(--down)}.crow.below{box-shadow:inset 3px 0 0 var(--up)}
+.ccode{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.onl{margin-top:4px;color:#b48cff;font-size:15px}.onl b{color:#c9a8ff}.ontag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;border:1px solid #b48cff;border-radius:6px;padding:1px 6px}
+.aplan{margin:14px 0 6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.aplan h3{margin:0 0 8px;font-size:15px}
+.astep{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 6px;border-top:1px solid var(--line);opacity:.62}
+.astep:first-of-type{border-top:0}.astep.now{opacity:1;background:color-mix(in srgb,var(--c3) 7%,transparent);border-radius:8px;box-shadow:inset 3px 0 0 var(--c3)}
+.awhen{font-family:var(--mono);font-size:12.5px;color:var(--muted)}.astep.now .awhen{color:var(--c3);font-weight:700}
+.rbox{margin:12px 0 6px}.rtitle{font-weight:600;margin-bottom:6px}
+.rtrack{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.05)}
+.rseg{position:absolute;top:0;bottom:0;border-radius:8px}.r80{background:color-mix(in srgb,var(--c) 22%,transparent)}.r50{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c3) 45%,transparent))}
+.rnow{top:5px;bottom:5px;background:rgba(255,255,255,.55);border-radius:3px}
+.rpx{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 6px #fff}
+.rlab{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:5px;flex-wrap:wrap}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style id="theme2">
+:root{--c:#e9e9ec;--c2:#3a3a40;--c3:#ffffff;--warn:#d9a441;--bg:#000000;--card:rgba(9,9,11,.80);--card2:rgba(14,14,17,.88);
+  --line:rgba(255,255,255,.11);--text:#e6e6e9;--muted:#76767e;--accent:var(--c);--accent2:var(--c2);--up:#22c38a;--down:#ff4f6a;--mid:#d9a441;
+  --glow:0 0 10px rgba(255,255,255,.35);--hud:"Orbitron",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+[data-theme=crimson]{--c:#c4243a;--c2:#5e0d18;--c3:#ff6b7d;--bg:#000;--card:rgba(12,6,8,.84);--card2:rgba(16,8,10,.9);--line:rgba(196,36,58,.16);--text:#dccdd0;--muted:#6f5a5e;--glow:0 0 8px rgba(196,36,58,.45)}
+[data-theme=blue]{--c:#4f8dff;--c2:#2c4fa8;--c3:#8fb4ff;--line:rgba(79,141,255,.12);--text:#c9d3e6;--muted:#5d6a80;--glow:0 0 8px rgba(79,141,255,.35);--card:rgba(8,10,16,.82)}
+[data-theme=mark3]{--c:#c8432f;--c2:#8a5a1c;--c3:#e0a050;--line:rgba(200,67,47,.14);--text:#e2d3c8;--muted:#7a675c;--glow:0 0 8px rgba(200,67,47,.35)}
+[data-theme=stealth]{--c:#a7b0bd;--c2:#4b5361;--c3:#d6dbe2;--line:rgba(167,176,189,.1);--text:#cdd3db;--muted:#5f6773;--glow:0 0 6px rgba(200,210,225,.2)}
+[data-theme=matrix]{--c:#2fbf6e;--c2:#1b7a46;--c3:#8fe0b2;--line:rgba(47,191,110,.12);--text:#c6e6d4;--muted:#557a66;--glow:0 0 8px rgba(47,191,110,.3)}
+html,body{background:var(--bg)}
+body{font-family:"Rajdhani",system-ui,sans-serif;font-size:16.5px;letter-spacing:.01em;color:var(--text);
+  background:radial-gradient(1100px 700px at 50% -20%,color-mix(in srgb,var(--c) 6%,transparent),transparent 65%),
+  radial-gradient(800px 600px at 100% 100%,color-mix(in srgb,var(--c2) 5%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+  radial-gradient(1px 1px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 27% 72%,#fff 60%,transparent),
+  radial-gradient(1.5px 1.5px at 41% 33%,#fff 60%,transparent),radial-gradient(1px 1px at 58% 84%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 66% 12%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 79% 51%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 91% 27%,#fff 60%,transparent),radial-gradient(1px 1px at 8% 61%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 34% 93%,#ddd 60%,transparent),radial-gradient(1px 1px at 86% 88%,#fff 60%,transparent),
+  radial-gradient(1.5px 1.5px at 52% 6%,#fff 60%,transparent),radial-gradient(1px 1px at 19% 44%,#fff 60%,transparent),
+  radial-gradient(900px 520px at 85% 0%,rgba(255,255,255,.06),transparent 70%),
+  radial-gradient(800px 600px at 0% 100%,rgba(255,255,255,.035),transparent 70%),
+  radial-gradient(600px 400px at 50% 55%,rgba(255,255,255,.02),transparent 70%);
+  background-size:420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,auto,auto,auto;
+  animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.75}to{opacity:1}}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.01) 0 1px,transparent 1px 3px)}
+.sweep{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.sweep:before{content:"";position:absolute;left:0;right:0;height:180px;top:-200px;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 3%,transparent),transparent);animation:scan 12s linear infinite}
+@keyframes scan{to{top:110%}}
+header{background:rgba(0,0,0,.85)!important;border-bottom:1px solid var(--line);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 25%,transparent),0 8px 30px rgba(0,0,0,.5)}
+.brand{font-family:var(--hud);font-weight:900;letter-spacing:.18em;font-size:15px;color:var(--c)!important;text-shadow:var(--glow);display:flex;align-items:center;gap:10px}
+.brand img{display:none}.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--muted);text-shadow:none;font-weight:400}
+.reactor{width:34px;height:34px;flex:none}.reactor .r1{animation:spin 6s linear infinite;transform-origin:50% 50%}.reactor .r2{animation:spin 3.5s linear infinite reverse;transform-origin:50% 50%}
+.reactor .core{animation:breathe 2.4s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes breathe{50%{opacity:.55;transform:scale(.86)}}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;line-height:1.25}.clock b{color:var(--c);font-size:14px;text-shadow:var(--glow)}
+.vbtn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;padding:0}
+.vbtn.on{border-color:var(--c3);box-shadow:var(--glow);animation:vpulse 1s ease-in-out infinite}
+@keyframes vpulse{50%{box-shadow:0 0 18px rgba(255,255,255,.6)}}
+.mentor{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:70;width:min(400px,calc(100vw - 28px));height:min(560px,75vh);
+  display:none;flex-direction:column;background:rgba(0,0,0,.95);border:1px solid var(--line);border-radius:16px;box-shadow:0 0 30px rgba(255,255,255,.08)}
+.mentor.open{display:flex}.mhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--hud);letter-spacing:.15em;font-size:13px}
+.mhead button{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+.mlog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.mmsg{max-width:85%;padding:8px 11px;border-radius:12px;line-height:1.4}.mmsg.me{align-self:flex-end;background:var(--c);color:#000}.mmsg.bot{align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}.mchips button{flex:none;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.mform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.mform input{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;font-size:16px}
+.mform button{background:var(--c);color:#000;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
+.vsay{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:60;max-width:min(560px,92vw);
+  background:rgba(0,0,0,.92);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14.5px;display:none;box-shadow:0 0 24px rgba(255,255,255,.08)}
+.vsay b{font-family:var(--hud);letter-spacing:.15em;font-size:11px;color:var(--muted);display:block}
+.themes{display:flex;gap:5px}.themes button{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0}
+.themes button.on{outline:2px solid var(--c);outline-offset:2px}
+.tab{font-family:var(--hud);font-size:11px;letter-spacing:.12em;border-color:var(--line)!important;background:transparent!important;color:var(--muted)!important;transition:all .2s}
+.tab.active{color:#001018!important;background:var(--c)!important;box-shadow:var(--glow)}
+.btn,form.search button{font-family:var(--hud);letter-spacing:.12em;background:var(--c)!important;color:#001018!important;border:0;box-shadow:var(--glow);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.btn.ghost{background:transparent!important;color:var(--c)!important;border:1px solid var(--line)}
+form.search input{font-family:var(--mono);background:rgba(0,229,255,.04)!important;border-color:var(--line)!important;color:var(--text)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 30px color-mix(in srgb,var(--c) 2%,transparent),0 10px 30px rgba(0,0,0,.6);transition:border-color .25s,box-shadow .25s}
+.card:before,.card:after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--c);pointer-events:none;opacity:.55}
+.card:before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.card:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 0 0 40px color-mix(in srgb,var(--c) 9%,transparent),0 0 24px color-mix(in srgb,var(--c) 14%,transparent)}
+.card h2{font-family:var(--hud);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--c);text-shadow:var(--glow);display:flex;align-items:center;gap:8px}
+.card h2:before{content:"";width:6px;height:6px;background:var(--c);box-shadow:var(--glow);animation:blink 2s steps(2) infinite}
+.card h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+@keyframes blink{50%{opacity:.25}}
+.price,.big{font-family:var(--hud);font-weight:900;color:var(--text);text-shadow:var(--glow);background:none;-webkit-text-fill-color:currentColor}
+.sub{color:var(--muted)}.up{color:var(--up)}.down{color:var(--down)}
+td,.lv .p,.kpi .n,.mono,.ot{font-family:var(--mono)}
+.dot.on{background:var(--up);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(33,243,160,.6)}70%{box-shadow:0 0 0 10px rgba(33,243,160,0)}100%{box-shadow:0 0 0 0 rgba(33,243,160,0)}}
+.anim .card,.anim .lv,.anim .al,.rail .card{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.anim .col .card:nth-child(2){animation-delay:.05s}.anim .col .card:nth-child(3){animation-delay:.1s}.anim .col .card:nth-child(4){animation-delay:.15s}
+.anim .col .card:nth-child(n+5){animation-delay:.2s}.rail .card:nth-child(2){animation-delay:.08s}.rail .card:nth-child(3){animation-delay:.16s}.rail .card:nth-child(n+4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flash-up{animation:fup 1.2s ease}.flash-down{animation:fdn 1.2s ease}
+@keyframes fup{0%{color:var(--up);text-shadow:0 0 26px var(--up)}}@keyframes fdn{0%{color:var(--down);text-shadow:0 0 26px var(--down)}}
+.lv{border-color:var(--line)!important;transition:background .2s}.lv:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.now{font-family:var(--hud);letter-spacing:.15em;color:var(--c);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 30%,transparent),transparent);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.6)}}
+#tape{min-height:46px;border-bottom:1px solid var(--line);background:#000}
+main.hud{max-width:1880px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:1280px){main.hud{grid-template-columns:290px minmax(0,1fr) 340px}}
+@media(min-width:1280px) and (max-width:1699px){main.hud .grid{grid-template-columns:1fr!important}main.hud .col.side{position:static;max-height:none;overflow:visible}}
+.rail{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media(min-width:1280px){.rail{position:sticky;top:96px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin}}
+@media(max-width:1279px){.center{order:1}#right{order:2}#left{order:3}}
+.center{min-width:0}
+.chartcard{padding:0;overflow:hidden;margin-bottom:16px}
+.chartcard .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.chartcard .bar b{font-family:var(--hud);letter-spacing:.15em;font-size:16px;color:var(--c);text-shadow:var(--glow)}
+.readout{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;max-width:52ch}
+.readout:after{content:"_";animation:blink 1s steps(2) infinite;color:var(--c)}
+.ivl{display:flex;gap:5px}.ivl button{font-family:var(--mono);background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:3px 9px;font-size:12px;cursor:pointer}
+.ivl button.on{color:#001018;background:var(--c);border-color:transparent;box-shadow:var(--glow)}
+#tvbox{height:540px}@media(max-width:700px){#tvbox{height:400px}}
+.xgrid{display:grid;gap:16px;margin-top:16px}@media(min-width:1500px){.xgrid{grid-template-columns:1.35fr 1fr}}
+.ot{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.ot th{color:var(--muted);font-weight:600;padding:4px;text-align:right;position:sticky;top:0;background:#05070b;font-family:var(--hud);font-size:9.5px;letter-spacing:.1em}
+.ot td{padding:4px;text-align:right;border-top:1px solid rgba(255,255,255,.035);position:relative}
+.ot td.k{text-align:center;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 6%,transparent)}
+.ot tr.atm td{background:color-mix(in srgb,var(--c) 16%,transparent)}.ot td.itm{background:rgba(33,243,160,.06)}.ot td.pitm{background:rgba(255,59,107,.06)}
+.ot td .vb{position:absolute;right:0;bottom:0;height:2px;background:var(--c);opacity:.75;box-shadow:var(--glow)}
+.ot tr{animation:rise .4s both}.hot{color:var(--warn)}
+.owrap{max-height:470px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.pills button{font-family:var(--mono);background:transparent;border:1px solid var(--line);color:var(--text);border-radius:3px;padding:3px 9px;font-size:12px;cursor:pointer}
+.pills button.on{background:var(--c);color:#001018;border-color:transparent;box-shadow:var(--glow)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:8px 0}
+.kpi{background:color-mix(in srgb,var(--c) 4%,transparent);border:1px solid var(--line);border-radius:4px;padding:8px 10px}.kpi .n{font-size:16px;font-weight:700}.kpi .d{font-size:11px;color:var(--muted)}
+.big{font-size:34px}
+.badge{display:inline-block;padding:1px 7px;border-radius:3px;font-size:10.5px;font-weight:700;border:1px solid var(--line);font-family:var(--mono)}
+.b-night{color:#9fb0ff}.b-dip{color:var(--up)}.b-me{color:var(--c)}.b-hol{color:var(--warn)}.b-bond{color:#d39bff}
+.spark{width:100%;height:84px;display:block}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{padding:2px 8px;border-radius:3px;background:color-mix(in srgb,var(--c) 7%,transparent);border:1px solid var(--line);font-size:11.5px}
+.chip.live{border-color:rgba(33,243,160,.5);color:var(--up);animation:glow 2.4s infinite}
+/* rails */
+.wl{width:100%;border-collapse:collapse;font-size:12.5px}.wl td{padding:4px 2px;border-top:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.wl tr{cursor:pointer;transition:background .15s}.wl tr:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.wl .s{font-family:var(--hud);font-size:11px;letter-spacing:.08em;color:var(--text)}.wl .nm{display:block;font-family:"Rajdhani";font-size:11px;color:var(--muted);letter-spacing:0}
+.wl svg{width:64px;height:20px;display:block}.r{text-align:right}
+.heat{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.heat div{border-radius:3px;padding:7px 6px;font-size:11px;border:1px solid rgba(255,255,255,.06);animation:rise .5s both}
+.heat b{display:block;font-family:var(--mono);font-size:13px}
+.gauge{display:flex;align-items:center;gap:12px}.gauge svg{width:92px;height:92px;flex:none}
+.gauge .ring{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.zone{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05);animation:rise .45s both}
+.zone .zp{font-family:var(--mono);font-weight:700;font-size:14px}.zone .zd{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.seg{display:flex;gap:2px;align-items:center}.seg i{width:9px;height:6px;background:rgba(255,255,255,.08);border-radius:1px}.seg i.on{background:var(--c);box-shadow:var(--glow)}
+.zone .chips{grid-column:1/-1}
+.vp svg{width:100%;display:block}.vp rect{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  font-family:var(--mono);color:var(--c);transition:opacity .6s ease}
+.boot.done{opacity:0;pointer-events:none}.boot svg{width:120px;height:120px}.boot .ln{font-size:12px;letter-spacing:.2em;min-height:1.4em;text-shadow:var(--glow)}
+.boot .t{font-family:var(--hud);font-size:22px;letter-spacing:.5em;text-shadow:var(--glow)}
+#vcbox{height:560px}@media(max-width:700px){#vcbox{height:420px}}
+#vpc{position:absolute;top:0;left:0;pointer-events:none;z-index:2}
+.vctog{position:absolute;top:8px;left:10px;display:flex;gap:4px;z-index:3}
+.vctog button{font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:3px;border:1px solid var(--line);background:rgba(0,0,0,.6);color:var(--muted);cursor:pointer}
+.vctog button.on{color:var(--text);border-color:var(--c);box-shadow:var(--glow)}
+.ictrow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05);animation:rise .45s both;font-size:13px}
+.ictrow .p{font-family:var(--mono);font-weight:700}.ictrow .n2{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.k-ob{color:#ff8a3d}.k-liq{color:#ffd23f}.k-ote{color:#b388ff}.k-pd{color:var(--c3)}.k-gap{color:#4fc3f7}.k-open{color:#e0e0e0}.k-fvg{color:#26d6a8}
+.kz{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 4px}.kz span{font-family:var(--mono);font-size:10.5px;padding:2px 6px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.kz span.on{color:#000;background:var(--c);border-color:transparent;box-shadow:var(--glow)}
+#vnotes{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:12px 14px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:800px){#vnotes{grid-template-columns:1fr}}
+#vnotes h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin:0 0 6px;font-weight:600}
+.nhead{font-size:15px;font-weight:700;margin-bottom:6px}.nline{padding:3px 0;color:var(--text)}.nline b{font-family:var(--mono)}
+.nfeed div{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:4px 0;border-top:1px solid rgba(255,255,255,.04);animation:rise .4s both}
+.nfeed .t{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:1px}
+.nfeed .up{color:var(--up)}.nfeed .dn{color:var(--down)}.nfeed .wa{color:var(--warn)}
+.livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-right:6px;animation:blink 1.6s infinite}
+body.simple #right,body.simple #app,body.simple .xgrid,body.simple #vctog,body.simple #readout,body.simple #macro,body.simple #sectors,body.simple #mini3x,body.simple #vnotes>div:first-child{display:none!important}
+body.simple #vnotes{grid-template-columns:1fr}
+@media(min-width:1280px){body.simple main.hud{grid-template-columns:290px minmax(0,1fr)}}
+#decide{font-size:16px;line-height:1.45}#decide .sub{font-size:13.5px;color:#a8979b}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.dtop .px{font-family:var(--mono);font-size:22px;font-weight:700}
+.dhead{font-size:25px;font-weight:700;line-height:1.2;margin:2px 0 4px}
+.dtest{margin:12px 0;padding:10px 12px;border:1px solid var(--up);border-radius:6px;background:rgba(34,195,138,.07)}
+.dtest.off{border-color:var(--line);background:none}
+.dcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.dcol{padding:10px 12px;border-radius:6px;background:rgba(255,255,255,.025)}
+.dcol h3{margin:0 0 6px;font-size:16px}.dcol ul{margin:0;padding-left:18px}.dcol li{margin:4px 0}
+.dtrig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 4px}
+.dtrig>div{padding:10px 12px;border:1px solid var(--line);border-radius:6px;opacity:.75}
+.dtrig>div.on{opacity:1;border-color:currentColor;border-width:2px}
+.dtrig b{display:block;font-size:17px}.dtrig span{color:var(--text);font-size:14px}
+.dcall{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.dcall button,.dview{font:inherit;font-weight:700;min-height:44px;padding:6px 18px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer}
+.dview{font-size:13.5px;font-weight:600}.dcall button.sel{border:2px solid var(--c3);background:color-mix(in srgb,var(--c) 25%,transparent)}
+@media(max-width:700px){.dcols,.dtrig{grid-template-columns:1fr}.dcall button{flex:1}}
+footer{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><svg class="reactor" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="var(--c)" stroke-opacity=".25"/>
+<g class="r1"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--c)" stroke-width="2" stroke-dasharray="6 4"/></g>
+<g class="r2"><circle cx="20" cy="20" r="10.5" fill="none" stroke="var(--c3)" stroke-width="1.5" stroke-dasharray="14 6"/></g>
+<circle class="core" cx="20" cy="20" r="5.5" fill="var(--c)" style="filter:drop-shadow(0 0 6px var(--c))"/></svg><div>ULTRON</div></div>
+    <div class="tabs" id="tabs"></div>
+    <form class="search" id="search">
+      <input id="q" placeholder="Any ticker" autocomplete="off" autocapitalize="characters" maxlength="12">
+      <button>Go</button>
+    </form>
+    <button class="vbtn" id="mopen" title="Mentor chat">💬</button><button class="vbtn" id="vtalk" title="Talk to ULTRON">🎙</button><button class="vbtn" id="vmute" title="Voice on/off">🔊</button>
+    <div class="themes" id="themes" title="Theme"><button data-t="vector" title="Black & white" style="background:linear-gradient(135deg,#fff,#222)"></button><button data-t="crimson" title="Crimson" style="background:#c4243a"></button><button data-t="blue" style="background:#4f8dff"></button><button data-t="mark3" style="background:#c8432f"></button><button data-t="stealth" style="background:#a7b0bd"></button><button data-t="matrix" style="background:#2fbf6e"></button></div>
+    <div class="clock" id="clock"><b>--:--:--</b><br><span>ET</span></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="mkt">…</span></div>
+  </div>
+</header>
+<div class="sweep"></div>
+<div class="boot" id="boot"><svg  viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="var(--c)" stroke-opacity=".25"/>
+<g class="r1"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--c)" stroke-width="2" stroke-dasharray="6 4"/></g>
+<g class="r2"><circle cx="20" cy="20" r="10.5" fill="none" stroke="var(--c3)" stroke-width="1.5" stroke-dasharray="14 6"/></g>
+<circle class="core" cx="20" cy="20" r="5.5" fill="var(--c)" style="filter:drop-shadow(0 0 6px var(--c))"/></svg><div class="t">ULTRON</div><div class="ln" id="bootln"></div></div>
+
+<div id="tape"></div>
+<main class="hud">
+  <aside class="rail" id="left">
+    <section class="card" id="sess"></section>
+    <section class="card" id="watch"><h2>Watchlist</h2><div class="loading"><div class="spinner"></div></div></section>
+    <section class="card" id="macro"><h2>Macro</h2></section>
+    <section class="card" id="sectors"><h2>Sectors</h2></section>
+    <section class="card" id="mini3x"><h2>3x account</h2></section>
+  </aside>
+  <div class="center">
+    <section class="card" id="decide"></section>
+    <section class="card chartcard" id="chartcard">
+      <div class="bar"><div style="display:flex;align-items:center;gap:12px;min-width:0"><b id="tvsym">…</b>
+        <div class="ivl" id="cmode"><button data-m="vector" class="on">ULTRON</button><button data-m="tv">TradingView</button></div>
+        <span class="readout" id="readout"></span></div>
+        <div class="ivl" id="ivl"><button data-i="1">1m</button><button data-i="5" class="on">5m</button><button data-i="15">15m</button><button data-i="60">1h</button><button data-i="D">1D</button></div></div>
+      <div id="vcwrap" style="position:relative"><div id="vcbox"></div><canvas id="vpc"></canvas>
+        <div class="vctog" id="vctog"><button data-l="zones" class="on">Zones</button><button data-l="ict" class="on">ICT</button><button data-l="vp" class="on">Profile</button></div></div>
+      <div id="vnotes"></div>
+      <div id="vconf" class="vconf"></div>
+      <div id="tvbox" style="display:none"></div>
+    </section>
+    <div id="app"><div class="loading"><div class="spinner"></div>Loading…</div></div>
+    <div class="xgrid"><section class="card" id="optcard"></section><section class="card" id="p3xcard"></section></div>
+  </div>
+  <aside class="rail" id="right">
+    <section class="card" id="biascard"></section>
+    <section class="card" id="zonecard"><h2>Confluence zones</h2></section>
+    <section class="card" id="ictcard"><h2>ICT map</h2></section>
+    <section class="card vp" id="vpcard"><h2>Volume profile</h2></section>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const boldMoney = (s) => esc(s).replace(/\$[\d,]+(\.\d+)?/g, m => `<b>${m}</b>`);
+const money = (x) => x == null ? "n/a" : "$" + Number(x).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const ago = (iso) => {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.floor(s / 60) + " min ago";
+  if (s < 86400) return Math.floor(s / 3600) + " hr ago";
+  return new Date(iso).toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"});
+};
+
+let state = null;
+let current = localStorage.getItem("sym") || null;
+let extra = JSON.parse(localStorage.getItem("extra") || "[]");
+let loadingSym = null;
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 3500);
+}
+
+refresh.tried = {};
+async function refresh() {
+  try {
+    const r = await fetch("/api/state", {cache: "no-store"});
+    state = await r.json();
+    const rawMkt = state.market;                         // XSP trades overnight: treat it as open while its session runs
+    Object.defineProperty(state, "market", {get: () => current === "XSP" && state.xsp_open ? "Market open" : rawMkt});
+    state.marketLabel = () => current === "XSP" && state.xsp_open && rawMkt !== "Market open" ? "XSP extended hours: open" : rawMkt;
+    await loadRisk();
+    if (!current || (!state.plans[current] && !extra.includes(current))) current = state.tickers[0];
+    const a = document.activeElement;
+    if (a && a.closest && a.closest("#riskcard") && /INPUT|SELECT/.test(a.tagName)) return;  // don't wipe what you're typing
+    render();
+    const pv = state.plans[current];   // plan older than 15 min (or missing) -> fetch a fresh one
+    if (!loadingSym && (!pv || Date.now() - new Date(pv.built_iso).getTime() > 900000) && Date.now() - (refresh.tried[current] || 0) > 120000) {
+      refresh.tried[current] = Date.now(); loadSymbol(current);
+    }
+  } catch (e) {
+    $("#mkt").textContent = "Bot offline";
+    $("#dot").className = "dot";
+  }
+}
+
+async function loadSymbol(sym, force) {
+  sym = sym.toUpperCase().trim();
+  if (!sym) return;
+  current = sym; localStorage.setItem("sym", sym);
+  if (!state.tickers.includes(sym) && !extra.includes(sym)) {
+    extra.unshift(sym); extra = extra.slice(0, 6); localStorage.setItem("extra", JSON.stringify(extra));
+  }
+  render.force = true;
+  if (state.plans[sym] && !force) { render(); }
+  else {
+    loadingSym = sym; render();
+  }
+  try {
+    const r = await fetch(`/api/plan?symbol=${encodeURIComponent(sym)}${force ? "&refresh=1" : ""}`);
+    const v = await r.json();
+    if (v.error) throw new Error(v.error);
+    state.plans[sym] = v;
+  } catch (e) {
+    toast(e.message || "Couldn't load " + sym);
+    extra = extra.filter(x => x !== sym); localStorage.setItem("extra", JSON.stringify(extra));
+    if (!state.plans[sym]) { current = state.tickers[0]; }
+  }
+  loadingSym = null;
+  render.force = true; render();
+}
+
+function renderTabs() {
+  const all = [...state.tickers, ...extra.filter(x => !state.tickers.includes(x))];
+  $("#tabs").innerHTML = all.map(s =>
+    `<button class="tab ${s === current ? "active" : ""}" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => loadSymbol(b.dataset.s));
+  $("#mkt").textContent = state.marketLabel();
+  $("#dot").className = "dot" + (state.market === "Market open" ? " on" : "");
+}
+
+function render() {
+  renderTabs();
+  const app = $("#app");
+  if (loadingSym === current) { render.sig = null;
+    $("#decide").innerHTML = `<div class="loading"><div class="spinner"></div>Researching <b>${esc(current)}</b>… <span class="sub">about 20 seconds</span></div>`;
+    app.innerHTML = `<div class="loading"><div class="spinner"></div>Researching <b>${esc(current)}</b>…<br>
+      <span class="sub">Pulling prices, options, futures, forex and news (about 20 seconds)</span></div>`;
+    return;
+  }
+  const v = state.plans[current];
+  if (!v) { $("#decide").innerHTML = `<div class="empty">No plan for ${esc(current)} yet.</div>`; app.innerHTML = `<div class="empty">No plan for ${esc(current)} yet.</div>`; return; }
+
+  const chgCls = v.change_pct >= 0 ? "up" : "down";
+  const moodIco = v.mood === "up" ? "&#x2197;" : v.mood === "down" ? "&#x2198;" : "&#x2194;";
+  const ico = {up: "&#x2191;", mid: "&#x2194;", down: "&#x2193;"};
+  const alerts = state.alerts.filter(a => !a.symbol || a.symbol === current).slice(0, 25);
+
+  // price ladder with a "now" marker
+  let ladder = "", placed = false;
+  for (const l of v.levels) {
+    if (!placed && l.price < v.price) {
+      ladder += `<div class="now">NOW ${money(v.price)}</div>`; placed = true;
+    }
+    const side = l.price >= v.price ? "above" : "below";
+    ladder += `<div class="lv ${side} ${l.tag ? "hl" : ""}">
+      <span class="p">${money(l.price)}</span>
+      <span class="l">${esc(l.label)} <span class="str">${"&#9679;".repeat(l.strength)}</span></span>
+      ${l.tag ? `<span class="tag">${esc(l.tag)}</span>` : "<span></span>"}
+    </div>`;
+  }
+  if (!placed) ladder += `<div class="now">NOW ${money(v.price)}</div>`;
+
+  const main = `
+    <div class="card">
+      <div class="hero">
+        <div>
+          <div class="sym">${esc(v.symbol)} · plan for ${esc(v.session_label)} open</div>
+          <div class="price">${money(v.price)}</div>
+          <div class="chg ${chgCls}">${v.change_pct >= 0 ? "+" : ""}${v.change_pct.toFixed(2)}% vs last close ${money(v.prev_close)}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="sub">Expected range today</div>
+          <div style="font-weight:700">${money(v.expected_range[0])} – ${money(v.expected_range[1])}</div>
+          <div class="sub">Updated ${ago(v.built_iso)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mood ${v.mood}">
+      <div class="label ${v.mood === "neutral" ? "mid" : v.mood}">${moodIco} ${esc(v.mood_label)}</div>
+      <div class="summary">${boldMoney(v.summary)}</div>
+      <div class="key">&#x1F3AF; <b>Line in the sand: ${money(v.key_level.price)}</b> <span class="sub">(${esc(v.key_level.label)})</span></div>
+      ${v.day_type ? `<div class="key">${v.day_type.level === 0 ? "&#x1F7E2;" : v.day_type.level === 1 ? "&#x1F7E1;" : "&#x1F534;"}
+        <b>Day type: ${esc(v.day_type.label)}</b> <span class="sub">${esc(v.day_type.text)}</span></div>` : ""}
+      ${v.rest_of_day ? `<div class="key">&#x1F4CF; <b>Rest of the day (from 10:00)</b>
+        <span class="sub">${boldMoney(v.rest_of_day.text)}</span>
+        <div style="margin-top:6px"><b>Chance each level gets tagged by 4:00 (from the 10:00 price):</b>
+        ${["above", "below"].map(sd => `<div class="sub" style="margin-top:4px">${sd === "above" ? "&#x2B06;&#xFE0F; Above" : "&#x2B07;&#xFE0F; Below"}:
+          ${v.rest_of_day.tags.filter(t => t.side === sd).map(t => `<b>${money(t.price)}</b> ${t.hit ? "&#x2705; hit" : t.p + "%"}`).join(" &middot; ") || "none nearby"}</div>`).join("")}
+        <div class="sub" style="margin-top:4px">Tested on 2021-2026 days the model never saw: the odds matched within about 1 point.</div></div></div>` : ""}
+      ${v.odte ? `<div class="key">&#x26AA;
+        <b>0DTE read: ${esc(v.odte.label)} move vs what options price</b> <span class="mid">SIZE NOTE, NOT AN EDGE</span>
+        <span class="sub">${boldMoney(v.odte.text)}</span></div>` : ""}
+      ${v.morning && v.morning.strong ? `<div class="key">${v.morning.side === "up" ? "&#x2197;&#xFE0F;" : "&#x2198;&#xFE0F;"}
+        <b>Strong morning: leans ${esc(v.morning.side)} until 11:00</b> <span class="sub">${boldMoney(v.morning.text)}</span></div>` : ""}
+      ${v.open_forecast ? `<div class="key">&#x23F1;&#xFE0F; <b>The open: ${esc(v.open_forecast.label)}${v.open_forecast.final ? "" : " (early estimate)"}</b>
+        <span class="sub">${boldMoney(v.open_forecast.text)} ${esc(v.open_forecast.gap_text || "")}</span>
+        ${v.open_tags && v.open_tags.length ? `<div style="margin-top:8px"><b>Chance each level gets tagged 9:30-10:00:</b>
+          ${["above", "below"].map(sd => `<div class="sub" style="margin-top:4px">${sd === "above" ? "&#x2B06;&#xFE0F; Above" : "&#x2B07;&#xFE0F; Below"}:
+            ${v.open_tags.filter(t => t.side === sd).map(t => `<b>${money(t.price)}</b> ${t.p}%`).join(" &middot; ") || "none nearby"}</div>`).join("")}
+          <div class="sub" style="margin-top:4px">Based on the open-size forecast; these odds matched reality within about 1 point on 2021-2026 days.
+            They tell you how far the open usually reaches, not which way it goes.</div></div>` : ""}</div>` : ""}
+    </div>
+
+    ${v.warnings.map(w => `<div class="warn">&#x26A0;&#xFE0F; ${boldMoney(w)}</div>`).join("")}
+
+    <div class="card">
+      <h2>The game plan</h2>
+      ${v.scenarios.map(s => `
+        <div class="scen ${s.kind}">
+          <div class="t"><span class="ico ${s.kind}">${ico[s.kind]}</span><span>${boldMoney(s.title)}</span></div>
+          <p>${boldMoney(s.body)}</p>
+          <p class="why">${boldMoney(s.why)}</p>
+          ${s.fakeout ? `<p class="fake">${boldMoney(s.fakeout)}</p>` : ""}
+        </div>`).join("")}
+    </div>
+
+    <div class="card">
+      <h2>Market context (not a prediction)</h2>
+      <ul class="reasons">
+        ${v.reasons.map(r => `<li><span class="r ${r.tone}">${r.tone === "good" ? "&#x2191;" : r.tone === "bad" ? "&#x2193;" : "&#x2022;"}</span><span>${boldMoney(r.text)}</span></li>`).join("")}
+      </ul>
+      <p class="sub" style="margin:14px 0 0">&#x2191; = good for buyers &nbsp; &#x2193; = good for sellers</p>
+    </div>
+
+    ${setupCard(v)}
+
+    ${v.scorecard && v.scorecard.length ? `<div class="card"><h2>Live scorecard</h2>
+      <div class="sub" style="margin-bottom:6px">Every idea that passed (or nearly passed) testing, and how it is doing for real since it
+      went live. Only a good live record turns a candidate into "I'm confident".</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <tr class="sub"><td>Idea</td><td>Tested</td><td>Live</td></tr>
+        ${v.scorecard.map(r => `<tr style="border-top:1px solid rgba(255,255,255,.08)"><td style="padding:5px 4px 5px 0">${esc(r.idea)}<br>
+          <span class="sub">${esc(r.state)}</span></td><td style="padding:5px 4px">${esc(r.tested)}</td>
+          <td style="padding:5px 0"><b>${esc(r.live)}</b></td></tr>`).join("")}
+      </table></div>` : ""}
+
+    ${regimeCard(v)}
+
+    <div class="card">
+      <h2>What history says</h2>
+      <div>${esc(v.history)}</div>
+      ${v.gap_note ? `<div style="margin-top:10px">${esc(v.gap_note)}</div>` : ""}
+      ${v.tested_note ? `<div style="margin-top:10px">${esc(v.tested_note)}</div>` : ""}
+    </div>
+
+    ${v.track ? `
+    <div class="card">
+      <h2>Bot's tested track record</h2>
+      <div class="stats">
+        <div class="stat"><div class="n">${v.track.dir_acc.toFixed(1)}%</div>
+          <div class="d">Direction calls right in a ${v.track.sessions}-day test, so the bot makes none</div></div>
+        <div class="stat"><div class="n">${v.track.lvl_win.toFixed(0)}%</div>
+          <div class="d">Level breaks that held 10 min and reached the next level</div></div>
+        <div class="stat"><div class="n">${v.track.lvl_fake.toFixed(0)}%</div>
+          <div class="d">Level breaks that were fake-outs</div></div>
+      </div>
+      <p class="sub" style="margin:12px 0 0">Levels-only mode: the bot shows <i>where</i> price may react, not
+        <i>which way</i> it goes. Treat a break as something to watch, not a signal: random levels did about as well
+        (${v.track.lvl_random.toFixed(0)}%). The model keeps learning in the background (${v.track.learned_n} days).</p>
+    </div>` : ""}
+
+    ${riskCard(v)}`;
+
+  const side = `
+    <div class="card">
+      <h2>Price map <span class="sub" style="text-transform:none;letter-spacing:0">&#9679; = strength</span></h2>
+      <div class="ladder">${ladder}</div>
+    </div>
+
+    <div class="card">
+      <h2>Live alerts</h2>
+      <div class="alerts">
+        ${alerts.length ? alerts.map(a => `
+          <div class="al ${esc(a.level)}">
+            <div class="h">${boldMoney(a.title)}</div>
+            <div class="m">${boldMoney(a.msg)}</div>
+            <div class="w">${ago(a.t)}</div>
+          </div>`).join("") : `<div class="sub">No alerts yet. They show up here when price breaks or holds a level.</div>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Economic news coming up</h2>
+      <div class="list">
+        ${v.events.length ? v.events.map(e => `<div class="item"><span class="w">${esc(e.when)}</span>
+          <span><span class="pill ${esc(e.impact)}">${esc(e.impact)}</span>${esc(e.country)} ${esc(e.title)}</span></div>`).join("")
+        : `<div class="sub">${v.calendar_pending ? "Next week's calendar isn't out yet. It shows up Sunday evening." : "Nothing big scheduled."}</div>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Headlines</h2>
+      <div class="list">
+        ${v.news.map(n => `<div class="item"><span class="tone ${n.tone}"></span><span>
+          ${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}
+          <div class="sub">${esc(n.when)}${n.source ? " · " + esc(n.source) : ""}</div></span></div>`).join("")}
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <button class="btn ghost" style="flex:1" id="rf">Refresh ${esc(v.symbol)} now</button>
+    </div>`;
+
+  const sig = [v.symbol, v.built_iso, state.market, JSON.stringify(alerts.slice(0, 3))].join("|");
+  if (sig === render.sig && !render.force) return;
+  render.sig = sig; render.force = false; render.v = v;
+  const first = render.lastSym !== v.symbol;
+  app.classList.toggle("anim", first);
+  app.innerHTML = `<div class="grid"><div class="col">${main}</div><div class="col side">${side}</div></div>
+    <footer>Rule-based levels from market data. Not financial advice.</footer>`;
+  const pe = app.querySelector(".price");
+  if (!first && render.lastPrice != null && pe && v.price !== render.lastPrice) pe.classList.add(v.price > render.lastPrice ? "flash-up" : "flash-down");
+  render.lastSym = v.symbol; render.lastPrice = v.price;
+  chartFor(v.symbol);
+  if (vc.sym === v.symbol) vcLines(v);
+  renderDecide(); loadDecide();
+  renderRails(v);
+  renderICT(v);
+  if (first) readout(v);
+  if (optState.sym !== v.symbol) loadOptions(v.symbol, null);
+  $("#rf").onclick = () => loadSymbol(current, true);
+  wireRisk(v);
+}
+
+// ---------------------------------------------------------------- tested setups + live confidence gate
+function setupCard(v) {
+  const s = v.setup;
+  if (!s || !s.candidates) return "";
+  const badge = st => st === "CONFIDENT" ? `<span class="up">I'M CONFIDENT</span>` :
+                st === "RETIRED" ? `<span class="down">RETIRED (failed live)</span>` : `<span class="mid">CANDIDATE</span>`;
+  const desc = { selloff: "After a short selloff (3+ down days, very oversold, a 2%+ drop, or a VIX spike).",
+                 model_up: "A frozen model (17 inputs, fit on 1994-2013 only) says the odds of a higher open are clearly above normal." };
+  const rows = Object.entries(s.candidates).map(([k, c]) => `
+    <div style="margin-top:12px"><b>${esc(c.name)}</b> ${badge(c.state)}<br>${desc[k] || ""}
+      SPY opened higher the next morning <b>${c.up}%</b> of the time vs ${c.base}% normally (2013-2026, unseen years),
+      about ${c.per_week} times a week.
+      ${c.replication ? `<br><span class="sub">${esc(c.replication)}</span>` : ""}
+      ${k === "selloff" ? `<br><b>Strength tiers</b> (SPY, next open higher, 2013-2026):
+        BASIC any selloff <b>63%</b> (~0.7/wk) &middot; GOOD + still above 200-day avg <b>67%</b> (~0.45/wk)
+        &middot; STRONG + calm day or VIX above 19 <b>70%</b> (~0.3/wk). Normal: 55.5%.
+        <br><span class="sub">QQQ and IWM: STRONG alone was 63-64%; STRONG <b>plus</b> the machine-learning model's odds at 60%+
+        was <b>69%</b> on both (normal 55-56%), so the bot alerts on QQQ/IWM only when both agree.
+        Whole system (SPY STRONG + QQQ/IWM with model): ~67-69% right, ~0.5 nights a week, avg +0.16% per night.
+        Bad year: 2022 (38%), a bear market. Holding past the next open did not help.</span>` : ""}
+      <br><span class="sub">Live: ${c.live_fires ? c.live_right + "/" + c.live_fires + " right" : "no signals yet"}; needs ${c.need} more before it can say "confident".
+      Paper trade ($10,000 per signal, close to open): ${c.live_fires ? (c.paper_usd >= 0 ? "+$" : "-$") + Math.abs(c.paper_usd).toFixed(2) : "$0 so far"}.</span></div>`).join("");
+  const me = s.monthend;
+  const meBadge = !me ? "" : me.side === "buy" ? `<span class="up">BUY FLOW${me.in_window ? " &middot; NOW" : ""}</span>` :
+                  me.side === "sell" ? `<span class="down">SELL FLOW${me.in_window ? " &middot; NOW" : ""}</span>` : `<span class="mid">NO CALL</span>`;
+  const meRow = !me ? "" : `<div style="margin-top:12px"><b>Month-end flow (last 3 days of the month)</b> ${meBadge}<br>
+      ${esc(me.text)}<br><span class="sub">Published pension-rebalancing effect; passed on 2002-2017 and again on 2017-2026,
+      and on SPY, QQQ, IWM and DIA. Holds 3 sessions (close to close), so it works inside normal market hours.</span></div>`;
+  return `<div class="card"><h2>Tested setups</h2>
+    ${s.active_text ? `<div class="key" style="margin:0 0 4px">&#x1F514; ${esc(s.active_text)}</div>` :
+      `<div class="sub">No overnight setup on right now. ${esc(s.last_result || "")}</div>`}
+    ${rows}
+    ${v.stock_setup ? `<div style="margin-top:12px"><b>${esc(v.symbol)} overnight bounce (tested on 20 big stocks, 2013-2026)</b>
+      ${v.stock_setup.calls.length ? `<span class="up">ON TONIGHT</span>` : `<span class="mid">OFF</span>`}<br>
+      ${v.stock_setup.calls.length ? v.stock_setup.calls.map(c => esc(c.text)).join("<br>") : esc(v.stock_setup.idle_text)}
+      <br><span class="sub">Scored as the next 9:30 open vs the 4:00 close, before costs. Earnings nights can swamp it.
+      Live record so far: ${v.stock_setup.live_calls ? v.stock_setup.live_right + "/" + v.stock_setup.live_calls + " opened higher" : "no live calls yet"}.</span></div>` : ""}
+    ${v.dipbuy ? (() => { const d = v.dipbuy, op = (d.open || []).find(o => o.sym === v.symbol); return `<div style="margin-top:12px">
+      <b>${esc(v.symbol)} multi-day dip-buy (published 2008 rule)</b> ${op ? `<span class="up">ON since ${esc(op.entry_date)}</span>` : `<span class="mid">OFF</span>`}
+      <span class="mid">CANDIDATE</span><br>
+      Fires when ${esc(v.symbol)} is above its 200-day average and RSI-2 drops under 5; ends at the first close back above the
+      5-day average (max 10 days). 2009-2026 it won <b>${d.win}%</b> of ${d.trades} trades vs ${d.base_win}% for random entries,
+      avg win +${d.avg_win_pct}%, avg loss ${d.avg_loss_pct}% over ~${Math.round(d.avg_days)} days (worst ${d.worst_pct}%). About once every 2-3 months.
+      <br><span class="sub">Replicated on 30 tickers it was never tuned on (all 30 beat random entries, 2009-17 and 2018-26).
+      STRONG tier (RSI-2 under 2, about a third of setups) did better on unseen data: ~+0.7% per trade vs +0.5%.
+      Panic filters and stop-losses made it worse in testing. Losses are bigger than wins, so a few bad trades can erase many good ones. Tracked live on 34 tickers.
+      Live: ${d.closed ? d.wins + "/" + d.closed + " won" : "no live trades yet"}.</span></div>`; })() : ""}
+    ${meRow}
+    ${v.open_probation ? `<div style="margin-top:12px"><b>Open-direction model (9:30 to 10:00), on live probation</b>
+      ${v.open_probation.earned ? `<span class="up">EARNED</span>` : `<span class="mid">HIDDEN</span>`}<br>
+      It makes a call before every open (when it is 55%+ sure) and gets graded at 10:00.
+      Live record: <b>${v.open_probation.calls ? v.open_probation.right + "/" + v.open_probation.calls + " right" : "no graded calls yet"}</b>;
+      ${v.open_probation.earned ? "it beat a coin flip live, so its calls are shown." : `${v.open_probation.need} more calls before it can earn a place.`}
+      ${(v.open_probation.last || []).filter(r => r.call !== "NONE").map(r => `<br><span class="sub">${esc(r.date)} ${esc(r.sym)}: called ${esc(r.call)}, ${r.right === "True" ? "right" : "wrong"}</span>`).join("")}
+      <br><span class="sub">Why on probation: in testing it was right 61-68% in 2025-2026 but only about 50% in 2018-2024.
+      ${esc(v.open_probation.rule)}</span></div>` : ""}
+    <p class="sub" style="margin:12px 0 0">The selloff setups are from the 4:00 close to the 9:30 open; from 9:30 to 4:00 they mostly disappear.
+      ${esc(s.rule)} The day-type label is the other result that passed every test. 40+ other ideas (calendar effects,
+      momentum, opening-range breakouts, 324 break rules, ICT levels, a 2-days-a-week model) did not.</p></div>`;
+}
+
+// ---------------------------------------------------------------- regime + gamma
+function regimeCard(v) {
+  const g = v.gamma, r = v.regime;
+  if (!g && !r) return "";
+  const bn = x => (x >= 0 ? "+" : "") + x.toFixed(1) + "B";
+  let h = `<div class="card"><h2>Market regime &amp; options gamma</h2>`;
+  if (g) h += `<div>${boldMoney(esc(g.text))}</div>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><div class="n ${g.regime === "negative" ? "down" : g.regime === "positive" ? "up" : ""}">${bn(g.total_bn)}</div><div class="d">Dealer gamma (per 1% move)</div></div>
+      ${g.flip ? `<div class="stat"><div class="n">${money(g.flip)}</div><div class="d">Gamma flip</div></div>` : ""}
+      ${g.pos_wall ? `<div class="stat"><div class="n">${money(g.pos_wall)}</div><div class="d">Gamma magnet (tends to pull/pin)</div></div>` : ""}
+      ${g.neg_wall ? `<div class="stat"><div class="n">${money(g.neg_wall)}</div><div class="d">Gamma accelerator (moves speed up)</div></div>` : ""}
+    </div>`;
+  if (r) {
+    const s = r.SPY.dist, q = r.QQQ.dist;
+    h += `<h3 class="mini">BIG-PICTURE MARKET</h3><div>${esc(r.summary)}</div>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><div class="n">${s.d25} / ${q.d25}</div><div class="d">Distribution days SPY / QQQ (25 sessions)</div></div>
+      <div class="stat"><div class="n">${r.top.score}</div><div class="d">Market-top risk (0-100): ${esc(r.top.zone)}</div></div>
+    </div>
+    ${r.top.why.length ? `<p class="sub" style="margin:10px 0 0">Why: ${esc(r.top.why.join("; "))}.</p>` : ""}`;
+  }
+  const t = v.gex_track;
+  h += `<p class="sub" style="margin:12px 0 0">Gamma comes from today's option open interest and can't be backtested
+    (no free history). The bot logs it every morning and grades it at the close${t ? ": so far " +
+    Object.entries(t).map(([k, x]) => `${k} days moved ${x.range_atr}x ATR (${x.n} days)`).join(", ") : ""}.</p></div>`;
+  return h;
+}
+
+// ---------------------------------------------------------------- risk tools
+let riskState = null;
+const fv = JSON.parse(localStorage.getItem("fv") || "{}");   // remembered form values
+
+async function loadRisk() {
+  try { riskState = await (await fetch("/api/risk")).json(); } catch (e) {}
+}
+async function postRisk(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) { toast(j.error || "Couldn't save"); return false; }
+  riskState = j; render(); return true;
+}
+const usd = x => (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString(undefined, { maximumFractionDigits: 0 });
+
+function riskCard(v) {
+  if (!riskState) return "";
+  const b = riskState.breaker, s = b.settings, d = riskState.digest;
+  const cls = b.status === "HALTED" ? "halt" : b.status === "COOLDOWN" ? "cool" : "ok";
+  const head = b.status === "HALTED" ? "&#x26D4; Stop trading" : b.status === "COOLDOWN" ? "&#x23F8; Take a break" : "&#x2705; OK to trade";
+  const y = d.you;
+  return `<div class="card" id="riskcard"><h2>Your risk</h2>
+    <div class="gate ${cls}">${head}
+      <span class="sub">${b.reasons.length ? esc(b.reasons.join(" ")) :
+        `You can lose ${usd(b.room_today)} more today before your ${s.max_daily_loss_pct}% daily limit.`}</span></div>
+    <div class="stats">
+      <div class="stat"><div class="n ${b.day_pnl < 0 ? "down" : b.day_pnl > 0 ? "up" : ""}">${usd(b.day_pnl)}</div><div class="d">Today</div></div>
+      <div class="stat"><div class="n ${b.week_pnl < 0 ? "down" : b.week_pnl > 0 ? "up" : ""}">${usd(b.week_pnl)}</div><div class="d">This week</div></div>
+      <div class="stat"><div class="n">${usd(b.risk_per_trade)}</div><div class="d">Max risk per trade (${s.risk_pct}%)</div></div>
+    </div>
+
+    <h3 class="mini">POSITION SIZE</h3>
+    <div class="fgrid">
+      <label>Setup<select id="ps_side">
+        <option value="long">Long: break above</option><option value="short">Short: break below</option></select></label>
+      <label>Entry<input id="ps_entry" type="number" step="0.01" inputmode="decimal"></label>
+      <label>Stop<input id="ps_stop" type="number" step="0.01" inputmode="decimal"></label>
+    </div>
+    <div class="out" id="ps_out"></div>
+
+    <h3 class="mini">LOG A TRADE YOU TOOK</h3>
+    <div class="fgrid">
+      <label>Ticker<input id="j_sym" value="${esc(v.symbol)}" maxlength="12"></label>
+      <label>Side<select id="j_side"><option value="long">Long</option><option value="short">Short</option></select></label>
+      <label>Shares<input id="j_sh" type="number" step="any" inputmode="decimal"></label>
+      <label>Entry<input id="j_en" type="number" step="0.01" inputmode="decimal"></label>
+      <label>Exit<input id="j_ex" type="number" step="0.01" inputmode="decimal"></label>
+      <label>Stop (optional)<input id="j_st" type="number" step="0.01" inputmode="decimal"></label>
+    </div>
+    <button class="btn" id="j_add" style="margin-top:10px;width:100%">Save trade</button>
+    ${riskState.journal.slice(0, 8).map(t => `<div class="tr"><span>${esc(t.when.slice(5, 16).replace("T", " "))} · ${esc(t.symbol)}
+      ${t.side} ${t.shares} @ ${money(t.entry)} &#x2192; ${money(t.exit)}</span>
+      <span><b class="${t.pnl < 0 ? "down" : "up"}">${usd(t.pnl)}</b>${t.r != null ? ` (${t.r}R)` : ""}
+      <button data-del="${t.id}" title="Delete">&#x2715;</button></span></div>`).join("")}
+
+    <h3 class="mini">THIS WEEK</h3>
+    <div>${y.n ? `${y.n} trades, ${y.win_rate}% winners, ${usd(y.pnl)}${y.avg_r != null ? `, average ${y.avg_r}R per trade` : ""}.`
+      : "No trades logged this week."}
+      ${d.levels && d.levels.sessions ? ` Bot's levels: breakouts held ${d.levels.breakout_held}/${d.levels.breakout_hit}, breakdowns held ${d.levels.breakdown_held}/${d.levels.breakdown_hit}.` : ""}</div>
+    ${d.tips.map(t => `<div class="sub" style="margin-top:6px">&#x2022; ${esc(t)}</div>`).join("")}
+
+    <details><summary>Limits &amp; account settings</summary>
+      <div class="fgrid">
+        <label>Account size ($)<input id="s_account" type="number" value="${s.account}"></label>
+        <label>Risk per trade (%)<input id="s_risk_pct" type="number" step="0.1" value="${s.risk_pct}"></label>
+        <label>Daily loss limit (%)<input id="s_max_daily_loss_pct" type="number" step="0.1" value="${s.max_daily_loss_pct}"></label>
+        <label>Losses in a row → break<input id="s_losing_streak_n" type="number" value="${s.losing_streak_n}"></label>
+        <label>Weekly limit (%)<input id="s_weekly_drawdown_pct" type="number" step="0.1" value="${s.weekly_drawdown_pct}"></label>
+        <label>Monthly limit (%)<input id="s_monthly_drawdown_pct" type="number" step="0.1" value="${s.monthly_drawdown_pct}"></label>
+      </div>
+      <button class="btn ghost" id="s_save" style="margin-top:10px;width:100%">Save settings</button>
+    </details>
+    <p class="sub" style="margin:12px 0 0">The bot never places trades. The journal is only what you type in here.</p>
+  </div>`;
+}
+
+function wireRisk(v) {
+  if (!riskState || !$("#riskcard")) return;
+  const lv = tag => (v.levels.find(l => l.tag === tag) || {}).price;
+  const atr = v.atr || 1;
+  const card = $("#riskcard");
+  // restore remembered values (journal fields + sizer edits for this symbol)
+  card.querySelectorAll("input,select").forEach(el => {
+    const k = el.id.startsWith("ps_") ? el.id + "_" + v.symbol : el.id;
+    if (fv[k] !== undefined && !el.id.startsWith("s_")) el.value = fv[k];
+    el.addEventListener("input", () => {
+      fv[k] = el.value; localStorage.setItem("fv", JSON.stringify(fv));
+      if (el.id === "ps_side") { delete fv["ps_entry_" + v.symbol]; delete fv["ps_stop_" + v.symbol]; setDefaults(); }
+      size();
+    });
+  });
+  function setDefaults() {
+    const long = $("#ps_side").value === "long";
+    const e = long ? lv("Breakout level") : lv("Breakdown level");
+    if (e && fv["ps_entry_" + v.symbol] === undefined) $("#ps_entry").value = e.toFixed(2);
+    if (e && fv["ps_stop_" + v.symbol] === undefined) $("#ps_stop").value = (long ? e - 0.25 * atr : e + 0.25 * atr).toFixed(2);
+  }
+  function size() {
+    const s = riskState.breaker.settings, long = $("#ps_side").value === "long";
+    const e = +$("#ps_entry").value, st = +$("#ps_stop").value, out = $("#ps_out");
+    if (!e || !st || e === st || (long ? st >= e : st <= e)) {
+      out.innerHTML = `<span class="sub">Enter an entry and a stop ${long ? "below" : "above"} it.</span>`; return; }
+    const per = Math.abs(e - st), budget = s.account * s.risk_pct / 100;
+    const sh = Math.floor(budget / per), cost = sh * e;
+    const lvls = v.levels.map(l => l.price).filter(p => long ? p > e + per * 0.3 : p < e - per * 0.3).sort((a, b) => long ? a - b : b - a);
+    const tgt = lvls[0];
+    const blocked = riskState.breaker.status !== "TRADING_ALLOWED";
+    out.innerHTML = `${blocked ? `<div class="down" style="margin-bottom:6px"><b>Your loss limit is hit: no new trades.</b></div>` : ""}
+      <b>${sh} shares</b> (${usd(cost)} position). If the stop at ${money(st)} hits you lose about <b>${usd(sh * per)}</b>.
+      ${cost > s.account ? `<div class="sub">That's more than your account: it would need margin. Use fewer shares.</div>` : ""}
+      ${tgt ? `<div class="sub" style="margin-top:6px">Next level ${long ? "up" : "down"}: ${money(tgt)} = ${(Math.abs(tgt - e) / per).toFixed(1)}R
+        (${usd(sh * Math.abs(tgt - e))}).${Math.abs(tgt - e) / per < 1 ? " Less than 1R: the reward is smaller than the risk." : ""}</div>` : ""}
+      <div class="sub" style="margin-top:6px">Default stop = 0.25 ATR back through the level: if price falls back there, the break failed.</div>`;
+  }
+  setDefaults(); size();
+  $("#j_add").onclick = async () => {
+    const val = id => $("#" + id).value;
+    const ok = await postRisk("/api/journal", { symbol: val("j_sym"), side: val("j_side"), shares: val("j_sh"),
+      entry: val("j_en"), exit: val("j_ex"), stop: val("j_st") || null });
+    if (ok) { ["j_sh", "j_en", "j_ex", "j_st"].forEach(k => delete fv[k]); localStorage.setItem("fv", JSON.stringify(fv)); render(); toast("Trade saved"); }
+  };
+  card.querySelectorAll("[data-del]").forEach(bt => bt.onclick = () => {
+    if (confirm("Delete this trade from your journal?")) postRisk("/api/journal/delete", { id: +bt.dataset.del });
+  });
+  $("#s_save").onclick = async () => {
+    const body = {};
+    card.querySelectorAll("[id^=s_]").forEach(el => { if (el.tagName === "INPUT") body[el.id.slice(2)] = +el.value; });
+    if (await postRisk("/api/risk/settings", body)) toast("Settings saved");
+  };
+}
+
+
+// ---------- TradingView chart + ticker tape ----------
+const TVX = {SPY:"AMEX:SPY",QQQ:"NASDAQ:QQQ",IWM:"AMEX:IWM",DIA:"AMEX:DIA",NVDA:"NASDAQ:NVDA",TSLA:"NASDAQ:TSLA",AAPL:"NASDAQ:AAPL",
+  MSFT:"NASDAQ:MSFT",AMZN:"NASDAQ:AMZN",META:"NASDAQ:META",GOOGL:"NASDAQ:GOOGL",AMD:"NASDAQ:AMD",NFLX:"NASDAQ:NFLX",TLT:"NASDAQ:TLT",
+  UPRO:"AMEX:UPRO",TQQQ:"NASDAQ:TQQQ",TMF:"AMEX:TMF",SPX:"SP:SPX","^GSPC":"SP:SPX","^VIX":"TVC:VIX",VIX:"TVC:VIX"};
+const tvSym = (s) => TVX[s] || s;
+let tvLoaded = null, tvState = {sym: null, ivl: localStorage.getItem("ivl") || "5"};
+function loadTv() {
+  if (!tvLoaded) tvLoaded = new Promise((ok, bad) => { const sc = document.createElement("script");
+    sc.src = "https://s3.tradingview.com/tv.js"; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); });
+  return tvLoaded;
+}
+async function tvChart(sym, force) {
+  if (!sym || (tvState.sym === sym && !force)) return;
+  tvState.sym = sym;
+  $("#tvsym").textContent = sym;
+  document.querySelectorAll("#ivl button").forEach(b => b.classList.toggle("on", b.dataset.i === tvState.ivl));
+  const box = $("#tvbox"); box.innerHTML = `<div class="loading"><div class="spinner"></div>Loading chart…</div>`;
+  try { await loadTv(); } catch (e) { box.innerHTML = `<div class="empty">Chart couldn't load (no internet to TradingView?).</div>`; return; }
+  box.innerHTML = `<div id="tv_${Date.now()}" style="height:100%"></div>`;
+  const cs = getComputedStyle(document.documentElement), C = (k) => cs.getPropertyValue(k).trim();
+  const up = C("--up"), dn = C("--down"), acc = C("--c");
+  new TradingView.widget({autosize: true, symbol: tvSym(sym), interval: tvState.ivl, timezone: "America/New_York", theme: "dark",
+    style: "1", locale: "en", toolbar_bg: "#000000", enable_publishing: false, allow_symbol_change: true, hide_side_toolbar: false,
+    withdateranges: true, details: false, studies: ["VWAP@tv-basicstudies", "Volume@tv-basicstudies"],
+    backgroundColor: "#000000", gridColor: "rgba(120,150,200,0.035)", container_id: box.firstChild.id,
+    overrides: {"paneProperties.background": "#000000", "paneProperties.backgroundType": "solid",
+      "paneProperties.vertGridProperties.color": "rgba(120,150,200,0.035)", "paneProperties.horzGridProperties.color": "rgba(120,150,200,0.035)",
+      "scalesProperties.textColor": "#5d6a80", "scalesProperties.lineColor": "rgba(120,200,255,0.15)",
+      "mainSeriesProperties.candleStyle.upColor": up, "mainSeriesProperties.candleStyle.downColor": dn,
+      "mainSeriesProperties.candleStyle.borderUpColor": up, "mainSeriesProperties.candleStyle.borderDownColor": dn,
+      "mainSeriesProperties.candleStyle.wickUpColor": up, "mainSeriesProperties.candleStyle.wickDownColor": dn},
+    studies_overrides: {"volume.volume.color.0": dn + "66", "volume.volume.color.1": up + "66", "vwap.VWAP.color": acc}});
+}
+document.querySelectorAll("#ivl button").forEach(b => b.onclick = () => { tvState.ivl = b.dataset.i; localStorage.setItem("ivl", b.dataset.i);
+  document.querySelectorAll("#ivl button").forEach(x => x.classList.toggle("on", x.dataset.i === tvState.ivl)); chartFor(current, true); });
+function tape() {
+  const syms = [...new Set(["SPY", "QQQ", "NVDA", ...(state ? state.tickers : []), "TSLA", "AAPL", "UPRO", "TQQQ", "TMF"])];
+  const el = $("#tape"); el.innerHTML = `<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>`;
+  const sc = document.createElement("script"); sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js"; sc.async = true;
+  sc.textContent = JSON.stringify({symbols: [...syms.map(s => ({proName: tvSym(s), title: s})), {proName: "TVC:VIX", title: "VIX"}, {proName: "BITSTAMP:BTCUSD", title: "BTC"}],
+    showSymbolLogo: true, colorTheme: "dark", isTransparent: true, displayMode: "adaptive", locale: "en"});
+  el.firstChild.appendChild(sc);
+}
+
+// ---------- Options chain ----------
+let optState = {sym: null, exp: null, data: null, t: 0};
+const fmt = (x, d = 2) => x == null ? "–" : Number(x).toFixed(d);
+const kfmt = (x) => x == null ? "–" : x >= 1e6 ? (x / 1e6).toFixed(1) + "M" : x >= 1e3 ? (x / 1e3).toFixed(1) + "k" : String(x);
+async function loadOptions(sym, exp, force) {
+  if (!sym) return;
+  const fresh = optState.sym === sym && optState.exp === exp && Date.now() - optState.t < 60000;
+  if (fresh && !force) return;
+  const card = $("#optcard");
+  if (optState.sym !== sym) card.innerHTML = `<h2>Options · ${esc(sym)}</h2><div class="loading"><div class="spinner"></div>Loading chain…</div>`;
+  try {
+    const r = await fetch(`/api/options?symbol=${encodeURIComponent(sym)}${exp ? "&exp=" + exp : ""}`);
+    const v = await r.json(); if (v.error) throw new Error(v.error);
+    optState = {sym, exp: v.exp, data: v, t: Date.now()}; renderOptions();
+  } catch (e) { card.innerHTML = `<h2>Options · ${esc(sym)}</h2><div class="empty">${esc(e.message)}</div>`; optState = {sym, exp, data: null, t: Date.now()}; }
+}
+function renderOptions() {
+  const v = optState.data; if (!v) return;
+  const mx = Math.max(1, ...v.rows.flatMap(r => [r.c?.vol || 0, r.p?.vol || 0]));
+  const cell = (o, f, d) => o ? (f === "vol" || f === "oi" ? kfmt(o[f]) : fmt(o[f], d)) : "–";
+  const hot = (o) => o && o.vol > 500 && o.vol > o.oi ? ` <span class="hot" title="volume above open interest: new positions today">&#9679;</span>` : "";
+  $("#optcard").innerHTML = `<h2>Options · ${esc(v.symbol)} <span class="sub" style="letter-spacing:0;text-transform:none">· delayed quotes, as of ${esc(v.asof)}${v.quotes_live ? "" : " · market closed: last prices shown"}</span></h2>
+    <div class="pills">${v.exps.map(e => `<button data-e="${e}" class="${e === v.exp ? "on" : ""}">${new Date(e + "T12:00").toLocaleDateString(undefined, {month: "short", day: "numeric"})}</button>`).join("")}</div>
+    <div class="kpis">
+      <div class="kpi"><div class="n">±${money(v.move)}</div><div class="d">expected move by ${esc(v.exp)} (ATM straddle, ${fmt(v.move_pct, 1)}%)</div></div>
+      <div class="kpi"><div class="n">${money(v.spot - v.move)} – ${money(v.spot + v.move)}</div><div class="d">implied range</div></div>
+      <div class="kpi"><div class="n ${v.pc_vol > 1 ? "down" : "up"}">${fmt(v.pc_vol)}</div><div class="d">put/call volume (${kfmt(v.put_vol)} / ${kfmt(v.call_vol)})</div></div>
+      <div class="kpi"><div class="n">${fmt(v.pc_oi)}</div><div class="d">put/call open interest</div></div>
+    </div>
+    <div class="owrap"><table class="ot"><thead><tr><th>Vol</th><th>OI</th><th>IV</th><th>Bid</th><th>Ask</th><th style="text-align:center">Calls · Strike · Puts</th><th>Bid</th><th>Ask</th><th>IV</th><th>OI</th><th>Vol</th></tr></thead><tbody>
+    ${v.rows.map((r, i) => { const ci = r.strike < v.spot ? "itm" : "", pi = r.strike > v.spot ? "pitm" : "";
+      return `<tr class="${r.strike === v.atm ? "atm" : ""}" style="animation-delay:${i * 18}ms">
+      <td class="${ci}">${cell(r.c, "vol")}${hot(r.c)}<span class="vb" style="width:${100 * (r.c?.vol || 0) / mx}%"></span></td><td class="${ci}">${cell(r.c, "oi")}</td><td class="${ci}">${cell(r.c, "iv", 1)}</td>
+      <td class="${ci}">${cell(r.c, "bid")}</td><td class="${ci}">${cell(r.c, "ask")}</td><td class="k">${fmt(r.strike)}</td>
+      <td class="${pi}">${cell(r.p, "bid")}</td><td class="${pi}">${cell(r.p, "ask")}</td><td class="${pi}">${cell(r.p, "iv", 1)}</td><td class="${pi}">${cell(r.p, "oi")}</td>
+      <td class="${pi}">${cell(r.p, "vol")}${hot(r.p)}<span class="vb" style="width:${100 * (r.p?.vol || 0) / mx}%"></span></td></tr>`; }).join("")}
+    </tbody></table></div>
+    <div class="sub" style="margin-top:8px">Green = calls in the money, red = puts in the money, highlighted row = at the money. &#9679; = volume above open interest (fresh positioning). Information only: in testing, buying options on these signals lost money at real bid/ask prices (rounds 33-65).</div>`;
+  $("#optcard").querySelectorAll("[data-e]").forEach(b => b.onclick = () => loadOptions(optState.sym, b.dataset.e, true));
+}
+
+// ---------- 3x paper account ----------
+function spark(pts, color, log) {
+  if (!pts || pts.length < 2) return "";
+  const ys = pts.map(p => log ? Math.log(p[1]) : p[1]), lo = Math.min(...ys), hi = Math.max(...ys), W = 600, H = 90;
+  const xy = ys.map((y, i) => [i / (ys.length - 1) * W, H - 6 - (hi === lo ? .5 : (y - lo) / (hi - lo)) * (H - 12)]);
+  const d = xy.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const id = "g" + Math.random().toString(36).slice(2);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L ${W} ${H} L 0 ${H} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" vector-effect="non-scaling-stroke"
+    style="stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.6s ease forwards"/></svg>`;
+}
+const SK = {"overnight bounce": "night", "dip-buy": "dip", "month-end (stocks)": "me", "pre-holiday": "hol", "bond month-end": "bond"};
+async function load3x() {
+  try {
+    const v = await (await fetch("/api/3x", {cache: "no-store"})).json();
+    const chg = v.balance / v.start - 1, cls = chg >= 0 ? "up" : "down";
+    const live = v.curve && v.curve.length > 1 ? spark(v.curve, chg >= 0 ? "#2ee59d" : "#ff5c7a")
+      : `<div class="sub" style="padding:18px 0">Live tracking started ${esc(v.live_start)}. The curve appears after the first closed trade.</div>`;
+    const last = v.tested && v.tested.length ? v.tested[v.tested.length - 1][1] : null;
+    $("#p3xcard").innerHTML = `<h2>3x paper account <span class="badge">PAPER · fake money</span></h2>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+        <div><div class="big">${money(v.balance)}</div><div class="${cls}">${chg >= 0 ? "+" : ""}${(100 * chg).toFixed(2)}% since ${esc(v.live_start)} · ${v.trades} trades, ${v.wins} up</div></div>
+        <div style="text-align:right" class="sub">started at ${money(v.start)}</div></div>
+      ${live}
+      ${v.open && v.open.length ? `<div class="sub" style="margin:6px 0 4px">Holding now</div><div class="chips">${v.open.map(o => `<span class="chip">${esc(o.inst)} · ${esc(o.setup)} · until ${esc(o.until)}</span>`).join("")}</div>`
+        : `<div class="sub" style="margin-top:4px">Holding now: cash. Heads-ups arrive at 3:50 pm (12:50 on early-close days).</div>`}
+      ${v.log && v.log.length ? `<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px"><tr class="sub"><td>Setup</td><td>Fund</td><td>In → out</td><td style="text-align:right">Move</td></tr>
+        ${v.log.slice(0, 15).map(t => `<tr style="border-top:1px solid rgba(255,255,255,.05)"><td><span class="badge b-${SK[t.setup] || "night"}">${esc(t.setup)}</span></td><td>${esc(t.inst)}</td>
+        <td class="sub">${esc(t.in)} → ${esc(t.out)}</td><td style="text-align:right" class="${t.ret_pct >= 0 ? "up" : "down"}">${t.ret_pct >= 0 ? "+" : ""}${t.ret_pct.toFixed(2)}%</td></tr>`).join("")}</table>` : ""}
+      ${last ? `<div class="sub" style="margin:14px 0 2px">Tested 2013–26 with real prices: $300 → ${money(last)} (log scale), worst drop −29%</div>${spark(v.tested, "#7c8cff", true)}` : ""}
+      <div class="sub" style="margin-top:6px">Setups: overnight bounce, dip-buy, month-end, pre-holiday, bond month-end. Live CANDIDATE: a good live record is what would make it trustworthy. Not financial advice.</div>`;
+    $("#mini3x").innerHTML = `<h2>3x account</h2><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big" style="font-size:24px">${money(v.balance)}</span>
+      <span class="${cls} mono">${chg >= 0 ? "+" : ""}${(100 * chg).toFixed(2)}%</span></div>
+      <div style="margin-top:6px">${v.open && v.open.length ? `<div class="chips">${v.open.map(o => `<span class="chip live">${esc(o.inst)} · ${esc(o.setup)}</span>`).join("")}</div>` : `<span class="sub" style="font-size:12.5px">Holding: cash · ${v.trades} trades so far</span>`}</div>`;
+  } catch (e) { $("#p3xcard").innerHTML = `<h2>3x paper account</h2><div class="empty">Couldn't load.</div>`; }
+}
+
+
+// ---------- HUD: theme, clock, boot ----------
+const THEME = () => (localStorage.getItem("theme") || "vector").replace("jarvis", "vector");
+function setTheme(t, rechart) {
+  document.documentElement.dataset.theme = t === "vector" ? "" : t; localStorage.setItem("theme", t);
+  document.querySelectorAll("#themes button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  if (rechart && tvState.sym) tvChart(tvState.sym, true);
+  if (rechart && vc.chart) vChart(current, "theme");
+  if (render.v) { renderRails(render.v, true); }
+}
+document.querySelectorAll("#themes button").forEach(b => b.onclick = () => setTheme(b.dataset.t, true));
+setTheme(THEME(), false);
+const etParts = () => Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour12: false, weekday: "short",
+  hour: "2-digit", minute: "2-digit", second: "2-digit"}).formatToParts(new Date()).map(p => [p.type, p.value]));
+function sessionInfo() {
+  const p = etParts(), h = +p.hour % 24, m = +p.minute, sec = +p.second, t = h * 3600 + m * 60 + sec, wd = p.weekday;
+  const wkday = !["Sat", "Sun"].includes(wd), O = 9.5 * 3600, Cl = 16 * 3600;
+  const hms = (x) => { x = Math.max(0, x); return `${String(Math.floor(x / 3600)).padStart(2, "0")}:${String(Math.floor(x % 3600 / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`; };
+  let label, left, pct = 0;
+  if (wkday && t >= O && t < Cl) { label = "CLOSES IN"; left = Cl - t; pct = (t - O) / (Cl - O); }
+  else { let add = 0; if (!wkday || t >= Cl) { const days = {Fri: 3, Sat: 2, Sun: 1}[wd] ?? 1; add = (wd === "Sat" || wd === "Sun") ? days : (wd === "Fri" && t >= Cl ? 3 : 1); }
+    label = "OPENS IN"; left = (add ? add * 86400 - t + O : O - t); }
+  return {clock: `${p.hour}:${p.minute}:${p.second}`, wd, label, left: hms(left), pct};
+}
+function tick() {
+  const si = sessionInfo();
+  $("#clock").innerHTML = `<b>${si.clock}</b><br><span>${si.wd.toUpperCase()} · ET</span>`;
+  const el = $("#sess"); if (!el) return;
+  const v = render.v, ev = v && v.events ? v.events.slice(0, 3) : [];
+  if (!el.dataset.built) { el.dataset.built = 1; el.innerHTML = `<h2>Session</h2><div id="sessbody"></div><div id="sessev"></div>`; }
+  $("#sessbody").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sub" style="font-family:var(--hud);font-size:10px;letter-spacing:.18em">${si.label}</span>
+    <span class="mono" style="font-size:22px;font-weight:700;color:var(--c);text-shadow:var(--glow)">${si.left}</span></div>
+    <div style="height:4px;background:rgba(255,255,255,.06);border-radius:2px;margin:8px 0 4px;overflow:hidden"><div style="height:100%;width:${(100 * si.pct).toFixed(1)}%;background:var(--c);box-shadow:var(--glow)"></div></div>
+    <div class="sub" style="font-size:12px">${esc(state ? state.market : "")} · regular hours 9:30–16:00 ET</div>`;
+  if (tick.evKey !== JSON.stringify(ev)) { tick.evKey = JSON.stringify(ev);
+    $("#sessev").innerHTML = ev.length ? `<div class="sub" style="margin-top:8px;font-family:var(--hud);font-size:9.5px;letter-spacing:.18em">UPCOMING EVENTS</div>` +
+      ev.map(e => `<div style="display:flex;gap:8px;font-size:12.5px;margin-top:4px"><span class="mono sub" style="white-space:nowrap">${esc(e.when)}</span><span>${esc(e.title)} <span class="badge" style="color:${e.impact === "High" ? "var(--down)" : "var(--warn)"}">${esc(e.impact)}</span></span></div>`).join("") : ""; }
+}
+setInterval(tick, 1000);
+(function boot() {
+  const b = $("#boot");
+  if (sessionStorage.getItem("booted")) { b.remove(); return; }
+  const lines = ["INITIALIZING HUD", "LINKING MARKET FEEDS", "LOADING LEVELS ENGINE", "CALIBRATING CONFLUENCES", "ALL SYSTEMS ONLINE"];
+  let i = 0; const ln = $("#bootln");
+  const step = () => { if (i < lines.length) { ln.textContent = "> " + lines[i++]; setTimeout(step, 320); }
+    else { b.classList.add("done"); sessionStorage.setItem("booted", 1); setTimeout(() => b.remove(), 700); } };
+  step();
+})();
+
+// ---------- HUD: side rails ----------
+function mini(pts, up) {
+  if (!pts || pts.length < 2) return "";
+  const lo = Math.min(...pts), hi = Math.max(...pts), W = 64, H = 20;
+  const d = pts.map((y, i) => `${i ? "L" : "M"}${(i / (pts.length - 1) * W).toFixed(1)} ${(H - 2 - (hi === lo ? .5 : (y - lo) / (hi - lo)) * (H - 4)).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="${up ? "var(--up)" : "var(--down)"}" stroke-width="1.4"/></svg>`;
+}
+const pct = (x) => x == null ? "–" : (x >= 0 ? "+" : "") + x.toFixed(2) + "%";
+const px = (x) => x == null ? "–" : x >= 1000 ? x.toLocaleString(undefined, {maximumFractionDigits: 1}) : x.toFixed(x < 10 ? 3 : 2);
+async function loadPulse() {
+  try {
+    const v = await (await fetch("/api/pulse", {cache: "no-store"})).json();
+    const row = (x) => `<tr data-s="${esc(x.sym)}"><td><span class="s">${esc(x.sym.replace("^", "").replace("=F", "").replace("-USD", "").replace("=X", ""))}</span><span class="nm">${esc(x.name)}</span></td>
+      <td>${mini(x.spark, (x.chg || 0) >= 0)}</td><td class="r mono">${px(x.last)}<br><span class="${(x.chg || 0) >= 0 ? "up" : "down"}" style="font-size:11.5px">${pct(x.chg)}</span></td></tr>`;
+    $("#watch").innerHTML = `<h2>Watchlist</h2><table class="wl">${v.watch.map(row).join("")}</table><div class="sub" style="font-size:11px;margin-top:4px">tap a row to load it · ${esc(v.asof)}</div>`;
+    $("#macro").innerHTML = `<h2>Macro</h2><table class="wl">${v.macro.map(row).join("")}</table>`;
+    $("#watch").querySelectorAll("tr[data-s]").forEach(r => r.onclick = () => loadSymbol(r.dataset.s));
+    const heat = (c) => { const a = Math.min(1, Math.abs(c || 0) / 2); return (c || 0) >= 0 ? `rgba(33,243,160,${.08 + .4 * a})` : `rgba(255,59,107,${.08 + .4 * a})`; };
+    $("#sectors").innerHTML = `<h2>Sectors</h2><div class="heat">${[...v.sectors].sort((a, b) => (b.chg || 0) - (a.chg || 0)).map((x, i) =>
+      `<div style="background:${heat(x.chg)};animation-delay:${i * 30}ms"><b>${pct(x.chg)}</b>${esc(x.name)}</div>`).join("")}</div>`;
+  } catch (e) {}
+}
+function gauge(p, conf) {
+  const r = 38, C = 2 * Math.PI * r, f = Math.max(0, Math.min(1, p / 100));
+  const col = p >= 55 ? "var(--up)" : p <= 45 ? "var(--down)" : "var(--c)";
+  return `<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="7"/>
+    <circle class="ring" cx="46" cy="46" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" transform="rotate(-90 46 46)"
+      stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - f)}" style="filter:drop-shadow(0 0 5px ${col})"/>
+    <circle cx="46" cy="46" r="28" fill="none" stroke="var(--line)" stroke-dasharray="2 4"/>
+    <text x="46" y="44" text-anchor="middle" fill="var(--text)" font-family="Orbitron" font-size="17" font-weight="900">${Math.round(p)}%</text>
+    <text x="46" y="58" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">P(UP)</text></svg>`;
+}
+function renderRails(v, force) {
+  const key = v.symbol + "|" + v.built_iso + "|" + THEME();
+  if (!force && renderRails.key === key) return; renderRails.key = key;
+  $("#biascard").innerHTML = `<h2>Bias · ${esc(v.symbol)}</h2><div class="gauge">${gauge(v.p_up ?? 50)}
+    <div><div style="font-family:var(--hud);font-size:13px;letter-spacing:.08em;color:${v.mood === "up" ? "var(--up)" : v.mood === "down" ? "var(--down)" : "var(--c)"}">${esc(v.mood_label)}</div>
+    <div class="sub" style="font-size:12.5px;margin-top:4px">Range <span class="mono" style="color:var(--text)">${money(v.expected_range[0])}–${money(v.expected_range[1])}</span></div>
+    <div class="sub" style="font-size:12.5px">Line in the sand <span class="mono" style="color:var(--c)">${money(v.key_level.price)}</span></div>
+    ${v.atr ? `<div class="sub" style="font-size:12.5px">ATR(14) <span class="mono" style="color:var(--text)">${money(v.atr)}</span></div>` : ""}</div></div>
+    <div class="sub" style="font-size:11.5px;margin-top:6px">Direction calls tested ~51% right: treat the gauge as a lean, not a signal.</div>`;
+  setTimeout(() => document.querySelectorAll("#biascard .ring").forEach(c => c.style.strokeDashoffset = c.dataset.off), 60);
+  const z = v.zones || [];
+  $("#zonecard").innerHTML = `<h2>Confluence zones</h2>${z.length ? z.map((q, i) => { const lvl = Math.max(1, Math.min(10, Math.round(q.score)));
+    return `<div class="zone" style="animation-delay:${i * 45}ms"><span class="zp ${q.price >= v.price ? "down" : "up"}">${money(q.price)}</span>
+      <span class="seg">${Array.from({length: 10}, (_, k) => `<i class="${k < lvl ? "on" : ""}"></i>`).join("")}</span>
+      <span class="zd">${q.dist_pct >= 0 ? "+" : ""}${q.dist_pct.toFixed(2)}%</span>
+      <div class="chips">${q.factors.slice(0, 6).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div></div>`; }).join("")
+    : `<div class="sub">No zones yet.</div>`}<div class="sub" style="font-size:11.5px;margin-top:6px">Ranked by how many independent levels stack at one price (red = above price, green = below). In testing, stacked levels mark where price reacts, not which way it goes.</div>`;
+  const vp = v.vprofile;
+  if (vp && vp.price && vp.price.length) {
+    const n = vp.price.length, H = 360, rowH = H / n, mx = Math.max(...vp.vol), lo = vp.price[0], hi = vp.price[n - 1], W = 300, L = 54;
+    const y = (p) => Math.max(0, Math.min(H - rowH, H - (p - lo) / (hi - lo) * (H - rowH) - rowH));
+    const bars = vp.price.map((p, i) => { const w = (W - L - 8) * vp.vol[i] / mx, inVA = p >= vp.val && p <= vp.vah, poc = Math.abs(p - vp.poc) < 1e-6;
+      return `<rect x="${L}" y="${y(p).toFixed(1)}" height="${Math.max(1, rowH - 1).toFixed(1)}" width="0" data-w="${w.toFixed(1)}" fill="${poc ? "var(--warn)" : inVA ? "var(--c)" : "var(--c2)"}" fill-opacity="${poc ? .95 : inVA ? .55 : .25}"/>`; }).join("");
+    const stp = (hi - lo) / Math.max(1, n - 1), line = (p, col, lab, dash) => p < lo - stp || p > hi + stp ? "" : `<line x1="${L}" x2="${W}" y1="${(y(p) + rowH / 2).toFixed(1)}" y2="${(y(p) + rowH / 2).toFixed(1)}" stroke="${col}" stroke-width="1.2" ${dash ? 'stroke-dasharray="4 3"' : ""}/>
+      <text x="${L - 4}" y="${(y(p) + rowH / 2 + 3).toFixed(1)}" text-anchor="end" fill="${col}" font-family="JetBrains Mono" font-size="9.5">${lab}</text>`;
+    const zl = (v.zones || []).slice(0, 5).map(q => q.price >= lo && q.price <= hi ? `<circle cx="${W - 5}" cy="${(y(q.price) + rowH / 2).toFixed(1)}" r="3" fill="var(--c3)"/>` : "").join("");
+    $("#vpcard").innerHTML = `<h2>Volume profile · ${vp.days}d</h2><svg viewBox="0 0 ${W} ${H}">${bars}
+      ${line(vp.vah, "var(--c)", "VAH", true)}${line(vp.val, "var(--c)", "VAL", true)}${line(vp.poc, "var(--warn)", "POC", false)}${line(v.price, "var(--text)", "NOW", false)}${zl}</svg>
+      <div class="kpis"><div class="kpi"><div class="n" style="color:var(--warn)">${money(vp.poc)}</div><div class="d">POC · most traded</div></div>
+      <div class="kpi"><div class="n">${money(vp.val)}–${money(vp.vah)}</div><div class="d">value area (70% of volume)</div></div></div>
+      <div class="sub" style="font-size:11.5px">Regular-hours volume by price over the last ${vp.days} sessions. Dots = top confluence zones.</div>`;
+    setTimeout(() => document.querySelectorAll("#vpcard rect").forEach(r => r.setAttribute("width", r.dataset.w)), 60);
+  } else $("#vpcard").innerHTML = `<h2>Volume profile</h2><div class="sub">No intraday volume yet.</div>`;
+}
+function readout(v) {
+  const txt = `SYS> ${v.symbol} ${money(v.price)} ${v.change_pct >= 0 ? "+" : ""}${v.change_pct.toFixed(2)}% · ${String(v.mood_label).toUpperCase()} · ZONES ${(v.zones || []).length}`;
+  const el = $("#readout"); clearInterval(readout.h); let i = 0;
+  readout.h = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(readout.h); }, 14);
+}
+
+
+
+// ---------- Decision board: evidence, triggers, your own graded call ----------
+const etNow = () => new Date().toLocaleString("sv-SE", {timeZone: "America/New_York"});   // "2026-12-15 16:44:00"
+const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const dec = {sym: null, bars: []};
+const isSimple = () => document.body.classList.contains("simple");
+document.body.classList.toggle("simple", localStorage.getItem("view") !== "full");
+function setView(m) {
+  localStorage.setItem("view", m); document.body.classList.toggle("simple", m !== "full");
+  if (render.v) { vcLines(render.v); drawVP(); renderDecide(); }
+}
+function planDay(v) {                                   // "Wed Dec 16" -> "2026-12-16"
+  const [, mon, d] = v.session_label.split(" "), m = "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(mon) / 3 + 1;
+  let y = +v.built_iso.slice(0, 4); if (m < +v.built_iso.slice(5, 7)) y++;
+  return `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`;
+}
+function lastPrice(v) {
+  if (dec.sym === v.symbol && dec.bars.length) return dec.bars[dec.bars.length - 1][4];
+  return v.price;
+}
+function triggers(v) {                                  // today's lines; frozen once the market opens so they don't chase price
+  const nums = t => [...String(t).matchAll(/\$([\d,]+(?:\.\d+)?)/g)].map(m => +m[1].replace(/,/g, ""));
+  const u = v.scenarios.find(x => x.kind === "up"), d = v.scenarios.find(x => x.kind === "down");
+  if (!u || !d) return null;
+  const fresh = {up: nums(u.title)[0], upT: nums(u.body), dn: nums(d.title)[0], dnT: nums(d.body)};
+  if (state.market !== "Market open") return fresh;
+  const key = "trig|" + v.symbol, day = planDay(v), old = LS(key, null), p = lastPrice(v);
+  if (old && old.day === day && p <= Math.max(old.up, ...old.upT) && p >= Math.min(old.dn, ...old.dnT)) return old;
+  const t = {...fresh, day, at: etNow().slice(11, 16)}; localStorage.setItem(key, JSON.stringify(t)); return t;
+}
+function breakState(v, t) {                             // two finished 5-minute closes past a line
+  if (state.market !== "Market open" || dec.sym !== v.symbol) return "closed";
+  const day = etNow().slice(0, 10), b = v.symbol === "XSP" ? dec.bars : dec.bars.filter(x => { const s = new Date(x[0] * 1000).toISOString(); return s.slice(0, 10) === day && s.slice(11, 16) >= "09:30"; });
+  const c = b.slice(0, -1).slice(-2).map(x => x[4]), p = lastPrice(v);
+  if (c.length === 2 && c.every(x => x > t.up) && p > t.up) return "up";
+  if (c.length === 2 && c.every(x => x < t.dn) && p < t.dn) return "down";
+  return p > t.up ? "tryup" : p < t.dn ? "trydown" : "wait";
+}
+const plainReason = t => { let x = t.replace(/^ICT: /, "").replace(/ \([^)]*\)/g, "").replace(/RSI\(2\)/, "RSI").replace("discount half", "cheap half").replace("premium half", "expensive half")
+  .split(/, so |, usually|, bounces|, which|\. /)[0].replace(/\.$/, ""); return x; };
+function testedNow(v) {
+  const out = [], s = v.setup, open = state.market === "Market open";
+  if (v.symbol === "SPY" && !open && s && s.last && s.last.next_open === "") {
+    const on = [["on", "selloff"], ["on_model", "model_up"]].filter(([f, k]) => s.last[f] === "True" && s.candidates[k] && s.candidates[k].state !== "RETIRED").map(([, k]) => s.candidates[k]);
+    if (on.length) out.push(`<b class="up">Leans UP into the 9:30 open.</b> After days like this SPY opened higher ${on.map(c => `${Math.round(c.up)}%`).join(" and ")} of the time (normal: ${Math.round(on[0].base)}%).
+      <div class="sub">Measured from the 4:00 close, so tonight's move may already have used some of it. It says nothing about 9:30 to 4:00. Live so far: ${on[0].live_right}/${on[0].live_fires}.</div>`);
+  }
+  const ss = v.stock_setup; if (!open && ss && ss.calls && ss.calls.length) out.push(`<b class="up">Overnight bounce is on.</b> ${esc(ss.calls[0].text)}`);
+  const d = v.dipbuy, op = d && (d.open || []).find(o => o.sym === v.symbol);
+  if (op) out.push(`<b class="up">Multi-day dip-buy is on</b> since ${esc(op.entry_date)}. It won ${Math.round(d.win)}% of past trades vs ${Math.round(d.base_win)}% for random entries.
+    <div class="sub">Average win +${d.avg_win_pct}%, average loss ${d.avg_loss_pct}%.</div>`);
+  const me = s && s.monthend; if (me && me.in_window && me.side === "buy" && /^(SPY|QQQ|IWM|DIA)$/.test(v.symbol)) out.push(`<b class="up">Month-end buying window is open.</b>`);
+  return out;
+}
+function callStats() {
+  const g = LS("calls", []).filter(c => c.close && c.call !== "wait"), up = g.filter(c => c.close > c.price).length;
+  const right = g.filter(c => (c.close > c.price) === (c.call === "up") && c.close !== c.price).length;
+  return g.length ? `Your record: <b>${right}/${g.length}</b> right. Always saying UP: ${up}/${g.length}.${g.length < 30 ? " Too few to judge yet." : ""}` : "No graded calls yet. Each one is graded at that day's 4:00 close.";
+}
+async function gradeCalls() {
+  const calls = LS("calls", []), now = etNow(), done = c => now.slice(0, 10) > c.day || (now.slice(0, 10) === c.day && now.slice(11, 16) >= "16:20");
+  const due = calls.filter(c => !c.close && done(c)); if (!due.length) return;
+  for (const sym of new Set(due.map(c => c.sym))) try {
+    const r = await (await fetch(`/api/candles?symbol=${encodeURIComponent(sym)}&tf=1d`)).json();
+    due.filter(c => c.sym === sym).forEach(c => { const b = (r.bars || []).find(x => new Date(x[0] * 1000).toISOString().slice(0, 10) === c.day); if (b) c.close = b[4]; });
+  } catch (e) {}
+  const graded = new Map(due.filter(c => c.close).map(c => [c.sym + c.day, c.close]));   // re-read: a call may have been saved meanwhile
+  localStorage.setItem("calls", JSON.stringify(LS("calls", []).map(c => !c.close && graded.has(c.sym + c.day) ? {...c, close: graded.get(c.sym + c.day)} : c)));
+  renderDecide();
+}
+function makeCall(call) {
+  const v = render.v, day = planDay(v), now = etNow();
+  if (now.slice(0, 10) > day || (now.slice(0, 10) === day && now.slice(11, 16) >= "16:00")) return toast("That session is over. The next plan will be ready soon.");
+  const calls = LS("calls", []).filter(c => !(c.sym === v.symbol && c.day === day));
+  calls.push({sym: v.symbol, day, call, price: lastPrice(v), at: now.slice(0, 16)});
+  localStorage.setItem("calls", JSON.stringify(calls)); renderDecide();
+}
+async function loadDecide() {
+  const v = render.v; if (!v) return;
+  try { const r = await (await fetch(`/api/candles?symbol=${encodeURIComponent(v.symbol)}&tf=5m`)).json();
+    if (r.bars && r.bars.length && render.v.symbol === v.symbol) { dec.sym = v.symbol; dec.bars = r.bars; } } catch (e) {}
+  dec.on = null;                                         // overnight (8 pm-4 am) price from Alpaca, if the keys are set
+  if (state.overnight && v.symbol !== "XSP") try { const o = await (await fetch(`/api/overnight?symbol=${encodeURIComponent(v.symbol)}`)).json(); dec.on = {sym: v.symbol, ...o}; } catch (e) {}
+  renderDecide();
+}
+function rangeBar(v, p) {
+  const r = v.day_range; if (!r) return "";
+  const lo = Math.min(r.low_80, r.so_far_low ?? r.low_80, p ?? r.low_80), hi = Math.max(r.high_80, r.so_far_high ?? r.high_80, p ?? r.high_80);
+  const pad = (hi - lo) * 0.04, a = lo - pad, b = hi + pad, x = q => (100 * (q - a) / (b - a)).toFixed(2) + "%";
+  const seg = (l, h, cls) => `<div class="rseg ${cls}" style="left:${x(l)};width:calc(${x(h)} - ${x(l)})"></div>`;
+  const out = r.so_far_high != null && (r.so_far_high > r.high_80 || r.so_far_low < r.low_80);
+  return `<div class="rbox"><div class="rtitle">Today's likely range <span class="sub">(no direction call)</span></div>
+    <div class="rtrack">${seg(r.low_80, r.high_80, "r80")}${seg(r.low_50, r.high_50, "r50")}
+      ${r.so_far_high != null ? seg(r.so_far_low, r.so_far_high, "rnow") : ""}
+      ${p != null ? `<div class="rpx" style="left:${x(p)}" title="Price now"></div>` : ""}</div>
+    <div class="rlab"><span>Low likely above <b>${money(r.low_80)}</b></span><span>Typical ${money(r.low_50)} to ${money(r.high_50)}</span><span>High likely under <b>${money(r.high_80)}</b></span></div>
+    <div class="sub">Normal day: about ${money(r.er_dollars)} high to low${r.anchor_is_open ? ", measured from today's open" : ", from the pre-market price (the open can still gap)"}.
+      ${r.so_far_high != null ? `So far ${money(r.so_far_low)} to ${money(r.so_far_high)}, ${r.used_pct}% of a normal day used.` : ""}
+      ${out ? `<b style="color:var(--warn)">Already outside the likely range: a bigger-than-normal day.</b>` : ""}
+      Tested 2020-2026: each edge held about 8 in 10 days, both together about 6 in 10.</div></div>`;
+}
+
+// ---------- timed action plan: what to do, when, at which price (built from the day's lines) ----------
+function actionPlan(v, t) {
+  if (!t) return [];
+  const M = money, up = M(t.up), dn = M(t.dn), u1 = t.upT[0] ? M(t.upT[0]) : "the next level", d1 = t.dnT[0] ? M(t.dnT[0]) : "the next level";
+  const r = v.day_range, rule = `Calls only after two 5-minute candles close above ${up}: aim for ${u1}, get out if a candle closes back under ${up}. ` +
+    `Puts only after two 5-minute candles close below ${dn}: aim for ${d1}, get out if a candle closes back over ${dn}.`;
+  const steps = [];
+  if (v.symbol === "XSP") steps.push({a: "20:15", b: "09:25", when: "8:15 pm – 9:25 am", title: "Overnight session (optional)",
+    text: `Same lines, same rule. ${rule} Options are thin overnight: use limit orders only, and expect wide spreads.`});
+  steps.push(
+    {a: "04:00", b: "09:30", when: "Before 9:30", title: "Get ready, don't trade yet",
+     text: `Know your lines: calls above ${up}, puts below ${dn}, and stay out in between.${r ? ` A normal day moves about ${M(r.er_dollars)}.` : ""} Check the news.`},
+    {a: "09:30", b: "10:00", when: "9:30 – 10:00", title: "WAIT",
+     text: `The first 30 minutes fake out a lot. Watch which line price tests, but don't buy anything yet.`},
+    {a: "10:00", b: "11:30", when: "10:00 – 11:30", title: "Main window: look for a confirmed break", text: rule},
+    {a: "11:30", b: "14:00", when: "11:30 – 2:00", title: "Usually slower",
+     text: `Only take a break that confirms (two 5-minute closes past ${up} or ${dn}). Smaller size.${r ? ` If more than 80% of a normal day's move (about ${M(0.8 * r.er_dollars)}) is already used, don't chase.` : ""}`},
+    {a: "14:00", b: "15:45", when: "2:00 – 3:45", title: "Last trades, take profit fast",
+     text: `0DTE options lose value fast now. Take profit at the first target (${u1} up / ${d1} down). No new trades after 3:30.`},
+    {a: "15:45", b: v.symbol === "XSP" ? "16:15" : "16:00", when: "3:45", title: "Be out of everything",
+     text: `Close all 0DTE trades. One loss today? You're done for the day either way.`});
+  const now = etNow().slice(11, 16), wrap = x => x.a > x.b;
+  if (state.market === "Market open") steps.forEach(x => x.now = wrap(x) ? now >= x.a || now < x.b : now >= x.a && now < x.b);
+  if (!steps.some(x => x.now)) steps.find(x => x.a === "04:00").now = true;   // closed / pre-market: next step is getting ready
+  return steps;
+}
+const planCard = steps => steps.length ? `<div class="aplan"><h3>Today's action plan</h3>${steps.map(x =>
+  `<div class="astep ${x.now ? "now" : ""}"><div class="awhen">${x.when}${x.now ? " · NOW" : ""}</div><div><b>${x.title}</b><div class="sub">${x.text}</div></div></div>`).join("")}
+  <div class="sub">Built from today's lines. In testing, about 1 in 3 confirmed breaks reached the next level. Not financial advice.</div></div>` : "";
+
+function dayChg(v, p) {                                  // like Robinhood: change vs the previous close
+  if (v.prev_close == null || p == null) return "";
+  const d = p - v.prev_close, pc = 100 * d / v.prev_close, cls = d >= 0 ? "up" : "down";
+  const delayed = v.symbol === "XSP" && state.xsp_open && state.marketLabel() !== "Market open"
+    ? ` <span class="sub" title="Overnight XSP comes from S&P futures, which are 10 minutes delayed on free data">· ~10 min delayed</span>` : "";
+  return `<span class="${cls}" style="font-weight:700">${d >= 0 ? "+" : "−"}${money(Math.abs(d))} (${d >= 0 ? "+" : "−"}${Math.abs(pc).toFixed(2)}%)</span> <span class="sub">today</span>${delayed}`;
+}
+
+function onLine(v) {
+  const o = dec.on; if (!o || o.sym !== v.symbol) return "";
+  if (o.error) return o.error === "closed" ? "" : `<div class="onl sub">Overnight price: ${{nokeys: "add your Alpaca keys to turn this on", badkeys: "Alpaca keys were rejected", noquote: "no overnight quote for this stock"}[o.error] || "unavailable"}</div>`;
+  const d = o.price - v.prev_close, pc = 100 * d / v.prev_close;
+  return `<div class="onl"><span class="ontag">OVERNIGHT</span> <b>${money(o.price)}</b> ${d >= 0 ? "+" : "−"}${money(Math.abs(d))} (${d >= 0 ? "+" : "−"}${Math.abs(pc).toFixed(2)}%)
+    <span class="sub">bid ${money(o.bid)} · ask ${money(o.ask)} · Alpaca, live</span></div>`;
+}
+
+function renderDecide() {
+  const v = render.v, box = $("#decide"); if (!v || !box || loadingSym || v.symbol !== current) return;
+  const t = triggers(v), p = lastPrice(v), st = t ? breakState(v, t) : "closed";
+  const ups = v.reasons.filter(r => r.tone === "good"), dns = v.reasons.filter(r => r.tone === "bad"), diff = ups.length - dns.length;
+  const lean = diff >= 3 ? `<span class="up">More signs point up</span>` : diff <= -3 ? `<span class="down">More signs point down</span>` : "The signs are split";
+  const head = st === "up" ? `<span class="up">Broke up and holding</span>` : st === "down" ? `<span class="down">Broke down and holding</span>` : lean;
+  const li = a => a.slice(0, 4).map(r => `<li>${esc(plainReason(r.text))}</li>`).join("") + (a.length > 4 ? `<li class="sub">${a.length - 4} more in Full view</li>` : "") || `<li class="sub">Nothing right now</li>`;
+  const tests = testedNow(v), ev = (v.events || []).filter(e => e.country === "USD" && e.impact === "High"), when = ev.length ? ev[0].when : "";
+  const mine = LS("calls", []).find(c => c.sym === v.symbol && c.day === planDay(v));
+  const then = a => a.length ? `Next: ${a.map(money).join(", then ")}` : "";
+  const note = {closed: "Market is closed. These lines matter once it opens at 9:30.", wait: "Price is between the lines, so neither side has won yet.",
+    tryup: "Above the up line, but not for two 5-minute closes yet.", trydown: "Below the down line, but not for two 5-minute closes yet.",
+    up: "Two 5-minute closes above the up line. Falling back under it means the break failed.", down: "Two 5-minute closes below the down line. Climbing back over it means the break failed."}[st];
+  box.innerHTML = `<div class="dtop"><div><b>${esc(v.symbol)}</b> <span class="px">${money(p)}</span> ${dayChg(v, p)}${onLine(v)} <span class="sub">plan for ${esc(v.session_label)}</span></div>
+      <button class="dview" id="dview">${isSimple() ? "Show full view" : "Show simple view"}</button></div>
+    <div class="dhead">${head}</div>
+    ${rangeBar(v, p)}
+    <div class="sub">${ups.length} signs up, ${dns.length} down. Adding up signs like these called the direction right only about 51% of the time, so use them as background.</div>
+    ${tests.length ? tests.map(x => `<div class="dtest">${x}</div>`).join("") : `<div class="dtest off">No tested setup is on for ${esc(v.symbol)} right now.</div>`}
+    <div class="dcols"><div class="dcol"><h3 class="up">&#x2191; Why it could go up</h3><ul>${li(ups)}</ul></div>
+      <div class="dcol"><h3 class="down">&#x2193; Why it could go down</h3><ul>${li(dns)}</ul></div></div>
+    ${t ? `<div class="dtrig"><div class="down ${/down/.test(st) ? "on" : ""}"><b>DOWN below ${money(t.dn)}</b><span>${then(t.dnT)}</span></div>
+      <div class="${st === "wait" ? "on" : ""}"><b>WAIT in between</b><span>Usually choppy</span></div>
+      <div class="up ${/up/.test(st) ? "on" : ""}"><b>UP above ${money(t.up)}</b><span>${then(t.upT)}</span></div></div>
+    <div class="sub">${note} In testing, about 1 in 3 confirmed breaks reached the next level.</div>` : ""}
+    ${planCard(actionPlan(v, t))}
+    ${ev.length ? `<div style="margin-top:10px;color:var(--warn)">News that can flip it: ${esc(when)} ET, ${esc([...new Set(ev.filter(e => e.when === when).map(e => e.title))].slice(0, 2).join(" and "))}</div>` : ""}
+    <div class="dcall"><span>Where will it close on ${esc(v.session_label)}?</span>
+      ${[["up", "&#x2191; Up"], ["down", "&#x2193; Down"], ["wait", "Not sure"]].map(([k, l]) => `<button data-call="${k}" class="${mine && mine.call === k ? "sel" : ""}" aria-pressed="${!!(mine && mine.call === k)}">${l}</button>`).join("")}</div>
+    <div class="sub" style="margin-top:6px">${mine ? `Saved from ${money(mine.price)}. ` : ""}${callStats()} Saved on this device only.</div>`;
+  $("#dview").onclick = () => setView(isSimple() ? "full" : "simple");
+  box.querySelectorAll("[data-call]").forEach(b => b.onclick = () => makeCall(b.dataset.call));
+}
+// ---------- ULTRON chart (lightweight-charts) with docked volume profile ----------
+const KCOL = {ob: "#ff8a3d", liq: "#ffd23f", ote: "#b388ff", pd: "#8fa3c4", gap: "#4fc3f7", open: "#e0e0e0", fvg: "#26d6a8"};
+let cmode = localStorage.getItem("cmode") || "vector";
+let vc = {chart: null, series: null, vol: null, bars: [], sym: null, tf: null, lines: [], show: JSON.parse(localStorage.getItem("vcshow") || '{"zones":true,"ict":true,"vp":true}')};
+let lwLoaded = null;
+const loadLW = () => lwLoaded || (lwLoaded = new Promise((ok, bad) => { const sc = document.createElement("script");
+  sc.src = "https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); }));
+const TF = {"1": "1m", "5": "5m", "15": "15m", "60": "1h", "D": "1d"};
+function cssv(k) { return getComputedStyle(document.documentElement).getPropertyValue(k).trim(); }
+async function vChart(sym, force) {
+  const tf = TF[tvState.ivl] || "5m";
+  if (!force && vc.sym === sym && vc.tf === tf && vc.chart) return;
+  try { await loadLW(); } catch (e) { $("#vcbox").innerHTML = `<div class="empty">Chart library couldn't load.</div>`; return; }
+  if (!vc.chart || force === "theme") {
+    if (vc.chart) { vc.chart.remove(); vc.chart = null; }
+    const el = $("#vcbox");
+    vc.chart = LightweightCharts.createChart(el, {autoSize: true,
+      layout: {background: {type: "solid", color: "#000000"}, textColor: cssv("--muted"), fontFamily: "JetBrains Mono", fontSize: 11},
+      grid: {vertLines: {color: "rgba(255,255,255,.025)"}, horzLines: {color: "rgba(255,255,255,.025)"}},
+      rightPriceScale: {borderColor: cssv("--line")}, timeScale: {borderColor: cssv("--line"), timeVisible: true, secondsVisible: false, rightOffset: 4},
+      crosshair: {mode: 0, vertLine: {color: cssv("--c"), labelBackgroundColor: cssv("--c2")}, horzLine: {color: cssv("--c"), labelBackgroundColor: cssv("--c2")}}});
+    const up = cssv("--up"), dn = cssv("--down");
+    vc.series = vc.chart.addCandlestickSeries({upColor: up, downColor: dn, borderVisible: false, wickUpColor: up, wickDownColor: dn, priceLineColor: cssv("--c")});
+    vc.series.priceScale().applyOptions({scaleMargins: {top: .06, bottom: .2}});
+    vc.vol = vc.chart.addHistogramSeries({priceFormat: {type: "volume"}, priceScaleId: "", lastValueVisible: false, priceLineVisible: false});
+    vc.vol.priceScale().applyOptions({scaleMargins: {top: .84, bottom: 0}});
+    vc.chart.timeScale().subscribeVisibleLogicalRangeChange(() => drawVP());
+    new ResizeObserver(() => drawVP()).observe(el);
+    ["pointermove", "wheel", "pointerup"].forEach(ev => el.addEventListener(ev, () => requestAnimationFrame(drawVP), {passive: true}));
+    vc.lines = []; vc.sym = null;
+  }
+  try {
+    const r = await (await fetch(`/api/candles?symbol=${encodeURIComponent(sym)}&tf=${tf}`)).json();
+    if (r.error) throw new Error(r.error);
+    const first = vc.sym !== sym || vc.tf !== tf;
+    vc.bars = r.bars; vc.sym = sym; vc.tf = tf;
+    const up = cssv("--up"), dn = cssv("--down");
+    vc.series.setData(r.bars.map(b => ({time: b[0], open: b[1], high: b[2], low: b[3], close: b[4]})));
+    vc.vol.setData(r.bars.map(b => ({time: b[0], value: b[5], color: (b[4] >= b[1] ? up : dn) + "55"})));
+    if (first) { const n = r.bars.length, show = {"1m": 180, "5m": 160, "15m": 140, "1h": 120, "1d": 160}[tf] || 150;
+      vc.chart.timeScale().setVisibleLogicalRange({from: Math.max(0, n - show), to: n + 3}); }
+    vcLines(render.v); drawVP();
+  } catch (e) { toast(e.message || "No candles"); }
+}
+function vcLines(v) {
+  if (!vc.series || !v || v.symbol !== vc.sym || !vc.bars.length) return;
+  vc.lines.forEach(l => vc.series.removePriceLine(l)); vc.lines = [];
+  const p = vc.bars[vc.bars.length - 1][4], atr = v.atr || p * .015, tol = .12 * atr;
+  const c = [];
+  (v.zones || []).slice(0, 8).forEach((z, i) => c.push({price: z.price, label: z.codes[0] + (z.codes.length > 1 ? ` +${z.codes.length - 1}` : ""),
+    full: z.codes.slice(0, 3).join(" + "), kind: "zone", rank: i}));
+  ((v.ict && v.ict.levels) || []).forEach(d => c.push({price: d.price, label: d.code, full: d.code, kind: d.kind, rank: 50}));
+  c.sort((x, y) => x.price - y.price);
+  const m = [];                                   // merge anything closer than tol; keep the stronger label
+  c.forEach(x => { const q = m[m.length - 1];
+    if (q && x.price - q.price < tol) { if (x.rank < q.rank) { x.extra = (q.extra || 0) + 1; m[m.length - 1] = x; } else q.extra = (q.extra || 0) + 1; }
+    else m.push(x); });
+  vc.lvls = m;
+  if (isSimple()) {                               // simple view: only the board's own lines, so chart and board always agree
+    const t = triggers(v); if (!t) return;
+    const ln = (price, label, full, col, w) => { m2.push({price, label, full, kind: "zone", rank: 0});
+      vc.lines.push(vc.series.createPriceLine({price, color: col, lineWidth: w, lineStyle: w === 2 ? 0 : 2, axisLabelVisible: true, title: label})); };
+    const m2 = [];
+    ln(t.up, "UP above", "up line", cssv("--up"), 2); t.upT.forEach((x, i) => ln(x, "up " + (i + 1), "up target " + (i + 1), cssv("--up") + "88", 1));
+    ln(t.dn, "DOWN below", "down line", cssv("--down"), 2); t.dnT.forEach((x, i) => ln(x, "down " + (i + 1), "down target " + (i + 1), cssv("--down") + "88", 1));
+    vc.lvls = [...m2, ...m].sort((x, y) => x.price - y.price);
+  }
+  const ok = x => x.kind === "zone" ? vc.show.zones : vc.show.ict;
+  const above = m.filter(x => x.price > p && ok(x)).slice(0, 3), below = m.filter(x => x.price <= p && ok(x)).reverse().slice(0, 3);
+  [...above, ...below].forEach(x => {
+    const first = x === above[0] || x === below[0], col = x.kind === "zone" ? cssv("--c") : (KCOL[x.kind] || "#aaa");
+    vc.lines.push(vc.series.createPriceLine({price: x.price, color: col + (first ? "" : "99"), lineWidth: first ? 2 : 1,
+      lineStyle: x.kind === "zone" ? 2 : 1, axisLabelVisible: true, title: x.label + (x.extra ? "+" : "")}));
+  });
+  vNotes();
+}
+const hhmm = t => vc.tf === "1d" ? new Date(t * 1000).toISOString().slice(5, 10) : new Date(t * 1000).toISOString().slice(11, 16);
+const CONF = [[/^PDH$/, "Yesterday's high"], [/^PDL$/, "Yesterday's low"], [/^PDC$/, "Yesterday's close"], [/^PWH$|Prev-Week-High/, "Last week's high"],
+  [/^PWL$|Prev-Week-Low/, "Last week's low"], [/^5d-High/, "5-day high"], [/^5d-Low/, "5-day low"], [/^5d-POC/, "Most-traded price of the last 5 days"],
+  [/^ON-High/, "Overnight high"], [/^ON-Low/, "Overnight low"], [/^EM-High/, "Top of today's expected move (from options prices)"], [/^EM-Low/, "Bottom of today's expected move"],
+  [/^Pivot$/, "Floor-trader pivot point"], [/^[RS]\d$/, "Floor-trader pivot support/resistance"], [/^Cam-/, "Camarilla pivot level"], [/^Round/, "Round number (people place orders here)"],
+  [/^CallWall/, "Strike with the most call options: acts like a ceiling"], [/^PutWall/, "Strike with the most put options: acts like a floor"], [/^MaxPain/, "Max pain: where the most options expire worthless"],
+  [/^GammaWall\+/, "Big positive-gamma strike: dealers tend to slow price here"], [/^GammaWall-/, "Big negative-gamma strike: moves can speed up here"], [/Gamma.?Flip/i, "Gamma flip: above it moves are calmer, below it wilder"],
+  [/^pPOC/, "Yesterday's most-traded price (POC)"], [/^pVAH/, "Top of yesterday's busy zone (value area high)"], [/^pVAL/, "Bottom of yesterday's busy zone (value area low)"],
+  [/^POC/, "Most-traded price (POC)"], [/^VAH/, "Top of the busy zone (value area high)"], [/^VAL/, "Bottom of the busy zone (value area low)"],
+  [/VWAP/, "Volume-weighted average price: the day's 'fair' price"], [/^SMA(\d+)/, "Moving average"], [/^OTE/, "ICT optimal trade entry (deep pullback level)"],
+  [/^EQ$/, "ICT equilibrium: 50% of the recent swing"], [/^EQH/, "ICT equal highs: stop orders sit above"], [/^EQL/, "ICT equal lows: stop orders sit below"],
+  [/^iFVG/, "ICT inverted fair value gap"], [/^NDOG-CE/, "Middle of ICT new-day opening gap"], [/^NDOG/, "ICT new-day opening gap (6 pm open vs 5 pm close)"],
+  [/^NWOG-CE/, "Middle of ICT new-week opening gap"], [/^NWOG/, "ICT new-week opening gap (Sunday open vs Friday close)"], [/FVG/, "ICT fair value gap (price skipped this area)"], [/^OB/, "ICT order block"], [/^up \d|^UP above/, "Board line: calls side"], [/^down \d|^DOWN below/, "Board line: puts side"]];
+const confName = code => { for (const [re, t] of CONF) if (re.test(code)) return t; return code; };
+function confList() {
+  const box = $("#vconf"); if (!box || !vc.bars.length) return;
+  const p = vc.bars[vc.bars.length - 1][4], vp = vc.vp ? [{price: vc.vp.poc, full: "POC", tag: "Most-traded price on this chart"}, {price: vc.vp.vah, full: "VAH", tag: "Top of the busy zone on this chart"}, {price: vc.vp.val, full: "VAL", tag: "Bottom of the busy zone on this chart"}] : [];
+  const rows = [...(vc.lvls || []), ...vp].filter(x => x.price).sort((a, b) => b.price - a.price);
+  box.innerHTML = `<h3>Every confluence, top to bottom <span class="sub">(price now ${money(p)})</span></h3>` + rows.map(x => {
+    const codes = String(x.full || x.label || "").split(/ \+ |, /).filter(Boolean), d = 100 * (x.price - p) / p;
+    return `<div class="crow ${x.price >= p ? "above" : "below"}"><b>${money(x.price)}</b><span class="sub">${d >= 0 ? "+" : ""}${d.toFixed(2)}%</span>
+      <div>${x.tag || codes.map(c => confName(c) === c ? esc(c) : `<span class="ccode">${esc(c)}</span> ${esc(confName(c))}`).join("<br>")}</div></div>`; }).join("") +
+    `<div class="sub">Lines stacked from several sources mark where price tends to react, not which way it goes (tested). Green-side rows are below price (support), red-side above (resistance).</div>`;
+}
+function vNotes() {
+  setTimeout(confList, 0);
+  const v = render.v, B = vc.bars, box = $("#vnotes");
+  if (!box || !v || v.symbol !== vc.sym || B.length < 25 || !vc.lvls) return;
+  const n = B.length, p = B[n - 1][4], atr = v.atr || p * .015, L = vc.lvls;
+  const nm = x => `${money(x.price)} <span class="sub">${esc(x.full)}</span>`;
+  const pc = (a, b) => ((a - b) / b * 100);
+  const res = L.filter(x => x.price > p), sup = L.filter(x => x.price <= p).reverse();
+  const r1 = res[0], r2 = res[1], s1 = sup[0], s2 = sup[1];
+  // trend: 20-bar average and last-hour change
+  const avg = B.slice(n - 20).reduce((t, b) => t + b[4], 0) / 20, avgPrev = B.slice(n - 25, n - 5).reduce((t, b) => t + b[4], 0) / 20;
+  const back = {"1m": 60, "5m": 12, "15m": 4, "1h": 6, "1d": 5}[vc.tf] || 12, span = {"1m": "last hour", "5m": "last hour", "15m": "last hour", "1h": "last 6 hours", "1d": "last week"}[vc.tf];
+  const chg = pc(p, B[Math.max(0, n - 1 - back)][4]);
+  const trend = p > avg && avg > avgPrev ? ["up", "Above its 20-bar average and rising"] : p < avg && avg < avgPrev ? ["dn", "Below its 20-bar average and falling"] : ["wa", "Chopping around its 20-bar average"];
+  // headline
+  const near = .06 * atr;
+  let head;
+  if (r1 && r1.price - p < near) head = `<span class="wa">Testing resistance ${money(r1.price)}</span> (${esc(r1.full)})`;
+  else if (s1 && p - s1.price < near) head = `<span class="wa">Testing support ${money(s1.price)}</span> (${esc(s1.full)})`;
+  else if (r1 && s1) head = `Between ${money(s1.price)} and ${money(r1.price)}: <span class="${trend[0] === "up" ? "up" : trend[0] === "dn" ? "down" : ""}">${trend[0] === "up" ? "leaning up" : trend[0] === "dn" ? "leaning down" : "no clear lean"}</span>`;
+  else head = r1 ? `Under resistance ${money(r1.price)}` : s1 ? `Above support ${money(s1.price)}` : "No levels nearby";
+  const vp = vc.vp;
+  const va = !vp ? "" : p > vp.vah ? `Above the value area (VAH ${money(vp.vah)}): buyers in control of the visible range.` :
+    p < vp.val ? `Below the value area (VAL ${money(vp.val)}): sellers in control of the visible range.` :
+    `Inside the value area (${money(vp.val)}–${money(vp.vah)}), POC ${money(vp.poc)}: price tends to rotate here.`;
+  const lines = [
+    `<span class="${chg >= 0 ? "up" : "down"}"><b>${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</b></span> ${span}. ${trend[1]}.`,
+    r1 ? `Resistance: ${nm(r1)} <b class="sub">+${pc(r1.price, p).toFixed(2)}%</b>` : "", s1 ? `Support: ${nm(s1)} <b class="sub">${pc(s1.price, p).toFixed(2)}%</b>` : "",
+    va,
+    r1 && r2 ? `Watch: a ${vc.tf} close above ${money(r1.price)} opens ${money(r2.price)}.` : "",
+    s1 && s2 ? `Watch: losing ${money(s1.price)} puts ${money(s2.price)} in play.` : ""].filter(Boolean);
+  // event feed over recent bars
+  const ev = [], seen = {};
+  for (let i = Math.max(21, n - 40); i < n; i++) {
+    const a = B[i - 1], b = B[i];
+    L.forEach(x => { const k = x.price.toFixed(2); let e = null;
+      if (a[4] < x.price && b[4] > x.price) e = ["up", `Broke above ${money(x.price)} (${esc(x.full)})`];
+      else if (a[4] > x.price && b[4] < x.price) e = ["dn", `Broke below ${money(x.price)} (${esc(x.full)})`];
+      else if (b[2] >= x.price && b[1] < x.price && b[4] < x.price - .03 * atr) e = ["dn", `Rejected at ${money(x.price)} (${esc(x.full)})`];
+      else if (b[3] <= x.price && b[1] > x.price && b[4] > x.price + .03 * atr) e = ["up", `Bounced off ${money(x.price)} (${esc(x.full)})`];
+      if (e && !(seen[k] > i - 4)) { seen[k] = i; ev.push([b[0], ...e]); } });
+    const av = B.slice(i - 20, i).reduce((t, q) => t + q[5], 0) / 20;
+    if (av > 0 && b[5] > 2.5 * av) ev.push([b[0], b[4] >= b[1] ? "up" : "dn", `Volume spike ${(b[5] / av).toFixed(1)}× on a ${b[4] >= b[1] ? "green" : "red"} bar at ${money(b[4])}`]);
+  }
+  const feed = ev.slice(-8).reverse();
+  box.innerHTML = `<div><h3><span class="livedot"></span>LIVE NOTES · ${esc(vc.sym)} ${esc(vc.tf)} · ${money(p)}</h3><div class="nhead">${head}</div>
+    ${lines.map(t => `<div class="nline">${t}</div>`).join("")}</div>
+    <div class="nfeed"><h3>WHAT JUST HAPPENED (chart time, ET)</h3>${feed.length ? feed.map(e => `<div><span class="t">${hhmm(e[0])}</span><span class="${e[1]}">${e[2]}</span></div>`).join("") :
+      `<div><span class="t">—</span><span class="sub">No level breaks or volume spikes in the last ${Math.min(40, n)} bars.</span></div>`}</div>`;
+}
+function drawVP() {
+  const cv = $("#vpc"), box = $("#vcbox");
+  if (!cv || !vc.chart || !vc.bars.length) return;
+  const W = box.clientWidth, H = box.clientHeight, dpr = devicePixelRatio || 1;
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (!vc.show.vp || isSimple()) return;
+  const rg = vc.chart.timeScale().getVisibleLogicalRange(); if (!rg) return;
+  const a = Math.max(0, Math.floor(rg.from)), b = Math.min(vc.bars.length - 1, Math.ceil(rg.to)); if (b <= a) return;
+  const vis = vc.bars.slice(a, b + 1); let lo = Infinity, hi = -Infinity;
+  vis.forEach(x => { lo = Math.min(lo, x[3]); hi = Math.max(hi, x[2]); });
+  const N = 44, step = (hi - lo) / N || 1, vol = new Array(N).fill(0), upv = new Array(N).fill(0);
+  vis.forEach(x => { const i0 = Math.max(0, Math.min(N - 1, Math.floor((x[3] - lo) / step))), i1 = Math.max(0, Math.min(N - 1, Math.floor((x[2] - lo) / step)));
+    const per = x[5] / (i1 - i0 + 1); for (let i = i0; i <= i1; i++) { vol[i] += per; if (x[4] >= x[1]) upv[i] += per; } });
+  const tot = vol.reduce((p, q) => p + q, 0); if (!tot) return;
+  let pi = vol.indexOf(Math.max(...vol)), l0 = pi, h0 = pi, acc = vol[pi];
+  while (acc < .7 * tot && (l0 > 0 || h0 < N - 1)) { const u = h0 < N - 1 ? vol[h0 + 1] : -1, d = l0 > 0 ? vol[l0 - 1] : -1; if (u >= d) { h0++; acc += u; } else { l0--; acc += d; } }
+  const plotW = vc.chart.timeScale().width(), maxW = plotW * .16, mx = Math.max(...vol), c = cssv("--c"), warn = cssv("--warn");
+  for (let i = 0; i < N; i++) {
+    const yTop = vc.series.priceToCoordinate(lo + (i + 1) * step), yBot = vc.series.priceToCoordinate(lo + i * step);
+    if (yTop == null || yBot == null) continue;
+    const h = Math.max(1, yBot - yTop - 1), w = maxW * vol[i] / mx, wu = w * (upv[i] / (vol[i] || 1)), x0 = plotW - w;
+    const inVA = i >= l0 && i <= h0;
+    g.globalAlpha = i === pi ? .7 : inVA ? .32 : .13;
+    g.fillStyle = i === pi ? warn : c; g.fillRect(x0, yTop, w - wu, h);
+    g.fillStyle = i === pi ? warn : cssv("--up"); g.globalAlpha *= .8; g.fillRect(x0 + (w - wu), yTop, wu, h);
+  }
+  g.globalAlpha = 1;
+  const hline = (p, col, lab, dash) => { const y = vc.series.priceToCoordinate(p); if (y == null) return; g.strokeStyle = col; g.setLineDash(dash ? [4, 3] : []);
+    g.beginPath(); g.moveTo(plotW - maxW - 10, y); g.lineTo(plotW, y); g.stroke(); g.setLineDash([]); g.fillStyle = col; g.font = "10px JetBrains Mono"; g.fillText(lab, plotW - maxW - 40, y + 3); };
+  const vpNew = {poc: lo + (pi + .5) * step, vah: lo + (h0 + 1) * step, val: lo + l0 * step};
+  const changed = !vc.vp || Math.abs(vc.vp.poc - vpNew.poc) > step / 2; vc.vp = vpNew; if (changed) setTimeout(vNotes, 0);
+  hline(lo + (pi + .5) * step, warn, "POC", false); hline(lo + (h0 + 1) * step, c, "VAH", true); hline(lo + l0 * step, c, "VAL", true);
+}
+document.querySelectorAll("#vctog button").forEach(bt => { bt.classList.toggle("on", !!vc.show[bt.dataset.l]);
+  bt.onclick = () => { vc.show[bt.dataset.l] = !vc.show[bt.dataset.l]; bt.classList.toggle("on"); localStorage.setItem("vcshow", JSON.stringify(vc.show)); vcLines(render.v); drawVP(); }; });
+function setMode(m) {
+  cmode = m; localStorage.setItem("cmode", m);
+  document.querySelectorAll("#cmode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  $("#vcwrap").style.display = m === "vector" ? "" : "none"; $("#tvbox").style.display = m === "tv" ? "" : "none";
+  chartFor(current, true);
+}
+function chartFor(sym, force) {
+  if (!sym) return;
+  $("#tvsym").textContent = sym;
+  if (cmode === "vector") vChart(sym, force); else tvChart(sym, force);
+}
+document.querySelectorAll("#cmode button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+function renderICT(v) {
+  const d = v.ict || {levels: []}, kz = d.killzone;
+  $("#ictcard").innerHTML = `<h2>ICT map</h2>
+    ${kz ? `<div class="kz">${kz.list.map(z => `<span class="${kz.now === z[0] ? "on" : ""}">${esc(z[0])} ${z[1]}–${z[2]}</span>`).join("")}</div>
+    <div class="sub" style="font-size:12px">${kz.now ? `Killzone active: <b style="color:var(--c)">${esc(kz.now)}</b>` : "No killzone active (ET)."}</div>` : ""}
+    ${d.levels.length ? d.levels.map((x, i) => `<div class="ictrow" style="animation-delay:${i * 35}ms"><span class="badge k-${x.kind}">${esc(x.code)}</span>
+      <span>${esc(x.name)}</span><span class="p ${x.price >= v.price ? "down" : "up"}">${money(x.price)}</span>
+      <span class="n2">${esc(x.note)} · ${x.dist_pct >= 0 ? "+" : ""}${x.dist_pct.toFixed(2)}% from price</span></div>`).join("") : `<div class="sub">No ICT levels near price.</div>`}
+    <div class="sub" style="font-size:11.5px;margin-top:6px">Order blocks, liquidity pools (equal highs/lows), OTE, equilibrium, opening gaps, 8:30 open and 15m FVGs. These feed the confluence zones. Tested ICT rules (rounds 63 and earlier) showed no edge alone: use them as map points.</div>`;
+}
+
+$("#search").onsubmit = (e) => { e.preventDefault(); const s = $("#q").value; $("#q").value = ""; $("#q").blur(); loadSymbol(s); };
+refresh().then(() => { tape(); load3x(); loadPulse(); tick(); });
+setInterval(loadPulse, 60000);
+setInterval(() => { if (!document.hidden && state && (/open|Pre|After/i.test(state.market) || state.overnight)) loadDecide(); }, 5000);
+setInterval(gradeCalls, 300000); setTimeout(gradeCalls, 4000);
+setMode(cmode);
+setInterval(() => { if (cmode === "vector" && !document.hidden && state && /open|Pre|After/i.test(state.market)) vChart(current, true); }, 5000);
+setInterval(() => { if (!loadingSym) refresh(); }, 30000);
+setInterval(load3x, 120000);
+setInterval(() => { if (state && state.market === "Market open") loadOptions(current, optState.exp); }, 60000);
+</script>
+<div class="vsay" id="vsay"></div>
+<div class="mentor" id="mentor"><div class="mhead">ULTRON MENTOR<button id="mclose" aria-label="Close">×</button></div>
+  <div class="mlog" id="mlog"></div>
+  <div class="mchips">${""}</div>
+  <form class="mform" id="mform"><input id="min" placeholder="Ask anything about today's trade…" autocomplete="off"><button>Send</button></form></div>
+<script>
+// ---------- ULTRON voice: speaks alerts and answers questions from what's on the page ----------
+const V = {on: localStorage.getItem("voice") !== "off", seen: localStorage.getItem("vseen") || new Date().toISOString(), lastBreak: {}, voice: null};
+// best-sounding voice first: neural "Natural" voices (Edge), Google (Chrome/Android), Siri/Premium/Enhanced (iPhone); never the old robotic ones
+const VRANK = [/Andrew.*Natural|Brian.*Natural|Guy.*Natural|Christopher.*Natural|Davis.*Natural|Eric.*Natural/i, /Natural|Neural/i,
+  /Premium|Enhanced|Siri/i, /Google US English/i, /Google UK English Male/i, /Google/i, /Samantha|Daniel|Alex|Aaron|Evan|Nathan|Tom/i];
+function goodVoices() {
+  const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !/David|Zira|Mark|Hazel|Desktop/i.test(v.name));
+  const rank = v => { const i = VRANK.findIndex(r => r.test(v.name)); return i < 0 ? 99 : i; };
+  return vs.sort((a, b) => rank(a) - rank(b));
+}
+function pickVoice() {
+  const vs = goodVoices(), want = localStorage.getItem("vname");
+  V.voice = vs.find(v => v.name === want) || vs[0] || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function vShow(you, me) {
+  const b = $("#vsay"); b.innerHTML = (you ? `<b>YOU</b>${you}<br>` : "") + `<b>ULTRON</b>${me}`; b.style.display = "block";
+  clearTimeout(vShow.h); vShow.h = setTimeout(() => b.style.display = "none", 9000);
+}
+function say(text, you) {
+  vShow(you, text);
+  if (!V.on || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\$([\d,]+)\.(\d\d)/g, "$1 point $2").replace(/<[^>]+>/g, ""));
+  if (V.voice) u.voice = V.voice; u.rate = 1.02; u.pitch = 1; speechSynthesis.speak(u);
+}
+const vPlan = () => state && state.plans[current];
+const vM = x => x == null ? "unknown" : "$" + Number(x).toFixed(2);
+function answer(q) {
+  q = q.toLowerCase(); const v = vPlan();
+  const tick = (q.match(/\b(spy|qqq|xsp|iwm|dia|nvda|tsla|aapl|msft|amd|mu|meta|amzn|googl?)\b/) || [])[1];
+  if (tick && /show|switch|open|pull up|go to|load/.test(q)) { loadSymbol(tick.toUpperCase()); return `Switching to ${tick.toUpperCase()}.`; }
+  if (/(change|switch|next|different|new) voice/.test(q)) {
+    const vs = goodVoices(); if (!vs.length) return "This device only has one voice.";
+    const i = (vs.findIndex(v => V.voice && v.name === V.voice.name) + 1) % vs.length; V.voice = vs[i]; localStorage.setItem("vname", vs[i].name);
+    return `Voice ${i + 1} of ${vs.length}. How's this one?`;
+  }
+  if (/^(hi|hey|hello|yo)\b|who are you|what are you/.test(q)) return "ULTRON online. Ask me for the price, the levels, the range, the news, or calls or puts.";
+  const LEARN = [
+    [/theta|time decay/, "Theta is how much an option loses each day just from time passing. 0DTE options lose it fastest, especially after 2 pm, so a trade that goes sideways still loses money."],
+    [/stop.?loss|where.*stop|\bstop\b/, "Use the line as your stop: for calls, get out if a 5-minute candle closes back under the up line; for puts, back over the down line. On the option itself, a 15 to 25% stop is common for 0DTE."],
+    [/how much|size|risk per|position/, "A common rule is risking 1 to 2% of the account per trade. On a small account that's very little, so many people use one contract and accept they may lose it all. Decide the max loss before you buy."],
+    [/iv|implied vol|crush/, "Implied volatility is how expensive options are. After big news or earnings it drops fast (IV crush), so options can lose value even if you guessed the direction right."],
+    [/what is xsp|xsp\b.*(vs|or|difference)|why xsp/, "XSP is a mini S&P 500 index option, 1/10 the size of SPX. It's cash-settled (no shares), trades overnight at Cboe, and may get index tax treatment. Check your broker supports it."],
+    [/0dte|zero dte|same.?day/, "0DTE options expire today. They're cheap and move fast both ways: big percent wins or a full loss in hours. Most lose value by the close unless price moves quickly."],
+    [/delta/, "Delta is roughly how much the option moves for a $1 move in the stock. A 0.30 delta call gains about 30 cents if the stock rises $1."],
+    [/revenge|lost|losing streak|blew|down bad/, "After a loss, stop for the day. Revenge trades are the most common way small accounts blow up. Tomorrow's lines will still be there."],
+    [/fvg|fair value gap|ict|order block/, "Those zones show up on the chart, but in my tests they didn't predict direction better than random levels. Treat them as background, not as a reason to trade."],
+  ];
+  for (const [re, a] of LEARN) if (re.test(q)) return a;
+  if (!v) return "I don't have a plan loaded yet. Give me a second.";
+  const t = triggers(v), p = lastPrice(v), r = v.day_range, sym = v.symbol;
+  if (/what (should|do) i do|action plan|game plan|what now|right now|step|schedule|today'?s plan/.test(q)) {
+    const cur = actionPlan(v, t).find(x => x.now) || actionPlan(v, t)[0];
+    return cur ? `${sym}. ${cur.when.replace("–", "to")}: ${cur.title}. ${cur.text}` : `No plan for ${sym} yet.`;
+  }
+  if (/call|put|buy|sell|should|direction|up or down|bull|bear/.test(q)) {
+    if (!t) return `No clear lines for ${sym} yet.`;
+    const st = breakState(v, t);
+    const base = {up: `${sym} confirmed above ${vM(t.up)}. That's the calls setup. Next level ${vM(t.upT[0])}.`,
+      down: `${sym} confirmed below ${vM(t.dn)}. That's the puts setup. Next level ${vM(t.dnT[0])}.`,
+      tryup: `${sym} is poking above ${vM(t.up)} but hasn't held two five-minute closes yet. Wait.`,
+      trydown: `${sym} is poking below ${vM(t.dn)} but hasn't held two five-minute closes yet. Wait.`,
+      wait: `${sym} is between ${vM(t.dn)} and ${vM(t.up)}. No trade. Wait for a break.`,
+      closed: `Market's closed. Calls only above ${vM(t.up)}, puts only below ${vM(t.dn)}, after two five-minute closes.`}[st];
+    return base + " Only about one in three breaks reach the next level, so take profit fast. Not financial advice.";
+  }
+  if (/level|line|plan|support|resist/.test(q)) return t ? `${sym} levels. Calls line ${vM(t.up)}, then ${vM(t.upT[0])}. Puts line ${vM(t.dn)}, then ${vM(t.dnT[0])}. ${v.key_level ? "Line in the sand " + vM(v.key_level.price) + "." : ""}` : `No levels for ${sym} yet.`;
+  if (/range|high|low|move/.test(q)) return r ? `${sym}'s likely range today: low above ${vM(r.low_80)}, high under ${vM(r.high_80)}. A normal day moves about ${vM(r.er_dollars)}.${r.used_pct != null ? ` ${r.used_pct} percent of that is used up.` : ""}` : "No range yet.";
+  if (/news|headline/.test(q)) { const n = (state.alerts || []).find(a => / news \(/.test(a.title)); return n ? `${n.title}. ${n.msg}` : "No market-moving news lately."; }
+  if (/price|where|trading|at\b|now/.test(q)) return `${sym} is at ${vM(p)}. ${state.marketLabel()}.`;
+  if (/market|open|close|time/.test(q)) return `${state.marketLabel()}.`;
+  return "I can tell you: what to do right now, the levels, the range, the price, the news, calls or puts, or explain things like theta, IV, delta, stops and position size. Or say: show QQQ.";
+}
+function ask(q) { say(answer(q), q); }
+function listen() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR || !window.isSecureContext) {                 // phone over plain http: mic is blocked, so type instead
+    const q = prompt("Ask ULTRON (voice needs https here, so type it):"); if (q) ask(q); return;
+  }
+  const rec = new SR(); rec.lang = "en-US"; rec.interimResults = false; const b = $("#vtalk");
+  b.classList.add("on"); rec.onresult = e => ask(e.results[0][0].transcript);
+  rec.onerror = e => say(e.error === "not-allowed" ? "I need microphone permission." : "I didn't catch that."); rec.onend = () => b.classList.remove("on");
+  speechSynthesis.cancel(); rec.start();
+}
+$("#vtalk").onclick = listen;
+// ---------- Mentor chat: same answers as the voice, typed ----------
+const mlog = $("#mlog"), mAdd = (who, text) => { const d = document.createElement("div"); d.className = "mmsg " + who; d.textContent = text; mlog.appendChild(d); mlog.scrollTop = mlog.scrollHeight; };
+function mAsk(q) { if (!q.trim()) return; mAdd("me", q); setTimeout(() => mAdd("bot", answer(q)), 150); }
+document.querySelector(".mchips").innerHTML = ["What should I do now?", "Calls or puts?", "Levels", "Range", "News", "What is theta?", "Where's my stop?"]
+  .map(c => `<button type="button">${c}</button>`).join("");
+document.querySelectorAll(".mchips button").forEach(b => b.onclick = () => mAsk(b.textContent));
+$("#mform").onsubmit = e => { e.preventDefault(); mAsk($("#min").value); $("#min").value = ""; };
+$("#mopen").onclick = () => { $("#mentor").classList.toggle("open"); if (!mlog.children.length) mAdd("bot", `Hey. I'm looking at ${current || "SPY"}. Ask me what to do right now, the levels, or anything about options.`); $("#min").focus(); };
+$("#mclose").onclick = () => $("#mentor").classList.remove("open");
+const vUnlock = () => { if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
+  document.removeEventListener("pointerdown", vUnlock); };   // phones only allow speech after a first tap
+document.addEventListener("pointerdown", vUnlock);
+const vMuteUI = () => { $("#vmute").textContent = V.on ? "🔊" : "🔇"; };
+$("#vmute").onclick = () => { V.on = !V.on; localStorage.setItem("voice", V.on ? "on" : "off"); vMuteUI(); if (V.on) say("Voice on."); else speechSynthesis.cancel(); };
+vMuteUI();
+document.addEventListener("keydown", e => { if (e.key === " " && e.ctrlKey) { e.preventDefault(); listen(); } });
+// speak new bullish/bearish news and confirmed line breaks
+setInterval(() => {
+  if (!state) return;
+  const fresh = (state.alerts || []).filter(a => / news \(/.test(a.title) && a.t > V.seen);
+  if (fresh.length) { V.seen = fresh[0].t; localStorage.setItem("vseen", V.seen); say(`${fresh[0].title}. ${fresh[0].msg}`); }
+  const v = vPlan(); if (!v) return; const t = triggers(v); if (!t) return;
+  const st = breakState(v, t), k = v.symbol + planDay(v);
+  if ((st === "up" || st === "down") && V.lastBreak[k] !== st) { V.lastBreak[k] = st; say(answer("calls or puts")); }
+}, 5000);
+</script>
+</body>
+</html>
+

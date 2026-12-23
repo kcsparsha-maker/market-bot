@@ -1,0 +1,19 @@
+{
+  "tickers": ["SPY", "QQQ", "XSP"],
+  "plan_times_et": ["08:00", "09:25"],
+  "recap_time_et": "16:10",
+  "sunday_plan_time_et": "18:30",
+  "watch_interval_sec": 60,
+  "overnight_scan_min": 30,
+  "confirm_bars": 2,
+  "break_buffer_atr": 0.03,
+  "futures_alert_pct": 0.5,
+  "vix_alert_pct": 8,
+  "news_lookback_hours": 36,
+  "web_port": 8765,
+  "alerts": {
+    "sound": true,
+    "ntfy_topic": "",
+    "discord_webhook": ""
+  }
+}

@@ -1,0 +1,306 @@
+{
+ "R9-1 gap fill": {
+  "days": 3248,
+  "gap_filled_60": 35.2,
+  "mirror_60": 32.9,
+  "p": 0.0285,
+  "pass": true
+ },
+ "R9-2 first-30 size (frozen)": {
+  "days": 3570,
+  "corr": 0.392,
+  "p": 1.0695089422965417e-135,
+  "pass": true,
+  "quintiles_actual_atr": [
+   0.299,
+   0.322,
+   0.355,
+   0.402,
+   0.517
+  ]
+ },
+ "R9-3 side-first fades": {
+  "R8-3a gap fade": {
+   "calls": 1801,
+   "right_%": 49.9,
+   "base_%": 49.8,
+   "p": 0.4849,
+   "down_first_after_down_call_%": 47.0,
+   "up_first_after_up_call_%": 53.8,
+   "pass": false
+  },
+  "R8-3b overnight-range fade": {
+   "calls": 1404,
+   "right_%": 49.1,
+   "base_%": 49.7,
+   "p": 0.6743,
+   "down_first_after_down_call_%": 46.5,
+   "up_first_after_up_call_%": 53.7,
+   "pass": false
+  },
+  "R8-3c prior-day range fade": {
+   "calls": 1440,
+   "right_%": 49.9,
+   "base_%": 49.7,
+   "p": 0.4544,
+   "down_first_after_down_call_%": 48.3,
+   "up_first_after_up_call_%": 52.5,
+   "pass": false
+  }
+ },
+ "R9-4 open model": {
+  "r30_up": {
+   "2018-2021 (never seen)": {
+    "days": 1029,
+    "0.55": {
+     "calls_per_week_per_index": 2.15,
+     "right_%": 49.2,
+     "naive_%": 52.9,
+     "p": 0.9869
+    },
+    "0.58": {
+     "calls_per_week_per_index": 1.14,
+     "right_%": 49.7,
+     "naive_%": 52.9,
+     "p": 0.9214
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.7,
+     "right_%": 53.8,
+     "naive_%": 52.9,
+     "p": 0.3857
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.43,
+     "right_%": 56.2,
+     "naive_%": 52.9,
+     "p": 0.1933
+    }
+   },
+   "2022-2024": {
+    "days": 772,
+    "0.55": {
+     "calls_per_week_per_index": 1.38,
+     "right_%": 51.3,
+     "naive_%": 53.2,
+     "p": 0.7813
+    },
+    "0.58": {
+     "calls_per_week_per_index": 0.5,
+     "right_%": 50.3,
+     "naive_%": 53.2,
+     "p": 0.7598
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.25,
+     "right_%": 48.1,
+     "naive_%": 53.2,
+     "p": 0.8161
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.15,
+     "right_%": 50.0,
+     "naive_%": 53.2,
+     "p": 0.6669
+    }
+   },
+   "2025-2026": {
+    "days": 502,
+    "0.55": {
+     "calls_per_week_per_index": 1.4,
+     "right_%": 61.2,
+     "naive_%": 54.7,
+     "p": 0.014
+    },
+    "0.58": {
+     "calls_per_week_per_index": 0.48,
+     "right_%": 63.9,
+     "naive_%": 54.7,
+     "p": 0.0338
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.22,
+     "right_%": 70.5,
+     "naive_%": 54.7,
+     "p": 0.0178
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.08,
+     "right_%": 64.7,
+     "naive_%": 54.7,
+     "p": 0.2032
+    }
+   },
+   "pass": false
+  },
+  "r60_up": {
+   "2018-2021 (never seen)": {
+    "days": 1029,
+    "0.55": {
+     "calls_per_week_per_index": 2.03,
+     "right_%": 52.9,
+     "naive_%": 54.0,
+     "p": 0.7491
+    },
+    "0.58": {
+     "calls_per_week_per_index": 1.03,
+     "right_%": 52.4,
+     "naive_%": 54.0,
+     "p": 0.754
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.65,
+     "right_%": 56.2,
+     "naive_%": 54.0,
+     "p": 0.2412
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.42,
+     "right_%": 58.7,
+     "naive_%": 54.0,
+     "p": 0.1089
+    }
+   },
+   "2022-2024": {
+    "days": 772,
+    "0.55": {
+     "calls_per_week_per_index": 1.47,
+     "right_%": 50.2,
+     "naive_%": 51.8,
+     "p": 0.7516
+    },
+    "0.58": {
+     "calls_per_week_per_index": 0.76,
+     "right_%": 51.7,
+     "naive_%": 51.8,
+     "p": 0.5127
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.45,
+     "right_%": 51.8,
+     "naive_%": 51.8,
+     "p": 0.5014
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.29,
+     "right_%": 53.8,
+     "naive_%": 51.8,
+     "p": 0.349
+    }
+   },
+   "2025-2026": {
+    "days": 502,
+    "0.55": {
+     "calls_per_week_per_index": 1.38,
+     "right_%": 60.6,
+     "naive_%": 52.7,
+     "p": 0.004
+    },
+    "0.58": {
+     "calls_per_week_per_index": 0.65,
+     "right_%": 63.8,
+     "naive_%": 52.7,
+     "p": 0.0054
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.3,
+     "right_%": 63.3,
+     "naive_%": 52.7,
+     "p": 0.0493
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.17,
+     "right_%": 55.9,
+     "naive_%": 52.7,
+     "p": 0.3546
+    }
+   },
+   "pass": false
+  },
+  "up_first": {
+   "2018-2021 (never seen)": {
+    "days": 994,
+    "0.55": {
+     "calls_per_week_per_index": 2.08,
+     "right_%": 51.7,
+     "naive_%": 51.6,
+     "p": 0.4758
+    },
+    "0.58": {
+     "calls_per_week_per_index": 1.2,
+     "right_%": 51.3,
+     "naive_%": 51.6,
+     "p": 0.5581
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.79,
+     "right_%": 50.3,
+     "naive_%": 51.6,
+     "p": 0.6739
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.54,
+     "right_%": 52.8,
+     "naive_%": 51.6,
+     "p": 0.3611
+    }
+   },
+   "2022-2024": {
+    "days": 750,
+    "0.55": {
+     "calls_per_week_per_index": 1.24,
+     "right_%": 49.3,
+     "naive_%": 51.3,
+     "p": 0.772
+    },
+    "0.58": {
+     "calls_per_week_per_index": 0.46,
+     "right_%": 48.9,
+     "naive_%": 51.3,
+     "p": 0.7093
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.2,
+     "right_%": 47.5,
+     "naive_%": 51.3,
+     "p": 0.7205
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.07,
+     "right_%": 57.1,
+     "naive_%": 51.3,
+     "p": 0.2948
+    }
+   },
+   "2025-2026": {
+    "days": 484,
+    "0.55": {
+     "calls_per_week_per_index": 1.4,
+     "right_%": 57.6,
+     "naive_%": 50.9,
+     "p": 0.0141
+    },
+    "0.58": {
+     "calls_per_week_per_index": 0.51,
+     "right_%": 67.7,
+     "naive_%": 50.9,
+     "p": 0.0004
+    },
+    "0.60": {
+     "calls_per_week_per_index": 0.23,
+     "right_%": 66.7,
+     "naive_%": 50.9,
+     "p": 0.0172
+    },
+    "0.62": {
+     "calls_per_week_per_index": 0.1,
+     "right_%": 78.9,
+     "naive_%": 50.9,
+     "p": 0.0072
+    }
+   },
+   "pass": false
+  }
+ },
+ "old_days": 1790
+}

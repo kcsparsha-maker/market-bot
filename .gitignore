@@ -1,0 +1,16 @@
+__pycache__/
+*.log
+.env
+/logs/
+/reports/
+/vendor/
+# history/ holds raw market data and live logs: publish only results, notes and small models
+/history/*
+!/history/*.json
+!/history/*.md
+!/history/ml_model.pkl
+!/history/breakscore_model.pkl
+!/history/open_model.pkl
+/history/journal.json
+/history/learned_weights.json
+/history/*backup*
